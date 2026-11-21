@@ -71,6 +71,23 @@ body[data-locked] .boards {
     height: 500px;
 }
 
+.board-name {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 1;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #1B1A17;
+    color: #FBF5EA;
+    font: 700 16px/1.2 'Anek Latin', system-ui, sans-serif;
+    pointer-events: none;
+}
+
+body.is-only .board-name {
+    display: none;
+}
+
 .t {
     font-family: 'Anek Latin', system-ui, sans-serif;
     font-stretch: 75%;

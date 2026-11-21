@@ -11,6 +11,7 @@
 
     var only = params.get('only');
     if (only) {
+        body.classList.add('is-only');
         document.querySelectorAll('.board').forEach(function (b) {
             if (b.getAttribute('data-board') !== only) {
                 b.hidden = true;
