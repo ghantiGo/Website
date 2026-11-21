@@ -226,7 +226,8 @@
     border: 1px solid var(--rule);
 }
 
-.explain-btn[data-explain-prev] .icon {
+.explain-btn[data-explain-prev] .icon,
+.explain-btn[data-story-prev] .icon {
     transform: scaleX(-1);
 }
 
@@ -266,6 +267,165 @@
     margin-left: auto;
     padding: 0 20px;
     border: 1px solid var(--rule);
+}
+
+.explain-story {
+    padding-bottom: clamp(64px, 9vw, 128px);
+}
+
+.explain-story-title {
+    margin-bottom: clamp(16px, 2.4vw, 28px);
+    font-stretch: 75%;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    line-height: 1;
+    text-wrap: balance;
+}
+
+.explain-story-tag {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #FFDD19;
+    color: #333333;
+    font-weight: 800;
+    font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+}
+
+.explain-story + .explain-story {
+    padding-top: 0;
+}
+
+.explain-story .explain-stage {
+    background: #FBF5EA;
+}
+
+.explain-steps {
+    display: grid;
+    gap: 10px;
+    margin-top: clamp(16px, 2.4vw, 28px);
+    padding-left: 1.6em;
+    font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.explain-step:lang(hi),
+.explain-step:lang(mr),
+.explain-step :lang(hi),
+.explain-step :lang(mr) {
+    line-height: 1.5;
+}
+
+.explain-story-count {
+    margin-top: clamp(16px, 2.4vw, 28px);
+}
+
+.explain-steps.is-playing {
+    min-height: 3em;
+    margin-top: 8px;
+    padding-left: 0;
+    list-style: none;
+    font-size: clamp(1.35rem, 2.8vw, 2.3rem);
+}
+
+.explain-steps.is-playing .explain-step {
+    max-width: 34ch;
+    text-wrap: balance;
+}
+
+.explain-steps.is-playing .explain-step:not(.is-active) {
+    display: none;
+}
+
+.explain-story .explain-play {
+    margin-left: 0;
+}
+
+.explain-vertical .explain-frame,
+.explain-vertical .explain-ready .explain-slide.is-active {
+    container-type: inline-size;
+    position: relative;
+    display: block;
+    width: min(100vw, calc((100svh - var(--nav-h)) * 9 / 16));
+    aspect-ratio: 9 / 16;
+    margin-left: 50%;
+    translate: -50% 0;
+    padding: 0;
+    outline: 1px dashed var(--rule);
+}
+
+.explain-vertical .explain,
+.explain-vertical .explain-story {
+    overflow-x: clip;
+}
+
+.explain-vertical .explain-frame > *,
+.explain-vertical .explain-ready .explain-slide.is-active > * {
+    position: absolute;
+    left: 6cqi;
+    right: 15cqi;
+    margin: 0;
+}
+
+.explain-vertical .explain-frame > .explain-stage,
+.explain-vertical .explain-ready .explain-slide.is-active > .explain-stage {
+    top: 21%;
+    left: 0;
+    right: 0;
+    max-height: none;
+    border-radius: 0;
+    aspect-ratio: 25 / 17;
+}
+
+.explain-vertical .explain-story-title {
+    right: 6cqi;
+    bottom: 80%;
+    font-size: 7cqi;
+}
+
+.explain-vertical .explain-story-title:has(+ .explain-story-tag) {
+    bottom: calc(80% + 7cqi);
+}
+
+.explain-vertical .explain-story-tag {
+    right: auto;
+    bottom: 80%;
+    font-size: 4cqi;
+}
+
+.explain-vertical .explain-steps,
+.explain-vertical .explain-ready .explain-slide.is-active > .explain-text {
+    top: 61%;
+}
+
+.explain-vertical .explain-count,
+.explain-vertical .explain-join {
+    display: none;
+}
+
+.explain-vertical .explain-ready .explain-slide.is-active .explain-caption {
+    max-width: none;
+    font-size: 4.6cqi;
+}
+
+.explain-vertical .explain-caption,
+.explain-vertical .explain-steps.is-playing {
+    min-height: 0;
+    font-size: 5.2cqi;
+}
+
+.explain-vertical .explain-steps {
+    font-size: 4.6cqi;
+}
+
+.explain-vertical .explain-ready .explain-text {
+    min-height: 0;
+}
+
+.explain-vertical .explain-story-nav {
+    justify-content: center;
 }
 
 @media (max-width: 700px) {

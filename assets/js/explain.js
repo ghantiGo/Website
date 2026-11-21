@@ -18,6 +18,7 @@
     var bar = root.querySelector('[data-explain-progress]');
     var picker = root.querySelector('[data-explain-lang]');
     var modes = root.querySelectorAll('[data-mode]');
+    var frames = root.querySelectorAll('[data-frame]');
 
     var stored = function (key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } };
     var store = function (key, value) { try { window.localStorage.setItem(key, value); } catch (e) { return; } };
@@ -25,6 +26,7 @@
     var lang = params.get('lang') || stored('gg-explain-lang') || 'en';
     if (!ui[lang]) lang = 'en';
     var mode = params.get('mode') === 'manual' || calm ? 'manual' : 'auto';
+    var frame = (params.get('frame') || stored('gg-explain-frame')) === 'vertical' ? 'vertical' : 'horizontal';
     var deck = 0;
     each(decks, function (el, i) { if (el.getAttribute('data-deck') === params.get('deck')) deck = i; });
     var slides = [];
@@ -195,9 +197,14 @@
     };
 
     var crop = function () {
-        each(root.querySelectorAll('.explain-svg'), function (svg) {
-            svg.setAttribute('viewBox', svg.getAttribute(narrow.matches ? 'data-narrow' : 'data-wide'));
+        each(document.querySelectorAll('[data-explain] .explain-svg, [data-explain-story] .explain-svg'), function (svg) {
+            svg.setAttribute('viewBox', svg.getAttribute(narrow.matches || frame === 'vertical' ? 'data-narrow' : 'data-wide'));
         });
+    };
+
+    var reframe = function () {
+        document.documentElement.classList.toggle('explain-vertical', frame === 'vertical');
+        crop();
     };
 
     var last = function () { return index === slides.length - 1; };
@@ -210,10 +217,20 @@
 
     function paint() {
         each(modes, function (button) { button.setAttribute('aria-pressed', String(button.getAttribute('data-mode') === mode)); });
+        each(frames, function (button) { button.setAttribute('aria-pressed', String(button.getAttribute('data-frame') === frame)); });
         each(tabs, function (tab, i) { tab.setAttribute('aria-pressed', String(i === deck)); });
         each(root.querySelectorAll('[data-ui]'), function (el) { el.textContent = word(el.getAttribute('data-ui')); });
         each(root.querySelectorAll('[data-ui-label]'), function (el) { el.setAttribute('aria-label', word(el.getAttribute('data-ui-label'))); });
-        each(root.querySelectorAll('[data-lang]'), function (el) { el.hidden = el.getAttribute('data-lang') !== lang; });
+        each(document.querySelectorAll('[data-explain] [data-lang], [data-explain-story] [data-lang]'), function (el) { el.hidden = el.getAttribute('data-lang') !== lang; });
+        loops.forEach(function (loop) {
+            loop.button.textContent = word(loop.held ? 'play' : 'pause');
+            loop.button.hidden = mode !== 'auto';
+            loop.prev.hidden = mode !== 'manual';
+            loop.next.hidden = mode !== 'manual';
+            loop.prev.disabled = loop.beat === 0;
+            loop.prev.setAttribute('aria-label', word('previous'));
+            loop.next.setAttribute('aria-label', word('next'));
+        });
         dots.forEach(function (dot, i) {
             if (i === index) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current');
             dot.setAttribute('aria-label', word('slide') + ' ' + (i + 1));
@@ -276,7 +293,16 @@
         button.addEventListener('click', function () {
             mode = button.getAttribute('data-mode');
             paused = false;
+            loops.forEach(function (loop) { loop.waiting = false; loop.run(); });
             if (mode === 'auto' && timeline.progress() === 1 && !last()) show(index + 1); else paint();
+        });
+    });
+    each(frames, function (button) {
+        button.addEventListener('click', function () {
+            frame = button.getAttribute('data-frame');
+            store('gg-explain-frame', frame);
+            reframe();
+            paint();
         });
     });
     play.addEventListener('click', function () {
@@ -312,8 +338,186 @@
         if (moved > 48) prev.click();
     }, {passive: true});
 
+    var BEATS = [0, 4.6, 8.6, 12.8];
+    var END = 16.5;
+    var loops = [];
+
+    var pop = function (tl, el, centre, at) {
+        tl.fromTo(el, {scale: 0, svgOrigin: centre}, {scale: 1, duration: 0.6, ease: 'back.out(2.2)', svgOrigin: centre}, at);
+    };
+    var burst = function (tl, rings, centre, at, gap) {
+        each(rings, function (ring, i) {
+            tl.to(ring, {keyframes: [
+                {opacity: 0.75, scale: 1, svgOrigin: centre, duration: 0.01},
+                {opacity: 0, scale: 2, svgOrigin: centre, duration: 0.9, ease: 'power1.out'}
+            ]}, at + i * gap);
+        });
+    };
+    var drop = function (tl, pin, at) {
+        var y = gsap.getProperty(pin, 'y');
+        tl.fromTo(pin, {y: y - 150, opacity: 0}, {y: y, opacity: 1, duration: 0.45, ease: 'power2.in'}, at);
+        tl.fromTo(pin, {scaleX: 1, scaleY: 1, transformOrigin: '50% 100%'}, {scaleX: 1.25, scaleY: 0.72, duration: 0.08, ease: 'power1.out', transformOrigin: '50% 100%'}, at + 0.45)
+          .to(pin, {scaleX: 1, scaleY: 1, duration: 0.5, ease: 'elastic.out(1, 0.35)', transformOrigin: '50% 100%'}, at + 0.53);
+    };
+    var discsOf = function (get) { return [get('disc-photo'), get('disc-voice'), get('disc-timetable')]; };
+    var CENTRES = ['570 150', '690 150', '810 150'];
+
+    var ready = function (tl, get, who) {
+        tl.set(get(who + '-arm-r'), {rotation: 0, svgOrigin: origin(get(who + '-arm-r'))}, 0);
+        tl.set(get('screen'), {fill: '#D3D3D3'}, 0);
+        tl.set(get('card'), {opacity: 0}, 0);
+        tl.set(get(who + '-eyes'), {x: 0, y: 0}, 0);
+    };
+    var showStock = function (tl, get, all, ripples) {
+        var discs = discsOf(get);
+        tl.set(discs, {opacity: 0}, 0);
+        tl.set(discs[0], {opacity: 1}, 0.4);
+        pop(tl, discs[0], CENTRES[0], 0.4);
+        tl.to(discs[0], {scale: 0.88, duration: 0.06, yoyo: true, repeat: 1, svgOrigin: CENTRES[0]}, 1.2);
+        tl.to(get('flash'), {keyframes: [{opacity: 0.95, duration: 0.05}, {opacity: 0, duration: 0.45, ease: 'power2.out'}]}, 1.26);
+        burst(tl, [get('flash-ring')], CENTRES[0], 1.26, 0);
+        tl.set(discs[1], {opacity: 1}, 2.3);
+        pop(tl, discs[1], CENTRES[1], 2.3);
+        tl.to(get('seller-mouth'), {scaleY: 1.35, duration: 0.14, yoyo: true, repeat: 7, ease: 'sine.inOut', svgOrigin: origin(get('seller-mouth'))}, 3);
+        burst(tl, all(ripples), CENTRES[1], 3, 0.25);
+        blink(tl, get('seller-eyes'), 4.3);
+    };
+    var payoff = function (tl, get, o) {
+        var disc = discsOf(get)[2];
+        var arm = get(o.who + '-arm-r');
+        tl.set(get('street'), {opacity: 1}, 0);
+        tl.set(get('home'), {opacity: 0}, 0);
+        tl.set(disc, {opacity: 1}, 11.6);
+        pop(tl, disc, CENTRES[2], 11.6);
+        tl.to(disc, {scaleX: 0, duration: 0.16, ease: 'power2.in', svgOrigin: CENTRES[2]}, 12.2)
+          .to(disc, {scaleX: 1, duration: 0.3, ease: 'power2.out', svgOrigin: CENTRES[2]}, 12.36);
+        tl.to(get('street'), {opacity: 0, duration: 0.4, ease: 'power1.inOut'}, 12.8);
+        tl.to(get('home'), {opacity: 1, duration: 0.4, ease: 'power1.inOut'}, 12.8);
+        tl.to(arm, {rotation: -14, duration: 0.6, ease: 'back.out(1.6)', svgOrigin: origin(arm)}, 13.3);
+        tl.set(get('screen'), {fill: '#FFDD19'}, 13.9);
+        tl.set(get('card'), {opacity: 1}, 13.9);
+        pop(tl, get('card'), o.card, 13.9);
+        tl.to(get(o.who + '-eyes'), {x: o.look[0], y: o.look[1], duration: 0.3, ease: 'power2.out'}, 14.8);
+    };
+
+    var tellMetro = function (tl, get, all) {
+        var route = get('route');
+        var corners = route.points;
+        var length = route.getTotalLength();
+        var pins = [get('pin-1'), get('pin-2'), get('pin-3')];
+        var dot = get('dot');
+        var legs = [1, 2].map(function (k) {
+            return {x: corners[k].x - corners[0].x, y: corners[k].y - corners[0].y,
+                    length: Math.hypot(corners[k].x - corners[k - 1].x, corners[k].y - corners[k - 1].y)};
+        });
+        var travel = 3;
+        var firstLeg = travel * legs[0].length / (legs[0].length + legs[1].length);
+
+        tl.set(pins, {opacity: 0}, 0);
+        tl.set(route, {strokeDasharray: length, strokeDashoffset: length, opacity: 0}, 0);
+        tl.set(dot, {x: 0, y: 0, opacity: 0}, 0);
+        ready(tl, get, 'resident');
+        showStock(tl, get, all, '.story-ripple');
+
+        pins.forEach(function (pin, k) { drop(tl, pin, 4.9 + k * 0.6); });
+        tl.set(route, {opacity: 1}, 7.1);
+        tl.to(route, {strokeDashoffset: 0, duration: 1.1, ease: 'power1.inOut'}, 7.1);
+        blink(tl, get('seller-eyes'), 8.3);
+
+        tl.fromTo(dot, {scale: 0, opacity: 1, svgOrigin: '362 150'}, {scale: 1, duration: 0.4, ease: 'back.out(2.5)', svgOrigin: '362 150'}, 8.9);
+        tl.to(dot, {x: legs[0].x, y: legs[0].y, duration: firstLeg, ease: 'sine.inOut'}, 9.4);
+        tl.to(dot, {x: legs[1].x, y: legs[1].y, duration: travel - firstLeg, ease: 'sine.inOut'}, 9.4 + firstLeg);
+        blink(tl, get('seller-eyes'), 12.5);
+
+        payoff(tl, get, {who: 'resident', card: '1018 150', look: [-14, -6]});
+    };
+
+    var tellRural = function (tl, get, all) {
+        var towns = [1, 2, 3, 4, 5, 6, 7].map(function (k) { return get('town-' + k); });
+        var dot = get('dot');
+
+        tl.set(towns, {opacity: 0}, 0);
+        tl.set(dot, {x: 0, y: 0, opacity: 0}, 0);
+        ready(tl, get, 'villager');
+        showStock(tl, get, all, '.rural-ripple');
+
+        towns.forEach(function (town, k) { drop(tl, town, 4.9 + k * 0.38); });
+        blink(tl, get('seller-eyes'), 8.3);
+
+        tl.fromTo(dot, {scale: 0, opacity: 1, svgOrigin: '360 123'}, {scale: 1, duration: 0.4, ease: 'back.out(2.5)', svgOrigin: '360 123'}, 8.9);
+        tl.to(dot, {keyframes: [
+            {x: 30, y: 20, duration: 0.35, ease: 'power1.out'},
+            {x: 0, y: 40, duration: 0.35, ease: 'power1.in'}
+        ]}, 9.9);
+        tl.to(get('day-2'), {scale: 1.06, duration: 0.18, yoyo: true, repeat: 1, svgOrigin: '404 163'}, 10.6);
+        blink(tl, get('seller-eyes'), 12.5);
+
+        payoff(tl, get, {who: 'villager', card: '1090 150', look: [14, -8]});
+    };
+
+    var tellers = {story: tellMetro, rural: tellRural};
+
+    var tellStory = function (section) {
+        var key = section.getAttribute('data-explain-story');
+        var svg = section.querySelector('svg');
+        var get = function (id) { return svg.querySelector('#' + key + '-' + id); };
+        var all = function (selector) { return svg.querySelectorAll(selector); };
+        var steps = section.querySelectorAll('[data-step]');
+        var count = section.querySelector('[data-story-count]');
+        var loop = {button: section.querySelector('[data-story-play]'), prev: section.querySelector('[data-story-prev]'),
+                    next: section.querySelector('[data-story-next]'), held: false, seen: false, waiting: false, beat: 0,
+                    line: gsap.timeline({paused: true, repeat: -1, repeatDelay: 1.5})};
+        var mark = function (k) {
+            loop.beat = k;
+            each(steps, function (item, i) { item.classList.toggle('is-active', i === k); });
+            count.textContent = (k + 1) + ' / ' + steps.length;
+            paint();
+        };
+        var hold = function () {
+            if (mode !== 'manual') return;
+            loop.waiting = true;
+            loop.line.pause();
+        };
+        BEATS.forEach(function (at, k) {
+            loop.line.call(mark, [k], at);
+            loop.line.call(hold, [], (BEATS[k + 1] || END) - 0.05);
+        });
+        tellers[key](loop.line, get, all);
+        loop.line.to({}, {duration: END - loop.line.duration()});
+        section.querySelector('.explain-steps').classList.add('is-playing');
+        count.hidden = false;
+        mark(0);
+        loop.run = function () {
+            var still = !loop.seen || (mode === 'manual' ? loop.waiting : loop.held);
+            if (still) loop.line.pause(); else loop.line.play();
+            paint();
+        };
+        var go = function (k) {
+            loop.waiting = false;
+            loop.line.seek(BEATS[k]);
+            mark(k);
+            loop.run();
+        };
+        loop.button.addEventListener('click', function () { loop.held = !loop.held; loop.run(); });
+        loop.prev.addEventListener('click', function () { go(Math.max(loop.beat - 1, 0)); });
+        loop.next.addEventListener('click', function () { go((loop.beat + 1) % BEATS.length); });
+        var run = loop.run;
+        loops.push(loop);
+        if (window.IntersectionObserver) {
+            new window.IntersectionObserver(function (entries) {
+                loop.seen = entries[0].isIntersecting;
+                run();
+            }, {threshold: 0.35}).observe(section.querySelector('.explain-stage'));
+        } else {
+            loop.seen = true;
+            run();
+        }
+    };
+
+    if (!calm) each(document.querySelectorAll('[data-explain-story]'), tellStory);
+
     narrow.addEventListener('change', crop);
-    crop();
+    reframe();
     root.classList.add('explain-ready');
     each(root.querySelectorAll('[data-explain-controls]'), function (el) { el.hidden = false; });
     open(deck, (parseInt(params.get('slide'), 10) || 1) - 1);

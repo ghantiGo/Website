@@ -1,10 +1,10 @@
-# /explain/ — GhantiGo explained in four short chapters of animated slides.
+# /explain/ — GhantiGo explained in four short chapters of animated slides, then two looping seller stories (`loops`): metro (`story`, _includes/explain_story.html) and rural (`rural`, _includes/explain_rural.html).
 # To add a language: add it to `languages`, then add its code under `ui`, each deck's `name` and `title`, and each slide's `caption`.
 # A missing line falls back to English. `alt` is what a screen reader hears for the picture.
 # Slides are drawn in order by _includes/explain_scenes.html: the first slide of the first deck is picture 1, and so on.
 
 title: "GhantiGo, explained"
-description: "GhantiGo in short animated chapters: how it works, the gap it fills, what changes, and where it sits."
+description: "GhantiGo in short animated chapters: how it works, the gap it fills, what changes, and where it sits, then how a seller uses it."
 
 languages:
   - code: "en"
@@ -21,6 +21,9 @@ ui:
     auto: "Auto"
     manual: "Manual"
     mode: "Playback"
+    frame: "Frame"
+    horizontal: "Horizontal"
+    vertical: "Vertical"
     previous: "Previous"
     next: "Next"
     next_deck: "Next"
@@ -36,6 +39,9 @@ ui:
     auto: "अपने आप"
     manual: "खुद चलाएँ"
     mode: "चलाने का तरीका"
+    frame: "फ़्रेम"
+    horizontal: "आड़ा"
+    vertical: "खड़ा"
     previous: "पिछला"
     next: "अगला"
     next_deck: "आगे"
@@ -51,6 +57,9 @@ ui:
     auto: "आपोआप"
     manual: "स्वतः चालवा"
     mode: "चालवण्याची पद्धत"
+    frame: "फ्रेम"
+    horizontal: "आडवे"
+    vertical: "उभे"
     previous: "मागे"
     next: "पुढे"
     next_deck: "पुढे"
@@ -218,3 +227,49 @@ decks:
           en: "The street vendor had neither. GhantiGo gives them a timetable, and shows where each was last seen today."
           hi: "फेरीवाले के पास दोनों नहीं थे। GhantiGo उन्हें टाइमटेबल देता है, और दिखाता है कि आज कौन आख़िरी बार कहाँ दिखा।"
           mr: "फेरीवाल्याकडे दोन्ही नव्हते. GhantiGo त्यांना वेळापत्रक देते, आणि आज कोण शेवटचे कुठे दिसले ते दाखवते."
+
+loops: [story, rural]
+
+story:
+  title:
+    en: "How sellers use GhantiGo"
+    hi: "विक्रेता GhantiGo कैसे इस्तेमाल करते हैं"
+    mr: "विक्रेते GhantiGo कसे वापरतात"
+  alt: "A seller adds a photo and a voice note, marks three stops on a phone, and sets off. Then, at home on a balcony, a resident lifts their phone and sees the seller on their timetable."
+  steps:
+    - en: "Show today's stock in a photo and voice note."
+      hi: "आज का माल फ़ोटो और वॉइस नोट में दिखाएँ।"
+      mr: "आजचा माल फोटो आणि व्हॉइस नोटमध्ये दाखवा."
+    - en: "Mark the societies you will stop at, in order."
+      hi: "जिन सोसाइटियों में रुकेंगे, उन्हें क्रम से चुनें।"
+      mr: "ज्या सोसायट्यांमध्ये थांबणार, त्या क्रमाने निवडा."
+    - en: "Go online and set off."
+      hi: "ऑनलाइन हों और निकल पड़ें।"
+      mr: "ऑनलाइन व्हा आणि निघा."
+    - en: "Residents nearby see you on their timetable."
+      hi: "पास के निवासी आपको अपने टाइमटेबल पर देखते हैं।"
+      mr: "जवळचे रहिवासी तुम्हाला त्यांच्या वेळापत्रकात पाहतात."
+
+rural:
+  title:
+    en: "Sellers across villages and towns"
+    hi: "गाँवों और कस्बों के विक्रेता"
+    mr: "गावे आणि लहान शहरांतले विक्रेते"
+  tag:
+    en: "Villages and towns, after Pune"
+    hi: "गाँव और कस्बे, पुणे के बाद"
+    mr: "गावे आणि लहान शहरे, पुण्यानंतर"
+  alt: "A seller shows folded chaddars on a tempo in a photo and a voice note, plans a town for each day of the week on a phone, and sets off. Then, at a house by the village name board, a villager lifts their phone and sees which day the seller comes."
+  steps:
+    - en: "Show today's chaddars in a photo and voice note."
+      hi: "आज की चादरें फ़ोटो और वॉइस नोट में दिखाएँ।"
+      mr: "आजच्या चादरी फोटो आणि व्हॉइस नोटमध्ये दाखवा."
+    - en: "Plan a town for each day of the week."
+      hi: "हफ़्ते के हर दिन के लिए एक कस्बा तय करें।"
+      mr: "आठवड्याच्या प्रत्येक दिवसासाठी एक गाव ठरवा."
+    - en: "Go online and set off."
+      hi: "ऑनलाइन हों और निकल पड़ें।"
+      mr: "ऑनलाइन व्हा आणि निघा."
+    - en: "People in each town see which day you come."
+      hi: "हर कस्बे के लोग देखते हैं कि आप किस दिन आएँगे।"
+      mr: "प्रत्येक गावातले लोक पाहतात की तुम्ही कोणत्या दिवशी येणार."
