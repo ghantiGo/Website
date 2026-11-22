@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "GhantiGo, explained"
-description: "GhantiGo in four short looping stories: how sellers plan their day, how residents see them, how camps are announced, and villages and towns after Pune."
+description: "GhantiGo in short looping stories: how sellers plan their day, how residents see them in four chapters, how camps are announced, and villages and towns after Pune."
 permalink: /explain/
 styles:
   - /assets/css/explain.css
@@ -20,10 +20,6 @@ scripts:
                 <div class="explain-mode" role="group" aria-label="{{ ui.mode }}" data-ui-label="mode">
                     <button type="button" class="explain-seg" data-mode="auto" aria-pressed="true" data-ui="auto">{{ ui.auto }}</button>
                     <button type="button" class="explain-seg" data-mode="manual" aria-pressed="false" data-ui="manual">{{ ui.manual }}</button>
-                </div>
-                <div class="explain-mode" role="group" aria-label="{{ ui.frame }}" data-ui-label="frame">
-                    <button type="button" class="explain-seg" data-frame="horizontal" aria-pressed="true" data-ui="horizontal">{{ ui.horizontal }}</button>
-                    <button type="button" class="explain-seg" data-frame="vertical" aria-pressed="false" data-ui="vertical">{{ ui.vertical }}</button>
                 </div>
                 <label class="explain-lang">
                     <span data-ui="language">{{ ui.language }}</span>
@@ -50,7 +46,7 @@ scripts:
 {% for key in explain.loops %}
 {%- assign loop = explain[key] -%}
 {%- capture stage %}explain_{{ key }}.html{% endcapture -%}
-<section class="explain-story" data-explain-story="{{ key }}">
+<section class="explain-story" data-explain-story="{{ key }}" data-orientation="{{ loop.orientation | default: 'horizontal' }}">
     <div class="wrap">
         <div class="explain-frame">
         <h2 class="explain-story-title">

@@ -11,7 +11,6 @@
 
     var picker = root.querySelector('[data-explain-lang]');
     var modes = root.querySelectorAll('[data-mode]');
-    var frames = root.querySelectorAll('[data-frame]');
 
     var stored = function (key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } };
     var store = function (key, value) { try { window.localStorage.setItem(key, value); } catch (e) { return; } };
@@ -19,7 +18,6 @@
     var lang = params.get('lang') || stored('gg-explain-lang') || 'en';
     if (!ui[lang]) lang = 'en';
     var mode = params.get('mode') === 'manual' || calm ? 'manual' : 'auto';
-    var frame = (params.get('frame') || stored('gg-explain-frame')) === 'vertical' ? 'vertical' : 'horizontal';
     var loops = [];
 
     var word = function (key) { return ui[lang][key] || ui.en[key]; };
@@ -35,18 +33,13 @@
 
     var crop = function () {
         each(document.querySelectorAll('[data-explain] .explain-svg, [data-explain-story] .explain-svg'), function (svg) {
-            svg.setAttribute('viewBox', svg.getAttribute(narrow.matches || frame === 'vertical' ? 'data-narrow' : 'data-wide'));
+            if (svg.closest('[data-orientation="vertical"]')) return;
+            svg.setAttribute('viewBox', svg.getAttribute(narrow.matches ? 'data-narrow' : 'data-wide'));
         });
-    };
-
-    var reframe = function () {
-        document.documentElement.classList.toggle('explain-vertical', frame === 'vertical');
-        crop();
     };
 
     function paint() {
         each(modes, function (button) { button.setAttribute('aria-pressed', String(button.getAttribute('data-mode') === mode)); });
-        each(frames, function (button) { button.setAttribute('aria-pressed', String(button.getAttribute('data-frame') === frame)); });
         each(root.querySelectorAll('[data-ui]'), function (el) { el.textContent = word(el.getAttribute('data-ui')); });
         each(root.querySelectorAll('[data-ui-label]'), function (el) { el.setAttribute('aria-label', word(el.getAttribute('data-ui-label'))); });
         each(document.querySelectorAll('[data-explain] [data-lang], [data-explain-story] [data-lang]'), function (el) { el.hidden = el.getAttribute('data-lang') !== lang; });
@@ -66,14 +59,6 @@
         button.addEventListener('click', function () {
             mode = button.getAttribute('data-mode');
             loops.forEach(function (loop) { loop.waiting = false; loop.run(); });
-            paint();
-        });
-    });
-    each(frames, function (button) {
-        button.addEventListener('click', function () {
-            frame = button.getAttribute('data-frame');
-            store('gg-explain-frame', frame);
-            reframe();
             paint();
         });
     });
@@ -285,80 +270,121 @@
         blink(tl, get('elder-eyes'), 15.7);
     };
 
-    var tellCustomers = function (tl, get, all) {
-        var head = all('#customers-resident > .head')[0];
-        var busyHead = get('busy-head');
-        var busyHand = get('busy-hand');
-        var eyes = get('resident-eyes');
-        var arm = get('resident-arm-r');
-        var sky = get('sky');
-        var pane = get('panel-screen');
-        var week = get('week');
-        var last = get('last');
+    var ROW_CENTRES = ['540 525', '540 725', '540 925'];
+    var HAND = {x: 543.4, y: 568.2, scale: 0.16};
+    var resetHer = function (tl, get) {
+        tl.set(get('resident').querySelector('.head'), {rotation: 0, y: 0, svgOrigin: '0 96'}, 0);
+        tl.set(get('resident-eyes'), {x: 0, y: 0}, 0);
+    };
+    var phoneState = function (tl, get) {
+        var v = {x: HAND.x, y: HAND.y, s: HAND.scale};
+        var place = function () { get('phone').setAttribute('transform', 'translate(' + v.x + ' ' + v.y + ') scale(' + v.s + ')'); };
+        tl.call(function () { v.x = HAND.x; v.y = HAND.y; v.s = HAND.scale; place(); }, null, 0);
+        return {v: v, place: place};
+    };
+    var pushPhone = function (tl, get, ph, at) {
+        tl.to(ph.v, {x: 0, y: 0, s: 1, duration: 0.5, ease: 'power2.inOut', onUpdate: ph.place}, at);
+        tl.to(get('her'), {opacity: 0, duration: 0.3, ease: 'power1.in'}, at);
+    };
+    var pullPhone = function (tl, get, ph, at) {
+        tl.to(ph.v, {x: HAND.x, y: HAND.y, s: HAND.scale, duration: 0.5, ease: 'power2.inOut', onUpdate: ph.place}, at);
+        tl.to(get('her'), {opacity: 1, duration: 0.3, ease: 'power1.out'}, at + 0.2);
+    };
+    var lookAt = function (tl, get, eyeX, deg, at, dur) {
+        tl.to(get('resident-eyes'), {x: eyeX, duration: dur, ease: 'power2.out'}, at);
+        tl.to(get('resident').querySelector('.head'), {rotation: deg, duration: dur, ease: 'power2.inOut', svgOrigin: '0 96'}, at);
+    };
+    var nod = function (tl, get, at) {
+        tl.to(get('resident').querySelector('.head'), {y: 8, duration: 0.2, yoyo: true, repeat: 1, ease: 'sine.inOut'}, at);
+    };
+
+    var tellWeek = function (tl, get) {
+        var rows = [get('row-0'), get('row-1'), get('row-2')];
+        var ring = get('ring');
+        resetHer(tl, get);
+        var ph = phoneState(tl, get);
+        tl.set(get('her'), {opacity: 1}, 0);
+        tl.set(rows, {scale: 0}, 0);
+        tl.set(ring, {opacity: 0, scale: 1.2, svgOrigin: '540 525'}, 0);
+        lookAt(tl, get, -10, -6, 0.4, 0.6);
+        blink(tl, get('resident-eyes'), 1.6);
+        pushPhone(tl, get, ph, 2.7);
+        rows.forEach(function (row, k) { pop(tl, row, ROW_CENTRES[k], 3.2 + k * 0.4); });
+        tl.to(ring, {opacity: 1, scale: 1, duration: 0.5, ease: 'power2.out', svgOrigin: '540 525'}, 5.4);
+    };
+
+    var tellLast = function (tl, get) {
+        var first = get('first');
+        var seen = get('seen');
+        resetHer(tl, get);
+        var ph = phoneState(tl, get);
+        tl.set(get('her'), {opacity: 1}, 0);
+        tl.set([first, seen], {scale: 0}, 0);
+        blink(tl, get('resident-eyes'), 1.2);
+        pushPhone(tl, get, ph, 2.7);
+        pop(tl, first, '540 720', 3.1);
+        pop(tl, seen, '540 850', 4.0);
+        pullPhone(tl, get, ph, 5.4);
+        lookAt(tl, get, -14, -6, 5.9, 0.5);
+        nod(tl, get, 6.8);
+    };
+
+    var tellAsk = function (tl, get) {
         var ask = get('ask');
-        var ready = get('ready');
-        var item = get('item-rise');
-        var icons = [get('icon-0'), get('icon-1'), get('icon-2')];
-        var days = [get('day-0'), get('day-1'), get('day-2')];
-        var tilt = function (deg, at, dur) {
-            tl.to([head, busyHead], {rotation: deg, duration: dur, ease: 'power2.inOut', svgOrigin: '0 96'}, at);
-        };
-        var look = function (x, at, dur) { tl.to(eyes, {x: x, duration: dur, ease: 'power2.out'}, at); };
+        var count = get('count');
+        var thumb = get('thumb');
+        var btnAsk = get('btn-ask');
+        var btnDone = get('btn-done');
+        resetHer(tl, get);
+        var ph = phoneState(tl, get);
+        tl.set(get('her'), {opacity: 1}, 0);
+        tl.set(ask, {scale: 0}, 0);
+        tl.set(count, {y: 0}, 0);
+        tl.set(thumb, {opacity: 0, x: 0, y: 0}, 0);
+        tl.set(btnAsk, {opacity: 1}, 0);
+        tl.set(btnDone, {opacity: 0}, 0);
+        lookAt(tl, get, 0, 8, 0.4, 0.8);
+        pushPhone(tl, get, ph, 2.7);
+        pop(tl, ask, '540 720', 3.0);
+        tl.set(thumb, {opacity: 1}, 3.4);
+        tl.fromTo(thumb, {x: 0, y: 0}, {x: -160, y: -170, duration: 0.5, ease: 'power2.inOut'}, 3.4);
+        tl.to(thumb, {scale: 0.85, duration: 0.12, yoyo: true, repeat: 1, ease: 'power1.inOut', svgOrigin: '700 1010'}, 4.0);
+        tl.set(thumb, {opacity: 0}, 4.6);
+        tl.to(count, {y: -100, duration: 0.6, ease: 'power2.inOut'}, 5.4);
+        tl.set(btnAsk, {opacity: 0}, 5.4);
+        tl.set(btnDone, {opacity: 1}, 5.4);
+    };
 
-        tl.set([head, busyHead], {rotation: 0, y: 0, svgOrigin: '0 96'}, 0);
-        tl.set(eyes, {x: 0, y: 0}, 0);
-        tl.set(sky, {fill: '#FFF8E7'}, 0);
-        tl.set([busyHead, busyHand], {opacity: 0}, 0);
-        tl.set(item, {y: 520}, 0);
-        tl.set([week, last, ask, ready], {opacity: 0}, 0);
-        tl.set(icons, {opacity: 0}, 0);
-        tl.set(days, {fill: '#FFFFFF'}, 0);
-        tl.set(pane, {fill: '#D3D3D3'}, 0);
-        tl.set(get('count-3'), {y: 0}, 0);
-        tl.set(get('count-4'), {y: 200}, 0);
-        lower(tl, get, 'resident');
-
-        lift(tl, get, 'resident', 0.6);
-        tl.set(pane, {fill: '#FFDD19'}, 1.2);
-        tl.set(week, {opacity: 1}, 1.2);
-        icons.forEach(function (icon, k) {
-            var at = 1.8 + k * 0.3;
-            drop(tl, icon, at);
-            tl.set(days[k], {fill: '#333333'}, at + 0.45);
-        });
-
-        tl.to(sky, {fill: '#FFDD19', duration: 0.6, ease: 'power1.inOut'}, 4.5);
-        tl.to([busyHead, busyHand], {opacity: 1, duration: 0.5, ease: 'power1.out'}, 5.1);
-        tl.set(week, {opacity: 0}, 5.6);
-        tl.set(last, {opacity: 1}, 5.6);
-        pop(tl, get('last-icon'), '240 235', 5.6);
-        pop(tl, get('signpost'), '240 520', 5.8);
-        pop(tl, get('clock'), '240 730', 6);
-
-        tilt(-8, 6.2, 0.9);
-        look(-14, 6.2, 0.9);
-        tl.to([head, busyHead], {y: 8, duration: 0.2, yoyo: true, repeat: 1, ease: 'sine.inOut'}, 7.2);
-
-        tl.set(last, {opacity: 0}, 8.5);
-        tl.to(ask, {opacity: 1, duration: 0.6, ease: 'power1.inOut'}, 8.5);
-        tl.to(arm, {rotation: -18, duration: 0.14, yoyo: true, repeat: 1, ease: 'power1.inOut', svgOrigin: origin(arm)}, 9.1);
-        tl.to(get('count-3'), {y: -200, duration: 0.6, ease: 'power2.inOut'}, 9.1);
-        tl.to(get('count-4'), {y: 0, duration: 0.6, ease: 'power2.inOut'}, 9.1);
-
-        tl.to(arm, {rotation: 10, duration: 0.6, ease: 'power2.inOut', svgOrigin: origin(arm)}, 11);
-        tl.to(sky, {fill: '#E9A23B', duration: 0.6, ease: 'power1.inOut'}, 12.5);
-        tl.to([busyHead, busyHand], {opacity: 0, duration: 0.6, ease: 'power1.in'}, 13.1);
-        tl.to(item, {y: 0, duration: 0.8, ease: 'power2.out'}, 13.7);
-
-        tl.set(ask, {opacity: 0}, 14.5);
-        tl.to(ready, {opacity: 1, duration: 0.6, ease: 'power1.inOut'}, 14.5);
-        tilt(10, 15.1, 0.6);
-        look(14, 15.1, 0.6);
+    var tellReady = function (tl, get) {
+        var win = get('win');
+        var arcs = get('arcs');
+        var bag = get('bag');
+        var walker = get('walker');
+        resetHer(tl, get);
+        tl.set(get('her'), {opacity: 1}, 0);
+        tl.set(win, {opacity: 0}, 0);
+        tl.set(arcs, {opacity: 0, x: 0}, 0);
+        tl.set(bag, {y: 0}, 0);
+        tl.set(walker, {x: 0, opacity: 1}, 0);
+        lookAt(tl, get, -14, -4, 0.6, 0.6);
+        lookAt(tl, get, 0, 0, 2.2, 0.4);
+        tl.set(get('her'), {opacity: 0}, 2.7);
+        tl.set(win, {opacity: 1}, 2.7);
+        tl.fromTo(arcs, {x: -90, opacity: 0}, {x: 0, opacity: 1, duration: 2.2, ease: 'power1.out'}, 2.7);
+        tl.to(arcs, {opacity: 0, duration: 0.4}, 4.9);
+        tl.set(win, {opacity: 0}, 5.4);
+        tl.set(get('her'), {opacity: 1}, 5.4);
+        tl.to(bag, {y: -150, duration: 0.6, ease: 'power2.out'}, 5.4);
+        tl.to(walker, {x: 620, duration: 2.6, ease: 'power1.in'}, 5.8);
+        tl.to(walker, {opacity: 0, duration: 0.5, ease: 'power1.in'}, 8.2);
     };
 
     var tellers = {
         story: {tell: tellMetro, kinds: ['fruit', 'cane', 'puja']},
-        customers: {tell: tellCustomers, beats: [0, 4.5, 8.5, 12.5], kinds: ['l1', 'l2', 'l3']},
+        customers_week: {tell: tellWeek, beats: [0, 2.7, 5.4], length: 9, end: 9},
+        customers_last: {tell: tellLast, beats: [0, 2.7, 5.4], length: 9, end: 9},
+        customers_ask: {tell: tellAsk, beats: [0, 2.7, 5.4], length: 9, end: 9},
+        customers_ready: {tell: tellReady, beats: [0, 2.7, 5.4], length: 9, end: 9},
         camps: {tell: tellCamps, beats: [0, 4, 8.5, 12.5], kinds: ['clothes', 'eye', 'forms']},
         rural: {tell: tellRural}
     };
@@ -368,6 +394,8 @@
         var teller = tellers[key];
         if (!teller) return;
         var beats = teller.beats || BEATS;
+        var end = teller.end || END;
+        var length = teller.length || LENGTH;
         var kinds = teller.kinds || [];
         var svg = section.querySelector('svg');
         var get = function (id) { return svg.querySelector('#' + key + '-' + id); };
@@ -417,11 +445,11 @@
         loop.line.call(rest, [false], 0);
         beats.forEach(function (at, k) {
             loop.line.call(mark, [k], at);
-            loop.line.call(hold, [], (beats[k + 1] || END) - 0.05);
+            loop.line.call(hold, [], (beats[k + 1] || end) - 0.05);
         });
-        loop.line.call(rest, [true], END);
+        loop.line.call(rest, [true], end);
         teller.tell(loop.line, get, all);
-        loop.line.to({}, {duration: LENGTH - loop.line.duration()});
+        loop.line.to({}, {duration: length - loop.line.duration()});
         list.classList.add('is-playing');
         count.hidden = false;
         mark(0);
@@ -472,7 +500,7 @@
     });
 
     narrow.addEventListener('change', crop);
-    reframe();
+    crop();
     root.classList.add('explain-ready');
     each(root.querySelectorAll('[data-explain-controls]'), function (el) { el.hidden = false; });
     paint();

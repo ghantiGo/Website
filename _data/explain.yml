@@ -3,7 +3,7 @@
 # To add a language: add it to `languages`, then add its code under `ui`, the tagline, and each story's title, tag and steps. A missing line falls back to English.
 
 title: "GhantiGo, explained"
-description: "GhantiGo in four short looping stories: how sellers plan their day, how residents see them, how camps are announced, and villages and towns after Pune."
+description: "GhantiGo in short looping stories: how sellers plan their day, how residents see them in four chapters, how camps are announced, and villages and towns after Pune."
 
 languages:
   - code: "en"
@@ -19,9 +19,6 @@ ui:
     auto: "Auto"
     manual: "Manual"
     mode: "Playback"
-    frame: "Frame"
-    horizontal: "Horizontal"
-    vertical: "Vertical"
     previous: "Previous"
     next: "Next"
     pause: "Pause"
@@ -32,9 +29,6 @@ ui:
     auto: "अपने आप"
     manual: "खुद चलाएँ"
     mode: "चलाने का तरीका"
-    frame: "फ़्रेम"
-    horizontal: "आड़ा"
-    vertical: "खड़ा"
     previous: "पिछला"
     next: "अगला"
     pause: "रोकें"
@@ -45,9 +39,6 @@ ui:
     auto: "आपोआप"
     manual: "स्वतः चालवा"
     mode: "चालवण्याची पद्धत"
-    frame: "फ्रेम"
-    horizontal: "आडवे"
-    vertical: "उभे"
     previous: "मागे"
     next: "पुढे"
     pause: "थांबवा"
@@ -58,7 +49,7 @@ tagline:
   en: "Mohalle ka timetable"
 opening_alt: "A resident holds up a phone showing this week's timetable: a fruit seller, a cane juice seller and a clothes drive."
 
-loops: [story, customers, camps, rural]
+loops: [story, customers_week, customers_last, customers_ask, customers_ready, camps, rural]
 
 story:
   title:
@@ -81,15 +72,45 @@ story:
       mr: "जवळचे रहिवासी तुम्हाला त्यांच्या वेळापत्रकात पाहतात."
 
 
-customers:
+customers_week:
+  orientation: "vertical"
   title:
-    en: "How residents use GhantiGo"
-  alt: "A resident lifts a phone by the window. The phone shows three sellers on this week's timetable, the spot one was last seen today, and a society count they raise by one. Then they check the calendar, ready for the evening."
+    en: "1 · Who is coming"
+  alt: "A resident looks out of a tall window, then holds up her phone. The phone shows this week's timetable: three sellers with their days and times."
   steps:
-    - en: "See who comes to your area this week."
-    - en: "See the landmark they were last seen at today."
-    - en: "Ask them to stop at your society."
-    - en: "Be ready when they come."
+    - en: "Which sellers come to my area this week?"
+    - en: "GhantiGo shows her area's timetable."
+    - en: "Fruit on Tuesday at ten. Noted."
+
+customers_last:
+  orientation: "vertical"
+  title:
+    en: "2 · Where he was today"
+  alt: "Past ten, and no fruit seller yet. Her phone shows where he was last seen today: Shanti Market, 25 minutes ago."
+  steps:
+    - en: "Past ten, and no fruit seller yet."
+    - en: "Last seen at Shanti Market, 25 minutes ago."
+    - en: "She judges the distance herself."
+
+customers_ask:
+  orientation: "vertical"
+  title:
+    en: "3 · Ask him to stop"
+  alt: "Her phone asks the seller to stop at Green Park Society. She taps, and the count of neighbours asking rises from three to four."
+  steps:
+    - en: "She wants him at her society."
+    - en: "Three neighbours asked. She taps too."
+    - en: "Now four are asking. He sees it."
+
+customers_ready:
+  orientation: "vertical"
+  title:
+    en: "4 · Be ready"
+  alt: "Morning light at the window. Sound rings drift in from the street, and she lifts her cloth bag and goes down."
+  steps:
+    - en: "Tuesday, a little after ten."
+    - en: "His bell rings down the lane."
+    - en: "She goes down with her bag."
 
 camps:
   title:
