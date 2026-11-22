@@ -1,9 +1,9 @@
-# /explain/ — an opening still (`tagline`, _includes/explain_opening.html), then three looping stories in `loops` order: sellers (`story`), camps, and rural.
+# /explain/ — an opening still (`tagline`, _includes/explain_opening.html), then four looping stories in `loops` order: sellers (`story`), residents (`customers`), camps, and rural.
 # Each story draws from _includes/explain_<key>.html and has a title, an optional tag, alt text for screen readers, and four steps.
 # To add a language: add it to `languages`, then add its code under `ui`, the tagline, and each story's title, tag and steps. A missing line falls back to English.
 
 title: "GhantiGo, explained"
-description: "GhantiGo in three short looping stories: how sellers plan their day, how camps are announced, and villages and towns after Pune."
+description: "GhantiGo in four short looping stories: how sellers plan their day, how residents see them, how camps are announced, and villages and towns after Pune."
 
 languages:
   - code: "en"
@@ -58,7 +58,7 @@ tagline:
   en: "Mohalle ka timetable"
 opening_alt: "A resident holds up a phone showing this week's timetable: a fruit seller, a cane juice seller and a clothes drive."
 
-loops: [story, camps, rural]
+loops: [story, customers, camps, rural]
 
 story:
   title:
@@ -80,6 +80,16 @@ story:
       hi: "पास के निवासी आपको अपने टाइमटेबल पर देखते हैं।"
       mr: "जवळचे रहिवासी तुम्हाला त्यांच्या वेळापत्रकात पाहतात."
 
+
+customers:
+  title:
+    en: "How residents use GhantiGo"
+  alt: "A resident lifts a phone by the window. The phone shows three sellers on this week's timetable, the spot one was last seen today, and a society count they raise by one. Then they check the calendar, ready for the evening."
+  steps:
+    - en: "See who comes to your area this week."
+    - en: "See the landmark they were last seen at today."
+    - en: "Ask them to stop at your society."
+    - en: "Be ready when they come."
 
 camps:
   title:

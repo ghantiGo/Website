@@ -285,8 +285,80 @@
         blink(tl, get('elder-eyes'), 15.7);
     };
 
+    var tellCustomers = function (tl, get, all) {
+        var head = all('#customers-resident > .head')[0];
+        var busyHead = get('busy-head');
+        var busyHand = get('busy-hand');
+        var eyes = get('resident-eyes');
+        var arm = get('resident-arm-r');
+        var sky = get('sky');
+        var pane = get('panel-screen');
+        var week = get('week');
+        var last = get('last');
+        var ask = get('ask');
+        var ready = get('ready');
+        var item = get('item-rise');
+        var icons = [get('icon-0'), get('icon-1'), get('icon-2')];
+        var days = [get('day-0'), get('day-1'), get('day-2')];
+        var tilt = function (deg, at, dur) {
+            tl.to([head, busyHead], {rotation: deg, duration: dur, ease: 'power2.inOut', svgOrigin: '0 96'}, at);
+        };
+        var look = function (x, at, dur) { tl.to(eyes, {x: x, duration: dur, ease: 'power2.out'}, at); };
+
+        tl.set([head, busyHead], {rotation: 0, y: 0, svgOrigin: '0 96'}, 0);
+        tl.set(eyes, {x: 0, y: 0}, 0);
+        tl.set(sky, {fill: '#FFF8E7'}, 0);
+        tl.set([busyHead, busyHand], {opacity: 0}, 0);
+        tl.set(item, {y: 520}, 0);
+        tl.set([week, last, ask, ready], {opacity: 0}, 0);
+        tl.set(icons, {opacity: 0}, 0);
+        tl.set(days, {fill: '#FFFFFF'}, 0);
+        tl.set(pane, {fill: '#D3D3D3'}, 0);
+        tl.set(get('count-3'), {y: 0}, 0);
+        tl.set(get('count-4'), {y: 200}, 0);
+        lower(tl, get, 'resident');
+
+        lift(tl, get, 'resident', 0.6);
+        tl.set(pane, {fill: '#FFDD19'}, 1.2);
+        tl.set(week, {opacity: 1}, 1.2);
+        icons.forEach(function (icon, k) {
+            var at = 1.8 + k * 0.3;
+            drop(tl, icon, at);
+            tl.set(days[k], {fill: '#333333'}, at + 0.45);
+        });
+
+        tl.to(sky, {fill: '#FFDD19', duration: 0.6, ease: 'power1.inOut'}, 4.5);
+        tl.to([busyHead, busyHand], {opacity: 1, duration: 0.5, ease: 'power1.out'}, 5.1);
+        tl.set(week, {opacity: 0}, 5.6);
+        tl.set(last, {opacity: 1}, 5.6);
+        pop(tl, get('last-icon'), '240 235', 5.6);
+        pop(tl, get('signpost'), '240 520', 5.8);
+        pop(tl, get('clock'), '240 730', 6);
+
+        tilt(-8, 6.2, 0.9);
+        look(-14, 6.2, 0.9);
+        tl.to([head, busyHead], {y: 8, duration: 0.2, yoyo: true, repeat: 1, ease: 'sine.inOut'}, 7.2);
+
+        tl.set(last, {opacity: 0}, 8.5);
+        tl.to(ask, {opacity: 1, duration: 0.6, ease: 'power1.inOut'}, 8.5);
+        tl.to(arm, {rotation: -18, duration: 0.14, yoyo: true, repeat: 1, ease: 'power1.inOut', svgOrigin: origin(arm)}, 9.1);
+        tl.to(get('count-3'), {y: -200, duration: 0.6, ease: 'power2.inOut'}, 9.1);
+        tl.to(get('count-4'), {y: 0, duration: 0.6, ease: 'power2.inOut'}, 9.1);
+
+        tl.to(arm, {rotation: 10, duration: 0.6, ease: 'power2.inOut', svgOrigin: origin(arm)}, 11);
+        tl.to(sky, {fill: '#E9A23B', duration: 0.6, ease: 'power1.inOut'}, 12.5);
+        tl.to([busyHead, busyHand], {opacity: 0, duration: 0.6, ease: 'power1.in'}, 13.1);
+        tl.to(item, {y: 0, duration: 0.8, ease: 'power2.out'}, 13.7);
+
+        tl.set(ask, {opacity: 0}, 14.5);
+        tl.to(ready, {opacity: 1, duration: 0.6, ease: 'power1.inOut'}, 14.5);
+        tilt(10, 15.1, 0.6);
+        look(14, 15.1, 0.6);
+    };
+
     var tellers = {
         story: {tell: tellMetro, kinds: ['fruit', 'cane', 'puja']},
+        customers: {tell: tellCustomers, beats: [0, 4.5, 8.5, 12.5], kinds: ['l1', 'l2', 'l3']},
         camps: {tell: tellCamps, beats: [0, 4, 8.5, 12.5], kinds: ['clothes', 'eye', 'forms']},
         rural: {tell: tellRural}
     };
