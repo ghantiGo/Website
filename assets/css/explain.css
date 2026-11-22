@@ -76,67 +76,6 @@
     text-transform: none;
 }
 
-.explain-tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: clamp(16px, 2.4vw, 28px);
-    overflow-x: auto;
-    scrollbar-width: none;
-}
-
-.explain-tab {
-    flex: none;
-    min-height: 48px;
-    padding: 0 20px;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--ink);
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.explain-tab[aria-pressed="true"] {
-    border-color: var(--brand);
-    background: var(--brand);
-    color: #FFFFFF;
-}
-
-.explain-deck + .explain-deck {
-    margin-top: clamp(48px, 7vw, 96px);
-}
-
-.explain-ready .explain-deck:not(.is-active) {
-    display: none;
-}
-
-.explain-ready .explain-deck + .explain-deck {
-    margin-top: 0;
-}
-
-.explain-deck-title {
-    margin-bottom: 12px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-}
-
-.explain-slides {
-    display: grid;
-    gap: clamp(32px, 5vw, 64px);
-}
-
-.explain-ready .explain-slides {
-    gap: 0;
-}
-
-.explain-ready .explain-slide:not(.is-active) {
-    display: none;
-}
-
 .explain-stage {
     overflow: hidden;
     border-radius: var(--radius);
@@ -157,58 +96,11 @@
     font-family: var(--face);
 }
 
-.explain-text {
-    display: grid;
-    justify-items: start;
-    gap: 8px;
-    margin-top: clamp(16px, 2.4vw, 28px);
-}
-
-.explain-ready .explain-text {
-    min-height: 8.5em;
-    align-content: start;
-}
-
 .explain-count {
     font-size: 0.82rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     color: var(--muted);
-}
-
-.explain-caption {
-    max-width: 34ch;
-    font-size: clamp(1.35rem, 2.8vw, 2.3rem);
-    font-weight: 700;
-    line-height: 1.2;
-    text-wrap: balance;
-}
-
-.explain-caption:lang(hi),
-.explain-caption:lang(mr) {
-    line-height: 1.45;
-}
-
-.explain-join {
-    margin-top: 12px;
-}
-
-.explain-bar {
-    margin-top: clamp(16px, 2.4vw, 28px);
-}
-
-.explain-progress {
-    height: 4px;
-    border-radius: 999px;
-    background: var(--rule);
-    overflow: hidden;
-}
-
-.explain-progress span {
-    display: block;
-    width: 0;
-    height: 100%;
-    background: var(--brand);
 }
 
 .explain-nav {
@@ -226,7 +118,6 @@
     border: 1px solid var(--rule);
 }
 
-.explain-btn[data-explain-prev] .icon,
 .explain-btn[data-story-prev] .icon {
     transform: scaleX(-1);
 }
@@ -234,33 +125,6 @@
 .explain-btn:disabled {
     opacity: 0.35;
     cursor: default;
-}
-
-.explain-dots {
-    display: flex;
-    align-items: center;
-}
-
-.explain-dot {
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 48px;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-}
-
-.explain-dot::before {
-    content: '';
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--rule);
-}
-
-.explain-dot[aria-current="true"]::before {
-    background: var(--brand);
 }
 
 .explain-play {
@@ -297,7 +161,25 @@
     padding-top: 0;
 }
 
-.explain-story .explain-stage {
+.explain-kinds {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0 0;
+}
+
+.explain-kinds span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #D3D3D3;
+}
+
+.explain-kinds .is-on {
+    background: #333333;
+}
+
+.explain-story .explain-stage,
+.explain-opening .explain-stage {
     background: #FBF5EA;
 }
 
@@ -333,18 +215,34 @@
 .explain-steps.is-playing .explain-step {
     max-width: 34ch;
     text-wrap: balance;
+    transition: opacity 0.4s ease;
 }
 
 .explain-steps.is-playing .explain-step:not(.is-active) {
     display: none;
 }
 
+.explain-steps.is-resting .explain-step.is-active {
+    opacity: 0.4;
+}
+
+.explain-opening {
+    margin: 0;
+}
+
+.explain-tagline {
+    margin-top: clamp(16px, 2.4vw, 28px);
+    font-stretch: 75%;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    line-height: 1;
+}
+
 .explain-story .explain-play {
     margin-left: 0;
 }
 
-.explain-vertical .explain-frame,
-.explain-vertical .explain-ready .explain-slide.is-active {
+.explain-vertical .explain-frame {
     container-type: inline-size;
     position: relative;
     display: block;
@@ -361,16 +259,14 @@
     overflow-x: clip;
 }
 
-.explain-vertical .explain-frame > *,
-.explain-vertical .explain-ready .explain-slide.is-active > * {
+.explain-vertical .explain-frame > * {
     position: absolute;
     left: 6cqi;
     right: 15cqi;
     margin: 0;
 }
 
-.explain-vertical .explain-frame > .explain-stage,
-.explain-vertical .explain-ready .explain-slide.is-active > .explain-stage {
+.explain-vertical .explain-frame > .explain-stage {
     top: 21%;
     left: 0;
     right: 0;
@@ -395,22 +291,14 @@
     font-size: 4cqi;
 }
 
-.explain-vertical .explain-steps,
-.explain-vertical .explain-ready .explain-slide.is-active > .explain-text {
+.explain-vertical .explain-steps {
     top: 61%;
 }
 
-.explain-vertical .explain-count,
-.explain-vertical .explain-join {
+.explain-vertical .explain-count {
     display: none;
 }
 
-.explain-vertical .explain-ready .explain-slide.is-active .explain-caption {
-    max-width: none;
-    font-size: 4.6cqi;
-}
-
-.explain-vertical .explain-caption,
 .explain-vertical .explain-steps.is-playing {
     min-height: 0;
     font-size: 5.2cqi;
@@ -420,10 +308,6 @@
     font-size: 4.6cqi;
 }
 
-.explain-vertical .explain-ready .explain-text {
-    min-height: 0;
-}
-
 .explain-vertical .explain-story-nav {
     justify-content: center;
 }
@@ -431,9 +315,5 @@
 @media (max-width: 700px) {
     .explain-stage {
         aspect-ratio: 25 / 17;
-    }
-
-    .explain-dot {
-        width: 22px;
     }
 }
