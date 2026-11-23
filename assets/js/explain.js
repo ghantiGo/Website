@@ -45,9 +45,10 @@
         each(document.querySelectorAll('[data-explain] [data-lang], [data-explain-story] [data-lang]'), function (el) { el.toggleAttribute('hidden', el.getAttribute('data-lang') !== lang); });
         loops.forEach(function (loop) {
             loop.button.textContent = word(loop.held ? 'play' : 'pause');
-            loop.button.hidden = mode !== 'auto';
-            loop.prev.hidden = mode !== 'manual';
-            loop.next.hidden = mode !== 'manual';
+            var manual = loop.manualOnly || mode === 'manual';
+            loop.button.hidden = manual;
+            loop.prev.hidden = !manual;
+            loop.next.hidden = !manual;
             loop.prev.disabled = loop.beat === 0;
             loop.prev.setAttribute('aria-label', word('previous'));
             loop.next.setAttribute('aria-label', word('next'));
@@ -216,73 +217,68 @@
         tl.to(mark, {opacity: 1, duration: 0.6, ease: 'power1.out'}, 4.8);
     };
 
+    var RURAL_SLIDE = 3.5, RURAL_DIM = 0.3, RURAL_STOP = 0.05;
+    var RURAL_TAP = {dropY: -235, joinY: 0};
+    var RURAL_SCENES = [
+        {active: 'top', dusk: true},
+        {active: 'bot', dusk: true, farmer: true},
+        {active: 'top', dusk: true, farmer: true, topCard: true, topCount: 5},
+        {active: 'top', dusk: true, farmer: true, topCard: true, topDay: true, topCount: 6},
+        {active: 'bot', farmer: true, topCard: true, topDay: true, topCount: 6, botCard: true, list: true},
+        {active: 'bot', farmer: true, topCard: true, topDay: true, topCount: 6, botCard: true, list: true, rowHi: true, tap: 'drop'},
+        {active: 'bot', farmer: true, topCard: true, topDay: true, topCount: 6, botCard: true, detail: true, botCount: 6},
+        {active: 'bot', farmer: true, topCard: true, topDay: true, topCount: 6, botCard: true, detail: true, botCount: 6, btnHi: true, tap: 'join'},
+        {active: 'top', farmer: true, topCard: true, topDay: true, topCount: 7, botCard: true, detail: true, botCount: 7, marker: true},
+        {active: 'none', topCard: true, topDay: true, topCount: 7, map: true, marks: true},
+        {active: 'none', topCard: true, topDay: true, topCount: 7, map: true, logo: true}
+    ];
+    var RURAL_BEATS = RURAL_SCENES.map(function (s, k) { return k * RURAL_SLIDE; });
+    var RURAL_STOPS = RURAL_BEATS.map(function (at) { return at + RURAL_STOP; });
+    var RURAL_LENGTH = RURAL_SCENES.length * RURAL_SLIDE;
+
     var ruralSplit = function (tl, get) {
         var split = get('split'), close = get('close'), farmerRoot = get('bot-farmer'), logo = get('logo');
         var story = split.closest('[data-explain-story]');
         var steps = story.querySelector('.explain-steps');
         var dusk = get('top-dusk'), topDim = get('top-dim'), botDim = get('bot-dim');
-        var topCard = get('top-card'), topIcon = get('top-icon'), topDay = get('top-day'), topSign = get('top-sign'), topFields = get('top-fields'), topC0 = get('top-count0'), topC6 = get('top-count6'), topC7 = get('top-count7');
+        var topCard = get('top-card'), topDay = get('top-day');
+        var topCounts = [0, 1, 2, 3, 4, 5, 6, 7].map(function (n) { return get('top-count' + n); });
         var botCard = get('bot-card'), botList = get('bot-list'), botRowHi = get('bot-rowhi'), botDay = get('bot-day'), botSign = get('bot-sign'), botFields = get('bot-fields'), botBtn = get('bot-btn'), botBtnHi = get('bot-btnhi'), botC6 = get('bot-count6'), botC7 = get('bot-count7');
-        var botTap = get('bot-tap'), marker = get('bot-marker');
+        var botTap = get('bot-tap'), marker = get('bot-marker'), map = get('map');
         var marks = [0, 1, 2, 3, 4, 5, 6].map(function (k) { return get('full-mark-' + k); });
-        var pilotHead = get('top-pilot').querySelector('.head');
-        var ease = 'sine.inOut';
+        var on = function (flag) { return flag ? 1 : 0; };
 
         tl.set(split, {opacity: 1}, 0);
-        tl.set(close, {opacity: 0}, 0);
         tl.set(steps, {opacity: 1}, 0);
-        tl.set(logo, {opacity: 0}, 0);
-        tl.set(get('map'), {opacity: 0}, 0);
-        tl.set(marks, {opacity: 0}, 0);
-        tl.set(farmerRoot, {opacity: 0}, 0);
-        tl.set(farmerRoot, {opacity: 1}, 2.8);
 
-        tl.set(dusk, {opacity: 1}, 0);
-        tl.to(dusk, {opacity: 0, duration: 1, ease: ease}, 11.5);
+        RURAL_SCENES.forEach(function (s, k) {
+            var t = RURAL_BEATS[k];
+            var dimOf = function (side) { return s.active === 'none' || s.active === side ? 0 : RURAL_DIM; };
 
-        tl.set(topCard, {opacity: 0}, 0);
-        tl.set(topCard, {opacity: 1}, 5.0);
-        var topCounts = [0, 1, 2, 3, 4, 5, 6, 7].map(function (n) { return get('top-count' + n); });
-        tl.set([topIcon, topSign, topFields], {opacity: 1}, 5.0);
-        tl.set(topCounts.slice(1), {opacity: 0}, 0);
-        tl.set(topC0, {opacity: 1}, 5.0);
-        for (var n = 1; n <= 6; n++) { tl.set(topCounts[n - 1], {opacity: 0}, 5.0 + 0.8 * n); tl.set(topCounts[n], {opacity: 1}, 5.0 + 0.8 * n); }
-        tl.set(topC6, {opacity: 0}, 17.0);
-        tl.set(topC7, {opacity: 1}, 17.0);
-        tl.set(topDay, {opacity: 0}, 0);
-        tl.to(topDay, {opacity: 1, duration: 0.5, ease: ease}, 6.5);
+            tl.set(dusk, {opacity: on(s.dusk)}, t);
+            tl.set(topDim, {opacity: dimOf('top')}, t);
+            tl.set(botDim, {opacity: dimOf('bot')}, t);
 
-        tl.set([topDim, botDim], {opacity: 0}, 0);
-        tl.to(botDim, {opacity: 0.3, duration: 0.5, ease: ease}, 5.0);
-        tl.to(topDim, {opacity: 0.3, duration: 0.5, ease: ease}, 9.5);
-        tl.to(botDim, {opacity: 0, duration: 0.5, ease: ease}, 9.5);
-        tl.to(topDim, {opacity: 0, duration: 0.5, ease: ease}, 17.0);
-        tl.to(botDim, {opacity: 0.3, duration: 0.5, ease: ease}, 17.0);
-        tl.set([topDim, botDim], {opacity: 0}, 22.1);
+            tl.set(farmerRoot, {opacity: on(s.farmer)}, t);
+            tl.set(topCard, {opacity: on(s.topCard)}, t);
+            tl.set(topDay, {opacity: on(s.topDay)}, t);
+            topCounts.forEach(function (el, n) { tl.set(el, {opacity: on(s.topCount === n)}, t); });
 
-        tl.set([botCard, botList, botRowHi, botDay, botSign, botFields, botBtn, botBtnHi, botC6, botC7, botTap, marker], {opacity: 0}, 0);
-        tl.set(botTap, {x: 0, y: 0}, 0);
-        tl.set([botCard, botList], {opacity: 1}, 10.3);
-        tl.set(botTap, {opacity: 1, x: 0, y: -235}, 12.6);
-        tl.set(botRowHi, {opacity: 1}, 12.6);
-        tl.set([botTap, botRowHi], {opacity: 0}, 13.0);
-        tl.set(botList, {opacity: 0}, 13.0);
-        tl.set([botDay, botSign, botFields, botBtn, botC6], {opacity: 1}, 13.0);
-        tl.set(botTap, {opacity: 1, x: 0, y: 0}, 16.6);
-        tl.set(botBtnHi, {opacity: 1}, 16.6);
-        tl.set([botTap, botBtnHi], {opacity: 0}, 17.0);
-        tl.set(botC6, {opacity: 0}, 17.0);
-        tl.set(botC7, {opacity: 1}, 17.0);
-        tl.to(marker, {opacity: 1, duration: 0.5, ease: ease}, 17.3);
+            tl.set(botCard, {opacity: on(s.botCard)}, t);
+            tl.set(botList, {opacity: on(s.list)}, t);
+            tl.set(botRowHi, {opacity: on(s.rowHi)}, t);
+            tl.set([botDay, botSign, botFields, botBtn], {opacity: on(s.detail)}, t);
+            tl.set(botC6, {opacity: on(s.botCount === 6)}, t);
+            tl.set(botC7, {opacity: on(s.botCount === 7)}, t);
+            tl.set(botBtnHi, {opacity: on(s.btnHi)}, t);
+            tl.set(botTap, {opacity: on(s.tap), x: 0, y: s.tap === 'drop' ? RURAL_TAP.dropY : RURAL_TAP.joinY}, t);
+            tl.set(marker, {opacity: on(s.marker)}, t);
 
-        tl.to(pilotHead, {rotation: 8, svgOrigin: origin(pilotHead), duration: 0.2, yoyo: true, repeat: 1, ease: 'sine.inOut'}, 19.5);
-        tl.set([botCard, farmerRoot, marker, botTap], {opacity: 0}, 22.1);
-        tl.set(get('map'), {opacity: 1}, 22.1);
-        tl.set(close, {opacity: 1}, 22.1);
-        tl.to(marks, {opacity: 1, duration: 0.5, ease: ease}, 22.5);
-
-        tl.set(steps, {opacity: 0}, 24.9);
-        tl.to(logo, {opacity: 1, duration: 0.4, ease: ease}, 24.9);
+            tl.set(close, {opacity: on(s.map)}, t);
+            tl.set(map, {opacity: on(s.map)}, t);
+            marks.forEach(function (el) { tl.set(el, {opacity: on(s.marks)}, t); });
+            tl.set(logo, {opacity: on(s.logo)}, t);
+        });
     };
 
     var lift = function (tl, get, who, at) {
@@ -469,7 +465,7 @@
         customers_ask: {tell: tellAsk, beats: [0, 2.7, 5.4], length: 9, end: 9},
         customers_ready: {tell: tellReady, beats: [0, 2.7, 5.4], length: 9, end: 9},
         camps: {tell: tellCamps, beats: [0, 4, 8.5, 12.5], kinds: ['clothes', 'eye', 'forms']},
-        rural_drone: {tell: ruralSplit, beats: [0, 2.8, 6.5, 10.3, 13.3, 16.3, 19.1, 22.1], holds: [2.75, 6.45, 10.25, 13.25, 16.25, 19.05, 22.05], length: 26, end: 25.9},
+        rural_drone: {tell: ruralSplit, beats: RURAL_BEATS, holds: RURAL_STOPS, manualOnly: true, length: RURAL_LENGTH, end: RURAL_LENGTH},
         rural_harvest: {tell: ruralSeller(1), beats: [0], length: 9, end: 9},
         rural_vet: {tell: ruralSeller(2), beats: [0], length: 9, end: 9},
         rural_week: {tell: ruralWeek, beats: [0], length: 6, end: 6}
@@ -512,7 +508,7 @@
             show();
         };
         var loop = {button: section.querySelector('[data-story-play]'), prev: section.querySelector('[data-story-prev]'),
-                    next: section.querySelector('[data-story-next]'), held: false, seen: false, waiting: false, beat: 0,
+                    next: section.querySelector('[data-story-next]'), held: false, seen: false, waiting: false, beat: 0, manualOnly: !!teller.manualOnly,
                     line: gsap.timeline({paused: true, repeat: -1, onRepeat: function () { shift(1); }})};
         loop.holder = holder;
         if (holder) { loop.button.parentNode.appendChild(holder); show(); }
@@ -523,8 +519,9 @@
             count.textContent = (k + 1) + ' / ' + steps.length;
             paint();
         };
+        var manual = function () { return loop.manualOnly || mode === 'manual'; };
         var hold = function () {
-            if (mode !== 'manual') return;
+            if (!manual()) return;
             loop.waiting = true;
             loop.line.pause();
         };
@@ -540,9 +537,9 @@
         count.hidden = false;
         mark(0);
         loop.run = function () {
-            var still = !loop.seen || (mode === 'manual' ? loop.waiting : loop.held);
+            var still = !loop.seen || (manual() ? loop.waiting : loop.held);
             if (still) loop.line.pause(); else loop.line.play();
-            if (loop.holder) loop.holder.hidden = mode !== 'manual';
+            if (loop.holder) loop.holder.hidden = !manual();
             paint();
         };
         var go = function (k) {
@@ -578,9 +575,9 @@
     if (!calm) each(document.querySelectorAll('[data-explain-story]'), tellStory);
 
     document.addEventListener('keydown', function (event) {
-        if (mode !== 'manual' || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
         var active = loops.filter(function (item) { return item.seen; })[0];
-        if (!active) return;
+        if (!active || !(active.manualOnly || mode === 'manual')) return;
         event.preventDefault();
         (event.key === 'ArrowLeft' ? active.prev : active.next).click();
     });
