@@ -221,17 +221,18 @@
         var story = split.closest('[data-explain-story]');
         var steps = story.querySelector('.explain-steps');
         var dusk = get('top-dusk'), topDim = get('top-dim'), botDim = get('bot-dim');
-        var topCard = get('top-card'), topIcon = get('top-icon'), topDay = get('top-day'), topSign = get('top-sign'), topFields = get('top-fields'), topC6 = get('top-count6'), topC7 = get('top-count7');
-        var botCard = get('bot-card'), botIcon = get('bot-icon'), botDay = get('bot-day'), botSign = get('bot-sign'), botFields = get('bot-fields'), botC6 = get('bot-count6'), botC7 = get('bot-count7');
+        var topCard = get('top-card'), topIcon = get('top-icon'), topDay = get('top-day'), topSign = get('top-sign'), topFields = get('top-fields'), topC0 = get('top-count0'), topC6 = get('top-count6'), topC7 = get('top-count7');
+        var botCard = get('bot-card'), botIcon = get('bot-icon'), botDay = get('bot-day'), botSign = get('bot-sign'), botFields = get('bot-fields'), botC0 = get('bot-count0'), botC6 = get('bot-count6'), botC7 = get('bot-count7');
         var botTap = get('bot-tap'), marker = get('bot-marker');
-        var pilotHead = get('top-pilot').querySelector('.head');
         var marks = [0, 1, 2, 3, 4, 5, 6].map(function (k) { return get('full-mark-' + k); });
+        var pilotHead = get('top-pilot').querySelector('.head');
         var ease = 'sine.inOut';
 
         tl.set(split, {opacity: 1}, 0);
         tl.set(close, {opacity: 0}, 0);
         tl.set(steps, {opacity: 1}, 0);
         tl.set(logo, {opacity: 0}, 0);
+        tl.set(get('map'), {opacity: 0}, 0);
         tl.set(marks, {opacity: 0}, 0);
         tl.set(farmerRoot, {opacity: 0}, 0);
         tl.set(farmerRoot, {opacity: 1}, 2.5);
@@ -241,8 +242,11 @@
 
         tl.set(topCard, {opacity: 0}, 0);
         tl.set(topCard, {opacity: 1}, 5.0);
-        tl.set([topIcon, topSign, topFields, topC6], {opacity: 1}, 5.0);
-        tl.set([topC7], {opacity: 0}, 0);
+        var topCounts = [0, 1, 2, 3, 4, 5, 6, 7].map(function (n) { return get('top-count' + n); });
+        tl.set([topIcon, topSign, topFields], {opacity: 1}, 5.0);
+        tl.set(topCounts.slice(1), {opacity: 0}, 0);
+        tl.set(topC0, {opacity: 1}, 5.0);
+        for (var n = 1; n <= 6; n++) { tl.set(topCounts[n - 1], {opacity: 0}, 5.0 + 0.8 * n); tl.set(topCounts[n], {opacity: 1}, 5.0 + 0.8 * n); }
         tl.set(topC6, {opacity: 0}, 11.0);
         tl.set(topC7, {opacity: 1}, 11.0);
         tl.set(topDay, {opacity: 0}, 0);
@@ -257,16 +261,19 @@
         tl.set([topDim, botDim], {opacity: 0}, 17.5);
 
         tl.set([botCard, botIcon, botDay, botSign, botFields, botC6, botC7, botTap, marker], {opacity: 0}, 0);
-        tl.set([botCard, botIcon, botDay, botSign, botFields, botC6], {opacity: 1}, 10.0);
+        tl.set([botCard, botIcon, botDay, botSign, botFields, botC0], {opacity: 1}, 10.0);
+        tl.set(botC0, {opacity: 0}, 10.3);
+        tl.set(botC6, {opacity: 1}, 10.3);
         tl.set(botTap, {opacity: 1}, 10.6);
         tl.set(botTap, {opacity: 0}, 11.0);
         tl.set(botC6, {opacity: 0}, 11.0);
         tl.set(botC7, {opacity: 1}, 11.0);
         tl.to(marker, {opacity: 1, duration: 0.5, ease: ease}, 12.0);
 
-        tl.to(pilotHead, {rotation: 8, svgOrigin: origin(pilotHead), duration: 0.2, yoyo: true, repeat: 1, ease: 'sine.inOut'}, 14.5);
 
+        tl.to(pilotHead, {rotation: 8, svgOrigin: origin(pilotHead), duration: 0.2, yoyo: true, repeat: 1, ease: 'sine.inOut'}, 14.5);
         tl.set([botCard, farmerRoot, marker, botTap], {opacity: 0}, 17.5);
+        tl.set(get('map'), {opacity: 1}, 17.5);
         tl.set(close, {opacity: 1}, 17.5);
         tl.to(marks, {opacity: 1, duration: 0.5, ease: ease}, 17.9);
 

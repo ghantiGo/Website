@@ -345,11 +345,11 @@
     display: grid;
     align-content: center;
     text-align: center;
-    font-size: 4.6cqi;
+    font-size: 5.4cqi;
     line-height: 1.1;
 }
 .explain-story[data-orientation="vertical"][data-explain-story="rural_drone"] .explain-steps.is-playing {
-    font-size: 4.6cqi;
+    font-size: 5.4cqi;
     min-height: 0;
 }
 .explain-story[data-orientation="vertical"][data-explain-story="rural_drone"] .explain-steps:not(.is-playing) .explain-step:not(:last-child) {
