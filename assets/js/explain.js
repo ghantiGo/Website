@@ -42,7 +42,7 @@
         each(modes, function (button) { button.setAttribute('aria-pressed', String(button.getAttribute('data-mode') === mode)); });
         each(root.querySelectorAll('[data-ui]'), function (el) { el.textContent = word(el.getAttribute('data-ui')); });
         each(root.querySelectorAll('[data-ui-label]'), function (el) { el.setAttribute('aria-label', word(el.getAttribute('data-ui-label'))); });
-        each(document.querySelectorAll('[data-explain] [data-lang], [data-explain-story] [data-lang]'), function (el) { el.hidden = el.getAttribute('data-lang') !== lang; });
+        each(document.querySelectorAll('[data-explain] [data-lang], [data-explain-story] [data-lang]'), function (el) { el.toggleAttribute('hidden', el.getAttribute('data-lang') !== lang); });
         loops.forEach(function (loop) {
             loop.button.textContent = word(loop.held ? 'play' : 'pause');
             loop.button.hidden = mode !== 'auto';

@@ -335,7 +335,7 @@
     border: 0;
 }
 .explain-story[data-orientation="vertical"][data-explain-story="rural_drone"] .explain-steps {
-    top: 77.34%;
+    top: 48.7%;
     bottom: auto;
     left: 0;
     right: 0;
@@ -354,6 +354,13 @@
 }
 .explain-story[data-orientation="vertical"][data-explain-story="rural_drone"] .explain-steps:not(.is-playing) .explain-step:not(:last-child) {
     display: none;
+}
+.explain-story[data-orientation="vertical"][data-explain-story="rural_drone"] .explain-step {
+    justify-self: center;
+    width: fit-content;
+    padding: 0.4cqi 3cqi;
+    border-radius: 999px;
+    background: #FBF5EA;
 }
 
 .explain-story[data-orientation="vertical"] .explain-story-nav {

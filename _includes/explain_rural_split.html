@@ -4,12 +4,12 @@
 <defs>
 <clipPath id="{{ p }}-topfig"><rect x="0" y="0" width="1080" height="690"/></clipPath>
 <clipPath id="{{ p }}-topwin"><rect x="0" y="270" width="1080" height="607.5"/></clipPath>
-<clipPath id="{{ p }}-botwin"><rect x="0" y="877.5" width="1080" height="607.5"/></clipPath>
+<clipPath id="{{ p }}-botwin"><rect x="0" y="1077.5" width="1080" height="607.5"/></clipPath>
 <pattern id="{{ p }}-field" width="200" height="160" patternUnits="userSpaceOnUse"><use href="#gg-p-wheat" x="20" y="30" width="150" height="55"/></pattern>
 </defs>
 <rect width="1080" height="1920" fill="#FBF5EA"/>
 <g id="{{ p }}-split">
-<g clip-path="url(#{{ p }}-topwin)"><g id="{{ p }}-top-plate" transform="translate(0 170)">
+<g clip-path="url(#{{ p }}-topwin)"><g id="{{ p }}-top-plate" transform="translate(0 30)">
 <rect x="0" y="0" width="1080" height="690" fill="#FBF5EA"/>
 {% include boards/sun.html id=sunid x=780 y=340 %}
 <rect id="{{ p }}-top-dusk" x="0" y="0" width="1080" height="690" fill="#F3D6A4" opacity="0"/>
@@ -20,17 +20,17 @@
 <use href="#gg-p-drone-case" x="600" y="520" width="240" height="165"/>
 <use href="#gg-p-drone-rest" x="620" y="460" width="200" height="100"/>
 {%- assign pilot = p | append: '-top-pilot' -%}
-<g clip-path="url(#{{ p }}-topfig)"><g transform="translate(300 465) scale(0.75)">{% include boards/mascot.html id=pilot role="partner" cap="#0E3B2E" phone=true look='right' %}</g></g>
+<g clip-path="url(#{{ p }}-topfig)"><g transform="translate(300 414) scale(0.68)">{% include boards/mascot.html id=pilot role="partner" cap="#0E3B2E" phone=true look='right' %}</g></g>
 <g id="{{ p }}-top-card" opacity="1">{% include boards/split-phone.html k=p side='top' dy=0 case='#0E3B2E' %}</g>
 <rect id="{{ p }}-top-dim" x="0" y="0" width="1080" height="970" fill="#333333" opacity="0"/>
 </g></g>
-<g clip-path="url(#{{ p }}-botwin)"><g id="{{ p }}-bot-plate" transform="translate(0 77.5)">
+<g clip-path="url(#{{ p }}-botwin)"><g id="{{ p }}-bot-plate" transform="translate(0 277.5)">
 <rect x="0" y="810" width="1080" height="440" fill="#FBF5EA"/>
 <rect x="0" y="1250" width="1080" height="670" fill="#E9C48F"/>
 <rect x="0" y="1250" width="1080" height="670" fill="url(#{{ p }}-field)"/>
 <path d="M0 1250H1080" fill="none" stroke="#333333" stroke-width="6"/>
 <rect x="225" y="1020" width="30" height="230" fill="#E9C48F" stroke="#333333" stroke-width="6"/>
-<ellipse cx="240" cy="950" rx="90" ry="70" fill="#FFFFFF" stroke="#333333" stroke-width="6"/>
+<g id="{{ p }}-neem"><circle cx="240" cy="925" r="64" fill="#A9D3A0" stroke="#333333" stroke-width="6"/><circle cx="180" cy="955" r="50" fill="#A9D3A0" stroke="#333333" stroke-width="6"/><circle cx="300" cy="955" r="50" fill="#A9D3A0" stroke="#333333" stroke-width="6"/><circle cx="205" cy="890" r="52" fill="#A9D3A0" stroke="#333333" stroke-width="6"/><circle cx="275" cy="890" r="52" fill="#A9D3A0" stroke="#333333" stroke-width="6"/><circle cx="240" cy="870" r="56" fill="#A9D3A0" stroke="#333333" stroke-width="6"/><circle cx="240" cy="980" r="46" fill="#A9D3A0" stroke="#333333" stroke-width="6"/></g>
 {%- assign farmer = p | append: '-bot-farmer' -%}
 <g transform="translate(760 991) scale(0.85)">{% include boards/mascot.html id=farmer phone=true look='left' %}</g>
 <use id="{{ p }}-bot-marker" href="#gg-p-marker" x="300" y="1133" width="50" height="117" opacity="0"/>
@@ -56,7 +56,10 @@
 </g></g>
 </g>
 <g id="{{ p }}-logo" opacity="0">
-<g transform="translate(250 1494) scale(0.07)"><rect width="1024" height="1024" rx="230" fill="#E0563B"/><path fill="#FFFFFF" d="M512 860 C468 800 238 640 238 430 C238 280 360 166 512 166 C664 166 786 280 786 430 C786 640 556 800 512 860 Z"/><g fill="#E0563B" transform="rotate(-14 512 440)"><path d="M512 284 C600 284 636 344 638 414 L640 462 C642 490 668 500 690 512 C712 524 704 548 680 548 L344 548 C320 548 312 524 334 512 C356 500 382 490 384 462 L386 414 C388 344 424 284 512 284 Z"/><circle cx="512" cy="636" r="44"/></g></g>
-<text x="344" y="1556" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="700" fill="#333333">{{ site.data.site.brand_name }}</text>
+<g transform="translate(400 937) scale(0.055)"><rect width="1024" height="1024" rx="230" fill="#E0563B"/><path fill="#FFFFFF" d="M512 860 C468 800 238 640 238 430 C238 280 360 166 512 166 C664 166 786 280 786 430 C786 640 556 800 512 860 Z"/><g fill="#E0563B" transform="rotate(-14 512 440)"><path d="M512 284 C600 284 636 344 638 414 L640 462 C642 490 668 500 690 512 C712 524 704 548 680 548 L344 548 C320 548 312 524 334 512 C356 500 382 490 384 462 L386 414 C388 344 424 284 512 284 Z"/><circle cx="512" cy="636" r="44"/></g></g>
+<text x="470" y="978" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#333333">{{ site.data.site.brand_name }}</text>
+<text lang="en" data-lang="en" x="540" y="1019" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#333333">Mohalle ka Timetable</text>
+<text lang="mr" data-lang="mr" hidden x="540" y="1019" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#333333">परिसराचे टाइमटेबल</text>
+<text lang="hi" data-lang="hi" hidden x="540" y="1019" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#333333">मोहल्ले का टाइमटेबल</text>
 </g>
 </svg>
