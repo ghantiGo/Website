@@ -263,7 +263,7 @@
         tl.set([botCard, botList, botRowHi, botDay, botSign, botFields, botBtn, botBtnHi, botC6, botC7, botTap, marker], {opacity: 0}, 0);
         tl.set(botTap, {x: 0, y: 0}, 0);
         tl.set([botCard, botList], {opacity: 1}, 10.3);
-        tl.set(botTap, {opacity: 1, x: 0, y: -239}, 12.6);
+        tl.set(botTap, {opacity: 1, x: 0, y: -235}, 12.6);
         tl.set(botRowHi, {opacity: 1}, 12.6);
         tl.set([botTap, botRowHi], {opacity: 0}, 13.0);
         tl.set(botList, {opacity: 0}, 13.0);
