@@ -222,7 +222,7 @@
         var steps = story.querySelector('.explain-steps');
         var dusk = get('top-dusk'), topDim = get('top-dim'), botDim = get('bot-dim');
         var topCard = get('top-card'), topIcon = get('top-icon'), topDay = get('top-day'), topSign = get('top-sign'), topFields = get('top-fields'), topC0 = get('top-count0'), topC6 = get('top-count6'), topC7 = get('top-count7');
-        var botCard = get('bot-card'), botIcon = get('bot-icon'), botDay = get('bot-day'), botSign = get('bot-sign'), botFields = get('bot-fields'), botC0 = get('bot-count0'), botC6 = get('bot-count6'), botC7 = get('bot-count7');
+        var botCard = get('bot-card'), botList = get('bot-list'), botRowHi = get('bot-rowhi'), botDay = get('bot-day'), botSign = get('bot-sign'), botFields = get('bot-fields'), botBtn = get('bot-btn'), botBtnHi = get('bot-btnhi'), botC6 = get('bot-count6'), botC7 = get('bot-count7');
         var botTap = get('bot-tap'), marker = get('bot-marker');
         var marks = [0, 1, 2, 3, 4, 5, 6].map(function (k) { return get('full-mark-' + k); });
         var pilotHead = get('top-pilot').querySelector('.head');
@@ -247,8 +247,8 @@
         tl.set(topCounts.slice(1), {opacity: 0}, 0);
         tl.set(topC0, {opacity: 1}, 5.0);
         for (var n = 1; n <= 6; n++) { tl.set(topCounts[n - 1], {opacity: 0}, 5.0 + 0.8 * n); tl.set(topCounts[n], {opacity: 1}, 5.0 + 0.8 * n); }
-        tl.set(topC6, {opacity: 0}, 11.0);
-        tl.set(topC7, {opacity: 1}, 11.0);
+        tl.set(topC6, {opacity: 0}, 12.2);
+        tl.set(topC7, {opacity: 1}, 12.2);
         tl.set(topDay, {opacity: 0}, 0);
         tl.to(topDay, {opacity: 1, duration: 0.5, ease: ease}, 6.0);
 
@@ -260,15 +260,20 @@
         tl.to(botDim, {opacity: 0.3, duration: 0.5, ease: ease}, 13.0);
         tl.set([topDim, botDim], {opacity: 0}, 17.5);
 
-        tl.set([botCard, botIcon, botDay, botSign, botFields, botC6, botC7, botTap, marker], {opacity: 0}, 0);
-        tl.set([botCard, botIcon, botDay, botSign, botFields, botC0], {opacity: 1}, 10.0);
-        tl.set(botC0, {opacity: 0}, 10.3);
-        tl.set(botC6, {opacity: 1}, 10.3);
-        tl.set(botTap, {opacity: 1}, 10.6);
-        tl.set(botTap, {opacity: 0}, 11.0);
-        tl.set(botC6, {opacity: 0}, 11.0);
-        tl.set(botC7, {opacity: 1}, 11.0);
-        tl.to(marker, {opacity: 1, duration: 0.5, ease: ease}, 12.0);
+        tl.set([botCard, botList, botRowHi, botDay, botSign, botFields, botBtn, botBtnHi, botC6, botC7, botTap, marker], {opacity: 0}, 0);
+        tl.set(botTap, {x: 0, y: 0}, 0);
+        tl.set([botCard, botList], {opacity: 1}, 10.0);
+        tl.set(botTap, {opacity: 1, x: 0, y: -239}, 10.6);
+        tl.set(botRowHi, {opacity: 1}, 10.6);
+        tl.set([botTap, botRowHi], {opacity: 0}, 11.0);
+        tl.set(botList, {opacity: 0}, 11.0);
+        tl.set([botDay, botSign, botFields, botBtn, botC6], {opacity: 1}, 11.0);
+        tl.set(botTap, {opacity: 1, x: 0, y: 0}, 11.8);
+        tl.set(botBtnHi, {opacity: 1}, 11.8);
+        tl.set([botTap, botBtnHi], {opacity: 0}, 12.2);
+        tl.set(botC6, {opacity: 0}, 12.2);
+        tl.set(botC7, {opacity: 1}, 12.2);
+        tl.to(marker, {opacity: 1, duration: 0.5, ease: ease}, 12.5);
 
 
         tl.to(pilotHead, {rotation: 8, svgOrigin: origin(pilotHead), duration: 0.2, yoyo: true, repeat: 1, ease: 'sine.inOut'}, 14.5);
