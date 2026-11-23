@@ -253,7 +253,7 @@
     container-type: inline-size;
     position: relative;
     display: block;
-    width: min(100vw, calc((100svh - var(--nav-h)) * 9 / 16));
+    width: var(--board);
     aspect-ratio: 9 / 16;
     margin-left: 50%;
     translate: -50% 0;
@@ -363,8 +363,69 @@
     background: #FBF5EA;
 }
 
+/* Vertical stories: the board is centred and the controls sit in the gutters beside it, outside the recorded frame. Below 700px there is no gutter, so the controls form a row under the board. */
+.explain-story[data-orientation="vertical"] {
+    --board: min(100vw, calc((100svh - var(--nav-h)) * 9 / 16));
+    --nav-size: 64px;
+}
+
+.explain-story[data-orientation="vertical"] .explain-story-nav .explain-btn {
+    width: var(--nav-size);
+    height: var(--nav-size);
+}
+
+.explain-story[data-orientation="vertical"] .explain-story-nav .explain-play {
+    min-height: var(--nav-size);
+}
+
+.explain-story[data-orientation="vertical"] .explain-story-nav .icon {
+    width: 30px;
+    height: 30px;
+}
+
 .explain-story[data-orientation="vertical"] .explain-story-nav {
     justify-content: center;
+}
+
+@media (min-width: 700px) {
+    .explain-story[data-orientation="vertical"] .wrap {
+        position: relative;
+    }
+
+    .explain-story[data-orientation="vertical"] .explain-story-nav {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: calc(var(--board) * 16 / 9);
+        margin: 0;
+        display: block;
+        pointer-events: none;
+    }
+
+    .explain-story[data-orientation="vertical"] .explain-story-nav .explain-btn,
+    .explain-story[data-orientation="vertical"] .explain-story-nav .explain-play {
+        position: absolute;
+        margin: 0;
+        pointer-events: auto;
+    }
+
+    .explain-story[data-orientation="vertical"] [data-story-prev] {
+        left: calc(50% - var(--board) / 2 - var(--nav-size) - 24px);
+        top: 50%;
+        translate: 0 -50%;
+    }
+
+    .explain-story[data-orientation="vertical"] [data-story-next] {
+        left: calc(50% + var(--board) / 2 + 24px);
+        top: 50%;
+        translate: 0 -50%;
+    }
+
+    .explain-story[data-orientation="vertical"] .explain-story-nav .explain-play {
+        left: calc(50% + var(--board) / 2 + 24px);
+        top: calc(50% + var(--nav-size) + 24px);
+    }
 }
 
 @media (max-width: 700px) {

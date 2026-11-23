@@ -17,7 +17,7 @@
 
     var lang = params.get('lang') || stored('gg-explain-lang') || 'en';
     if (!ui[lang]) lang = 'en';
-    var mode = params.get('mode') === 'manual' || calm ? 'manual' : 'auto';
+    var mode = !calm && params.get('mode') === 'auto' ? 'auto' : 'manual';
     var loops = [];
 
     var word = function (key) { return ui[lang][key] || ui.en[key]; };
@@ -44,11 +44,8 @@
         each(root.querySelectorAll('[data-ui-label]'), function (el) { el.setAttribute('aria-label', word(el.getAttribute('data-ui-label'))); });
         each(document.querySelectorAll('[data-explain] [data-lang], [data-explain-story] [data-lang]'), function (el) { el.toggleAttribute('hidden', el.getAttribute('data-lang') !== lang); });
         loops.forEach(function (loop) {
-            loop.button.textContent = word(loop.held ? 'play' : 'pause');
-            var manual = loop.manualOnly || mode === 'manual';
-            loop.button.hidden = manual;
-            loop.prev.hidden = !manual;
-            loop.next.hidden = !manual;
+            loop.button.textContent = word(loop.stepping() ? (loop.isStepping() ? 'pause' : 'play') : (loop.held ? 'play' : 'pause'));
+            loop.button.hidden = loop.manualOnly;
             loop.prev.disabled = loop.beat === 0;
             loop.prev.setAttribute('aria-label', word('previous'));
             loop.next.setAttribute('aria-label', word('next'));
@@ -59,7 +56,7 @@
     each(modes, function (button) {
         button.addEventListener('click', function () {
             mode = button.getAttribute('data-mode');
-            loops.forEach(function (loop) { loop.waiting = false; loop.run(); });
+            loops.forEach(function (loop) { loop.stop(); loop.waiting = true; loop.run(); });
             paint();
         });
     });
@@ -69,6 +66,7 @@
         paint();
     });
 
+    var STEP_SECONDS = 3;
     var BEATS = [0, 4.6, 8.6, 12.8];
     var END = 16.5;
     var LENGTH = 18;
@@ -223,62 +221,64 @@
         {active: 'top', dusk: true},
         {active: 'bot', dusk: true, farmer: true},
         {active: 'top', dusk: true, farmer: true, topCard: true, topCount: 5},
-        {active: 'top', dusk: true, farmer: true, topCard: true, topDay: true, topCount: 6},
-        {active: 'bot', farmer: true, topCard: true, topDay: true, topCount: 6, botCard: true, list: true},
-        {active: 'bot', farmer: true, topCard: true, topDay: true, topCount: 6, botCard: true, list: true, rowHi: true, tap: 'drop'},
-        {active: 'bot', farmer: true, topCard: true, topDay: true, topCount: 6, botCard: true, detail: true, botCount: 6},
-        {active: 'bot', farmer: true, topCard: true, topDay: true, topCount: 6, botCard: true, detail: true, botCount: 6, btnHi: true, tap: 'join'},
-        {active: 'top', farmer: true, topCard: true, topDay: true, topCount: 7, botCard: true, detail: true, botCount: 7, marker: true},
-        {active: 'none', topCard: true, topDay: true, topCount: 7, map: true, marks: true},
-        {active: 'none', topCard: true, topDay: true, topCount: 7, map: true, logo: true}
+        {active: 'top', dusk: true, farmer: true, topCard: true, topDay: true, topCount: 5},
+        {active: 'bot', farmer: true, topCard: true, topDay: true, topCount: 5, botCard: true, list: true},
+        {active: 'bot', farmer: true, topCard: true, topDay: true, topCount: 5, botCard: true, list: true, rowHi: true, tap: 'drop'},
+        {active: 'bot', farmer: true, topCard: true, topDay: true, topCount: 5, botCard: true, detail: true, botCount: 5},
+        {active: 'bot', farmer: true, topCard: true, topDay: true, topCount: 5, botCard: true, detail: true, botCount: 5, btnHi: true, tap: 'join'},
+        {active: 'top', farmer: true, topCard: true, topDay: true, topCount: 6, botCard: true, detail: true, botCount: 6, marker: true},
+        {active: 'none', topCard: true, topDay: true, topCount: 6, map: true, marks: true},
+        {active: 'none', topCard: true, topDay: true, topCount: 6, map: true, logo: true}
     ];
     var RURAL_BEATS = RURAL_SCENES.map(function (s, k) { return k * RURAL_SLIDE; });
     var RURAL_STOPS = RURAL_BEATS.map(function (at) { return at + RURAL_STOP; });
     var RURAL_LENGTH = RURAL_SCENES.length * RURAL_SLIDE;
 
     var ruralSplit = function (tl, get) {
+        var put = function (target, vars, at) { tl.set(target, Object.assign({immediateRender: false}, vars), at); };
         var split = get('split'), close = get('close'), farmerRoot = get('bot-farmer'), logo = get('logo');
         var story = split.closest('[data-explain-story]');
         var steps = story.querySelector('.explain-steps');
         var dusk = get('top-dusk'), topDim = get('top-dim'), botDim = get('bot-dim');
         var topCard = get('top-card'), topDay = get('top-day');
         var topCounts = [0, 1, 2, 3, 4, 5, 6, 7].map(function (n) { return get('top-count' + n); });
-        var botCard = get('bot-card'), botList = get('bot-list'), botRowHi = get('bot-rowhi'), botDay = get('bot-day'), botSign = get('bot-sign'), botFields = get('bot-fields'), botBtn = get('bot-btn'), botBtnHi = get('bot-btnhi'), botC6 = get('bot-count6'), botC7 = get('bot-count7');
+        var botCard = get('bot-card'), botList = get('bot-list'), botRowHi = get('bot-rowhi'), botDay = get('bot-day'), botSign = get('bot-sign'), botFields = get('bot-fields'), botBtn = get('bot-btn'), botBtnHi = get('bot-btnhi');
+        var botCounts = [0, 1, 2, 3, 4, 5, 6, 7].map(function (n) { return get('bot-count' + n); });
         var botTap = get('bot-tap'), marker = get('bot-marker'), map = get('map');
-        var marks = [0, 1, 2, 3, 4, 5, 6].map(function (k) { return get('full-mark-' + k); });
+        var marks = [0, 1, 2, 3, 4, 5].map(function (k) { return get('full-mark-' + k); });
         var on = function (flag) { return flag ? 1 : 0; };
 
-        tl.set(split, {opacity: 1}, 0);
-        tl.set(steps, {opacity: 1}, 0);
+        put(split, {opacity: 1}, 0);
+        put(steps, {opacity: 1}, 0);
 
         RURAL_SCENES.forEach(function (s, k) {
             var t = RURAL_BEATS[k];
             var dimOf = function (side) { return s.active === 'none' || s.active === side ? 0 : RURAL_DIM; };
 
-            tl.set(dusk, {opacity: on(s.dusk)}, t);
-            tl.set(topDim, {opacity: dimOf('top')}, t);
-            tl.set(botDim, {opacity: dimOf('bot')}, t);
+            put(dusk, {opacity: on(s.dusk)}, t);
+            put(topDim, {opacity: dimOf('top')}, t);
+            put(botDim, {opacity: dimOf('bot')}, t);
 
-            tl.set(farmerRoot, {opacity: on(s.farmer)}, t);
-            tl.set(topCard, {opacity: on(s.topCard)}, t);
-            tl.set(topDay, {opacity: on(s.topDay)}, t);
-            topCounts.forEach(function (el, n) { tl.set(el, {opacity: on(s.topCount === n)}, t); });
+            put(farmerRoot, {opacity: on(s.farmer)}, t);
+            put(topCard, {opacity: on(s.topCard)}, t);
+            put(topDay, {opacity: on(s.topDay)}, t);
+            topCounts.forEach(function (el, n) { put(el, {opacity: on(s.topCount === n)}, t); });
 
-            tl.set(botCard, {opacity: on(s.botCard)}, t);
-            tl.set(botList, {opacity: on(s.list)}, t);
-            tl.set(botRowHi, {opacity: on(s.rowHi)}, t);
-            tl.set([botDay, botSign, botFields, botBtn], {opacity: on(s.detail)}, t);
-            tl.set(botC6, {opacity: on(s.botCount === 6)}, t);
-            tl.set(botC7, {opacity: on(s.botCount === 7)}, t);
-            tl.set(botBtnHi, {opacity: on(s.btnHi)}, t);
-            tl.set(botTap, {opacity: on(s.tap), x: 0, y: s.tap === 'drop' ? RURAL_TAP.dropY : RURAL_TAP.joinY}, t);
-            tl.set(marker, {opacity: on(s.marker)}, t);
+            put(botCard, {opacity: on(s.botCard)}, t);
+            put(botList, {opacity: on(s.list)}, t);
+            put(botRowHi, {opacity: on(s.rowHi)}, t);
+            put([botDay, botSign, botFields, botBtn], {opacity: on(s.detail)}, t);
+            botCounts.forEach(function (el, n) { put(el, {opacity: on(s.botCount === n)}, t); });
+            put(botBtnHi, {opacity: on(s.btnHi)}, t);
+            put(botTap, {opacity: on(s.tap), x: 0, y: s.tap === 'drop' ? RURAL_TAP.dropY : RURAL_TAP.joinY}, t);
+            put(marker, {opacity: on(s.marker)}, t);
 
-            tl.set(close, {opacity: on(s.map)}, t);
-            tl.set(map, {opacity: on(s.map)}, t);
-            marks.forEach(function (el) { tl.set(el, {opacity: on(s.marks)}, t); });
-            tl.set(logo, {opacity: on(s.logo)}, t);
+            put(close, {opacity: on(s.map)}, t);
+            put(map, {opacity: on(s.map)}, t);
+            marks.forEach(function (el) { put(el, {opacity: on(s.marks)}, t); });
+            put(logo, {opacity: on(s.logo)}, t);
         });
+        tl.render(0, true, true);
     };
 
     var lift = function (tl, get, who, at) {
@@ -508,7 +508,7 @@
             show();
         };
         var loop = {button: section.querySelector('[data-story-play]'), prev: section.querySelector('[data-story-prev]'),
-                    next: section.querySelector('[data-story-next]'), held: false, seen: false, waiting: false, beat: 0, manualOnly: !!teller.manualOnly,
+                    next: section.querySelector('[data-story-next]'), held: false, seen: false, waiting: true, beat: 0, manualOnly: !!teller.manualOnly,
                     line: gsap.timeline({paused: true, repeat: -1, onRepeat: function () { shift(1); }})};
         loop.holder = holder;
         if (holder) { loop.button.parentNode.appendChild(holder); show(); }
@@ -519,9 +519,9 @@
             count.textContent = (k + 1) + ' / ' + steps.length;
             paint();
         };
-        var manual = function () { return loop.manualOnly || mode === 'manual'; };
+        loop.stepping = function () { return loop.manualOnly || mode === 'manual'; };
         var hold = function () {
-            if (!manual()) return;
+            if (!loop.stepping()) return;
             loop.waiting = true;
             loop.line.pause();
         };
@@ -537,9 +537,9 @@
         count.hidden = false;
         mark(0);
         loop.run = function () {
-            var still = !loop.seen || (manual() ? loop.waiting : loop.held);
+            var still = !loop.seen || (loop.stepping() ? loop.waiting : loop.held);
             if (still) loop.line.pause(); else loop.line.play();
-            if (loop.holder) loop.holder.hidden = !manual();
+            if (loop.holder) loop.holder.hidden = !loop.stepping();
             paint();
         };
         var go = function (k) {
@@ -549,7 +549,26 @@
             mark(k);
             loop.run();
         };
-        loop.button.addEventListener('click', function () { loop.held = !loop.held; loop.run(); });
+        var stepper = null;
+        loop.isStepping = function () { return stepper !== null; };
+        loop.stop = function () {
+            if (stepper !== null) window.clearInterval(stepper);
+            stepper = null;
+            paint();
+        };
+        loop.start = function () {
+            if (loop.beat === beats.length - 1) go(0);
+            stepper = window.setInterval(function () {
+                go(loop.beat + 1);
+                if (loop.beat === beats.length - 1) loop.stop();
+                paint();
+            }, STEP_SECONDS * 1000);
+            paint();
+        };
+        loop.button.addEventListener('click', function () {
+            if (!loop.stepping()) { loop.held = !loop.held; loop.run(); return; }
+            if (loop.isStepping()) loop.stop(); else loop.start();
+        });
         loop.prev.addEventListener('click', function () {
             if (loop.beat > 0 || !kinds.length) { go(Math.max(loop.beat - 1, 0)); return; }
             shift(-1);
@@ -564,6 +583,7 @@
         if (window.IntersectionObserver) {
             new window.IntersectionObserver(function (entries) {
                 loop.seen = entries[0].isIntersecting;
+                if (!loop.seen) loop.stop();
                 loop.run();
             }, {threshold: 0.35}).observe(section.querySelector('.explain-stage'));
         } else {
@@ -577,7 +597,7 @@
     document.addEventListener('keydown', function (event) {
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
         var active = loops.filter(function (item) { return item.seen; })[0];
-        if (!active || !(active.manualOnly || mode === 'manual')) return;
+        if (!active) return;
         event.preventDefault();
         (event.key === 'ArrowLeft' ? active.prev : active.next).click();
     });
