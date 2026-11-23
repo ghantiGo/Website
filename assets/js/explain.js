@@ -179,27 +179,112 @@
         payoff(tl, get, {who: 'resident', card: '1018 150', look: [-14, -6]});
     };
 
-    var tellRural = function (tl, get, all) {
-        var towns = [1, 2, 3, 4, 5, 6, 7].map(function (k) { return get('town-' + k); });
-        var dot = get('dot');
+    var ruralSeller = function (day) {
+        return function (tl, get) {
+            var prov = get('prov');
+            var vill = get('vill');
+            var card = get('card');
+            var sign = get('sign');
+            var dot = get('dot-' + day);
 
-        tl.set(towns, {opacity: 0}, 0);
-        tl.set(dot, {x: 0, y: 0, opacity: 0}, 0);
-        ready(tl, get, 'villager');
-        showStock(tl, get, all, '.rural-ripple');
+            tl.set(get('still'), {opacity: 0}, 0);
+            tl.set(prov, {opacity: 1}, 0);
+            tl.set(vill, {opacity: 0}, 0);
+            tl.set(card, {opacity: 0}, 0);
+            blink(tl, get('seller-eyes'), 1.4);
 
-        towns.forEach(function (town, k) { drop(tl, town, 4.9 + k * 0.38); });
-        blink(tl, get('seller-eyes'), 8.3);
+            tl.set(prov, {opacity: 0}, 2.7);
+            tl.set(card, {opacity: 1}, 2.7);
+            pop(tl, card, '540 735', 2.7);
+            drop(tl, sign, 3.2);
+            tl.set(dot, {fill: '#FFFFFF'}, 0);
+            tl.set(dot, {fill: '#FFDD19'}, 3.6);
 
-        tl.fromTo(dot, {scale: 0, opacity: 1, svgOrigin: '360 123'}, {scale: 1, duration: 0.4, ease: 'back.out(2.5)', svgOrigin: '360 123'}, 8.9);
-        tl.to(dot, {keyframes: [
-            {x: 30, y: 20, duration: 0.35, ease: 'power1.out'},
-            {x: 0, y: 40, duration: 0.35, ease: 'power1.in'}
-        ]}, 9.9);
-        tl.to(get('day-2'), {scale: 1.06, duration: 0.18, yoyo: true, repeat: 1, svgOrigin: '404 163'}, 10.6);
-        blink(tl, get('seller-eyes'), 12.5);
+            tl.set(card, {opacity: 0}, 5.4);
+            tl.set(vill, {opacity: 1}, 5.4);
+            blink(tl, get('villager-eyes'), 7.2);
+        };
+    };
 
-        payoff(tl, get, {who: 'villager', card: '1090 150', look: [14, -8]});
+    var ruralWeek = function (tl, get) {
+        var icons = [0, 1, 2].map(function (k) { return get('icon-' + k); });
+        var mark = get('mark');
+
+        tl.set(icons, {opacity: 0}, 0);
+        tl.set(mark, {opacity: 0}, 0);
+        icons.forEach(function (icon, k) { drop(tl, icon, 1.0 + k * 0.3); });
+        tl.to(mark, {opacity: 1, duration: 0.6, ease: 'power1.out'}, 4.8);
+    };
+
+    var ruralSplit = function (tl, get) {
+        var T = function (t) { return 5 + t; };
+        var split = get('split'), close = get('close'), farmerRoot = get('bot-farmer');
+        var strip = get('strip-g'), botPlate = get('bot-plate');
+        var dusk = get('top-dusk'), topDim = get('top-dim'), botDim = get('bot-dim');
+        var topCard = get('top-card'), topIcon = get('top-icon'), topDay = get('top-day'), topSign = get('top-sign'), topFields = get('top-fields'), topC6 = get('top-count6'), topC7 = get('top-count7');
+        var topDayRing = get('top-dayring'), topDayhi = get('top-dayhi');
+        var botCard = get('bot-card'), botIcon = get('bot-icon'), botDay = get('bot-day'), botSign = get('bot-sign'), botFields = get('bot-fields'), botC6 = get('bot-count6'), botC7 = get('bot-count7');
+        var botTap = get('bot-tap'), botBtnhi = get('bot-btnhi'), marker = get('bot-marker'), botCountRing = get('bot-countring');
+        var pilotArm = get('top-pilot-arm-r'), farmerArm = get('bot-farmer-arm-r');
+        var pilotHead = get('top-pilot').querySelector('.head'), farmerMouth = get('bot-farmer').querySelector('.mouth');
+        var marks = [0, 1, 2, 3, 4, 5, 6].map(function (k) { return get('full-mark-' + k); });
+        var reveal = function (el, at) { tl.set(el, {opacity: 1}, at); };
+
+        tl.set(split, {opacity: 1}, 0);
+        tl.set(close, {opacity: 0}, 0);
+        tl.set(farmerRoot, {opacity: 0}, 0);
+        tl.set(farmerRoot, {opacity: 1}, 2.5);
+
+        tl.set(dusk, {opacity: 1}, 0);
+        tl.set(topDim, {opacity: 0}, 0);
+        tl.set(botDim, {opacity: 0.4}, 0);
+        tl.set([topCard, botCard], {opacity: 0, scale: 1}, 0);
+        tl.set([topIcon, topDay, topSign, topFields, topC6, topC7, topDayRing, topDayhi], {opacity: 0}, 0);
+        tl.set([botIcon, botDay, botSign, botFields, botC6, botC7, botTap, marker, botBtnhi, botCountRing], {opacity: 0}, 0);
+        tl.set(marks, {opacity: 0}, 0);
+
+        swing(tl, pilotArm, 40, -10, T(0.8));
+        tl.set(topCard, {opacity: 1}, T(1.2));
+        pop(tl, topCard, '540 490', T(1.2));
+        reveal(topIcon, T(0.9));
+        reveal(topDay, T(1.2));
+        burst(tl, [topDayRing], '540 465', T(2.6), 0);
+        tl.set(topDayhi, {opacity: 1}, T(2.6));
+        reveal(topSign, T(3.1));
+        reveal(topFields, T(2.9));
+        tl.set(topC6, {opacity: 1}, T(2.9));
+        tl.set(topDayhi, {opacity: 0}, T(4.0));
+
+        tl.to(topDim, {opacity: 0.4, duration: 0.3}, T(4.0));
+        tl.to(botDim, {opacity: 0, duration: 0.3}, T(4.0));
+
+        swing(tl, farmerArm, 40, -10, T(4.9));
+        tl.set(botCard, {opacity: 1}, T(5.1));
+        pop(tl, botCard, '540 1030', T(5.1));
+        reveal(botIcon, T(5.1));
+        reveal(botDay, T(5.1));
+        reveal(botSign, T(5.1));
+        reveal(botFields, T(5.7));
+        tl.set(botC6, {opacity: 1}, T(5.7));
+        burst(tl, [botCountRing], '540 1162', T(6.1), 0);
+        burst(tl, [botTap], '540 1162', T(6.6), 0);
+        tl.set(botBtnhi, {opacity: 1}, T(6.6));
+        tl.set(botBtnhi, {opacity: 0}, T(7.2));
+        tl.set(botC6, {opacity: 0}, T(7.2));
+        tl.set(botC7, {opacity: 1}, T(7.2));
+        reveal(marker, T(8.7));
+        tl.to(farmerMouth, {scaleY: 1.35, duration: 0.14, yoyo: true, repeat: 1, svgOrigin: origin(farmerMouth)}, T(9.4));
+
+        tl.to(topDim, {opacity: 0, duration: 0.3}, T(10.3));
+        tl.to(botDim, {opacity: 0.4, duration: 0.3}, T(10.3));
+        tl.to(dusk, {opacity: 0, duration: 0.3}, T(10.3));
+        tl.set(topC6, {opacity: 0}, T(10.6));
+        tl.set(topC7, {opacity: 1}, T(10.6));
+        tl.to(pilotHead, {rotation: 8, svgOrigin: origin(pilotHead), duration: 0.2, yoyo: true, repeat: 1, ease: 'sine.inOut'}, T(11.6));
+
+        tl.set([botCard, farmerRoot, marker, botTap, botCountRing, botDim], {opacity: 0}, T(12.7));
+        tl.set(close, {opacity: 1}, T(12.7));
+        marks.forEach(function (mark, k) { reveal(mark, T(13.8) + k * 0.3); });
     };
 
     var lift = function (tl, get, who, at) {
@@ -350,7 +435,7 @@
         tl.fromTo(thumb, {x: 0, y: 0}, {x: -160, y: -170, duration: 0.5, ease: 'power2.inOut'}, 3.4);
         tl.to(thumb, {scale: 0.85, duration: 0.12, yoyo: true, repeat: 1, ease: 'power1.inOut', svgOrigin: '700 1010'}, 4.0);
         tl.set(thumb, {opacity: 0}, 4.6);
-        tl.to(count, {y: -100, duration: 0.6, ease: 'power2.inOut'}, 5.4);
+        tl.to(count, {y: -200, duration: 0.6, ease: 'power2.inOut'}, 5.4);
         tl.set(btnAsk, {opacity: 0}, 5.4);
         tl.set(btnDone, {opacity: 1}, 5.4);
     };
@@ -386,7 +471,10 @@
         customers_ask: {tell: tellAsk, beats: [0, 2.7, 5.4], length: 9, end: 9},
         customers_ready: {tell: tellReady, beats: [0, 2.7, 5.4], length: 9, end: 9},
         camps: {tell: tellCamps, beats: [0, 4, 8.5, 12.5], kinds: ['clothes', 'eye', 'forms']},
-        rural: {tell: tellRural}
+        rural_drone: {tell: ruralSplit, beats: [0, 2.5, 6.5, 9.8, 13.4, 17.9], holds: [2.45, 6.15, 8.95, 13.05, 16.9], length: 22, end: 21},
+        rural_harvest: {tell: ruralSeller(1), beats: [0], length: 9, end: 9},
+        rural_vet: {tell: ruralSeller(2), beats: [0], length: 9, end: 9},
+        rural_week: {tell: ruralWeek, beats: [0], length: 6, end: 6}
     };
 
     var tellStory = function (section) {
@@ -445,7 +533,7 @@
         loop.line.call(rest, [false], 0);
         beats.forEach(function (at, k) {
             loop.line.call(mark, [k], at);
-            loop.line.call(hold, [], (beats[k + 1] || end) - 0.05);
+            loop.line.call(hold, [], teller.holds && teller.holds[k] !== undefined ? teller.holds[k] : (beats[k + 1] || end) - 0.05);
         });
         loop.line.call(rest, [true], end);
         teller.tell(loop.line, get, all);

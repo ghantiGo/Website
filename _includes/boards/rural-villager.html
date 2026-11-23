@@ -1,0 +1,9 @@
+{%- assign s = include.k | append: '-villager' -%}
+{% case include.chapter %}{% when 'harvest' %}
+<use href="#gg-p-wheat" x="20" y="915" width="300" height="110"/>
+<use href="#gg-p-sacks" x="300" y="889" width="180" height="124"/>
+{% when 'vet' %}
+<use href="#gg-p-buffalo" x="40" y="866" width="290" height="174"/>
+<use href="#gg-p-gatepost" x="380" y="853" width="40" height="187"/>
+{% endcase %}
+<g transform="translate(640 587) scale(1.125)">{% include boards/mascot.html id=s phone=true %}</g>

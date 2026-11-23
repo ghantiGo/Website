@@ -1,0 +1,64 @@
+{%- assign p = 'rural_drone' -%}
+{%- assign sunid = p | append: '-sun' -%}
+<svg class="explain-svg" viewBox="0 0 1080 1920" role="img" aria-label="{{ include.alt }}" focusable="false" preserveAspectRatio="xMidYMid meet">
+<defs>
+<clipPath id="{{ p }}-topfig"><rect x="0" y="0" width="1080" height="690"/></clipPath>
+<clipPath id="{{ p }}-topwin"><rect x="0" y="270" width="1080" height="604"/></clipPath>
+<clipPath id="{{ p }}-botwin"><rect x="0" y="1074" width="1080" height="604"/></clipPath>
+<pattern id="{{ p }}-field" width="200" height="160" patternUnits="userSpaceOnUse"><use href="#gg-p-wheat" x="20" y="30" width="150" height="55"/></pattern>
+</defs>
+<rect width="1080" height="1920" fill="#FBF5EA"/>
+<g id="{{ p }}-split">
+<g clip-path="url(#{{ p }}-topwin)"><g id="{{ p }}-top-plate" transform="translate(0 170)">
+<rect x="0" y="0" width="1080" height="690" fill="#FBF5EA"/>
+{% include boards/sun.html id=sunid x=780 y=340 %}
+<rect id="{{ p }}-top-dusk" x="0" y="0" width="1080" height="690" fill="#F3D6A4" opacity="0"/>
+<rect x="0" y="690" width="1080" height="280" fill="#E9C48F"/>
+<path d="M0 690H1080" fill="none" stroke="#333333" stroke-width="6"/>
+<use href="#gg-i-drone" x="120" y="288" width="80" height="80"/>
+<use href="#gg-p-bike" x="110" y="566" width="130" height="97"/>
+<use href="#gg-p-drone-case" x="600" y="520" width="240" height="165"/>
+<use href="#gg-p-drone-rest" x="620" y="460" width="200" height="100"/>
+{%- assign pilot = p | append: '-top-pilot' -%}
+<g clip-path="url(#{{ p }}-topfig)"><g transform="translate(300 465) scale(0.75)">{% include boards/mascot.html id=pilot role="partner" cap="#0E3B2E" phone=true look='right' %}</g></g>
+<g id="{{ p }}-top-card" opacity="1">{% include boards/split-phone.html k=p side='top' dy=0 case='#0E3B2E' %}</g>
+<circle id="{{ p }}-top-dayring" cx="540" cy="465" r="46" fill="none" stroke="#333333" stroke-width="4" opacity="0"/>
+<rect id="{{ p }}-top-dim" x="0" y="0" width="1080" height="970" fill="#333333" opacity="0"/>
+</g></g>
+<g id="{{ p }}-strip-g" transform="translate(0 874)">
+<rect x="0" y="0" width="1080" height="200" fill="#FFDD19"/>
+<path d="M0 0H1080M0 200H1080" fill="none" stroke="#333333" stroke-width="6"/>
+</g>
+<g clip-path="url(#{{ p }}-botwin)"><g id="{{ p }}-bot-plate" transform="translate(0 274)">
+<rect x="0" y="810" width="1080" height="440" fill="#FBF5EA"/>
+<rect x="0" y="1250" width="1080" height="670" fill="#E9C48F"/>
+<rect x="0" y="1250" width="1080" height="670" fill="url(#{{ p }}-field)"/>
+<path d="M0 1250H1080" fill="none" stroke="#333333" stroke-width="6"/>
+<rect x="225" y="1020" width="30" height="230" fill="#E9C48F" stroke="#333333" stroke-width="6"/>
+<ellipse cx="240" cy="950" rx="90" ry="70" fill="#FFFFFF" stroke="#333333" stroke-width="6"/>
+{%- assign farmer = p | append: '-bot-farmer' -%}
+<g transform="translate(760 991) scale(0.85)">{% include boards/mascot.html id=farmer phone=true look='left' %}</g>
+<use id="{{ p }}-bot-marker" href="#gg-p-marker" x="300" y="1133" width="50" height="117" opacity="1"/>
+<g id="{{ p }}-bot-card" opacity="1">{% include boards/split-phone.html k=p side='bot' dy=540 case='#E0563B' %}</g>
+<g id="{{ p }}-bot-tap" opacity="0"><circle cx="540" cy="1162" r="30" fill="none" stroke="#333333" stroke-width="4"/><rect x="530" y="1142" width="20" height="36" rx="10" fill="#FFFFFF" stroke="#333333" stroke-width="4"/></g>
+<circle id="{{ p }}-bot-countring" cx="540" cy="1162" r="46" fill="none" stroke="#333333" stroke-width="4" opacity="0"/>
+<rect id="{{ p }}-bot-dim" x="0" y="810" width="1080" height="1110" fill="#333333" opacity="0.4"/>
+<g id="{{ p }}-close" opacity="0">
+{%- assign fid0 = p | append: '-full-f0' -%}<g transform="translate(640 898) scale(0.2)">{% include boards/mascot.html id=fid0 phone=false %}</g>
+<use id="{{ p }}-full-mark-0" href="#gg-p-marker" x="715" y="900" width="30" height="70" opacity="0"/>
+{%- assign fid1 = p | append: '-full-f1' -%}<g transform="translate(830 878) scale(0.2)">{% include boards/mascot.html id=fid1 phone=false %}</g>
+<use id="{{ p }}-full-mark-1" href="#gg-p-marker" x="905" y="880" width="30" height="70" opacity="0"/>
+{%- assign fid2 = p | append: '-full-f2' -%}<g transform="translate(420 998) scale(0.2)">{% include boards/mascot.html id=fid2 phone=false %}</g>
+<use id="{{ p }}-full-mark-2" href="#gg-p-marker" x="495" y="1000" width="30" height="70" opacity="0"/>
+{%- assign fid3 = p | append: '-full-f3' -%}<g transform="translate(900 1088) scale(0.2)">{% include boards/mascot.html id=fid3 phone=false %}</g>
+<use id="{{ p }}-full-mark-3" href="#gg-p-marker" x="975" y="1090" width="30" height="70" opacity="0"/>
+{%- assign fid4 = p | append: '-full-f4' -%}<g transform="translate(620 1128) scale(0.2)">{% include boards/mascot.html id=fid4 phone=false %}</g>
+<use id="{{ p }}-full-mark-4" href="#gg-p-marker" x="695" y="1130" width="30" height="70" opacity="0"/>
+{%- assign fid5 = p | append: '-full-f5' -%}<g transform="translate(300 1218) scale(0.2)">{% include boards/mascot.html id=fid5 phone=false %}</g>
+<use id="{{ p }}-full-mark-5" href="#gg-p-marker" x="375" y="1220" width="30" height="70" opacity="0"/>
+{%- assign fid6 = p | append: '-full-f6' -%}<g transform="translate(820 1258) scale(0.2)">{% include boards/mascot.html id=fid6 phone=false %}</g>
+<use id="{{ p }}-full-mark-6" href="#gg-p-marker" x="895" y="1260" width="30" height="70" opacity="0"/>
+</g>
+</g></g>
+</g>
+</svg>

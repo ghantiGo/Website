@@ -49,7 +49,7 @@ tagline:
   en: "Mohalle ka timetable"
 opening_alt: "A resident holds up a phone showing this week's timetable: a fruit seller, a cane juice seller and a clothes drive."
 
-loops: [story, customers_week, customers_last, customers_ask, customers_ready, camps, rural]
+loops: [story, customers_week, customers_last, customers_ask, customers_ready, camps, rural_drone, rural_harvest, rural_vet, rural_week]
 
 story:
   title:
@@ -75,7 +75,7 @@ story:
 customers_week:
   orientation: "vertical"
   title:
-    en: "1 · Who is coming"
+    en: "Who is coming"
   alt: "A resident looks out of a tall window, then holds up her phone. The phone shows this week's timetable: three sellers with their days and times."
   steps:
     - en: "Which sellers come to my area this week?"
@@ -85,7 +85,7 @@ customers_week:
 customers_last:
   orientation: "vertical"
   title:
-    en: "2 · Where he was today"
+    en: "Where he was today"
   alt: "Past ten, and no fruit seller yet. Her phone shows where he was last seen today: Shanti Market, 25 minutes ago."
   steps:
     - en: "Past ten, and no fruit seller yet."
@@ -95,7 +95,7 @@ customers_last:
 customers_ask:
   orientation: "vertical"
   title:
-    en: "3 · Ask him to stop"
+    en: "Ask him to stop"
   alt: "Her phone asks the seller to stop at Green Park Society. She taps, and the count of neighbours asking rises from three to four."
   steps:
     - en: "She wants him at her society."
@@ -105,7 +105,7 @@ customers_ask:
 customers_ready:
   orientation: "vertical"
   title:
-    en: "4 · Be ready"
+    en: "Be ready"
   alt: "Morning light at the window. Sound rings drift in from the street, and she lifts her cloth bag and goes down."
   steps:
     - en: "Tuesday, a little after ten."
@@ -122,26 +122,39 @@ camps:
     - en: "Residents nearby see it on their timetable."
     - en: "Be there on the day."
 
-rural:
+rural_harvest:
+  orientation: "vertical"
   title:
-    en: "Sellers across villages and towns"
-    hi: "गाँवों और कस्बों के विक्रेता"
-    mr: "गावे आणि लहान शहरांतले विक्रेते"
-  tag:
-    en: "Villages and towns, after Pune"
-    hi: "गाँव और कस्बे, पुणे के बाद"
-    mr: "गावे आणि लहान शहरे, पुण्यानंतर"
-  alt: "A seller shows folded chaddars on a tempo in a photo and a voice note, plans a town for each day of the week on a phone, and sets off. Then, at a house by the village name board, a villager lifts their phone and sees which day the seller comes."
+    en: "Harvester"
+  alt: "A harvester operator stands on the step of his harvester and holds up his phone showing Navgaon's week; the harvester comes Tuesday. Then, at his ripe wheat, the farmer stacks empty sacks at the field's edge. Villages and towns, after Pune."
   steps:
-    - en: "Show today's chaddars in a photo and voice note."
-      hi: "आज की चादरें फ़ोटो और वॉइस नोट में दिखाएँ।"
-      mr: "आजच्या चादरी फोटो आणि व्हॉइस नोटमध्ये दाखवा."
-    - en: "Plan a town for each day of the week."
-      hi: "हफ़्ते के हर दिन के लिए एक कस्बा तय करें।"
-      mr: "आठवड्याच्या प्रत्येक दिवसासाठी एक गाव ठरवा."
-    - en: "Go online and set off."
-      hi: "ऑनलाइन हों और निकल पड़ें।"
-      mr: "ऑनलाइन व्हा आणि निघा."
-    - en: "People in each town see which day you come."
-      hi: "हर कस्बे के लोग देखते हैं कि आप किस दिन आएँगे।"
-      mr: "प्रत्येक गावातले लोक पाहतात की तुम्ही कोणत्या दिवशी येणार."
+    - en: "The harvester comes Tuesday."
+
+rural_vet:
+  orientation: "vertical"
+  title:
+    en: "Animal doctor"
+  alt: "A vet beside his motorbike, bag in hand, holds up his phone; the animal doctor comes Wednesday. Then, at his gate, the farmer ties his buffalo to the post and waits. Villages and towns, after Pune."
+  steps:
+    - en: "The animal doctor comes Wednesday."
+
+rural_drone:
+  orientation: "vertical"
+  title:
+    en: "Drone sprayer"
+  alt: "A drone pilot provides spraying: she sprays farmers' fields by drone. A farmer needs his crop sprayed. The evening before Monday she plans Gangapur. Next morning farmers ask to join, and seven farmers are waiting for one visit on Monday. Villages and towns, after Pune."
+  steps:
+    - en: "A drone pilot sprays fields for farmers."
+    - en: "Farmers need their crops sprayed."
+    - en: "She plans Monday for Gangapur."
+    - en: "Farmers ask to join Monday."
+    - en: "She sees seven farmers waiting."
+    - en: "Seven farmers, one visit."
+
+rural_week:
+  orientation: "vertical"
+  title:
+    en: "Navgaon's week"
+  alt: "The phone shows Navgaon's week: seven empty day cells under the Navgaon sign. Three icons drop into Monday to Wednesday, and the whole week fills in."
+  steps:
+    - en: "Navgaon's week, at a glance."
