@@ -15,10 +15,10 @@
 <rect id="{{ p }}-top-dusk" x="0" y="0" width="1080" height="690" fill="#F3D6A4" opacity="0"/>
 <rect x="0" y="690" width="1080" height="280" fill="#E9C48F"/>
 <path d="M0 690H1080" fill="none" stroke="#333333" stroke-width="6"/>
-<use href="#gg-i-drone" x="120" y="288" width="80" height="80"/>
-<use href="#gg-p-bike" x="110" y="566" width="130" height="97"/>
-<use href="#gg-p-drone-case" x="600" y="520" width="240" height="165"/>
-<use href="#gg-p-drone-rest" x="620" y="460" width="200" height="100"/>
+
+
+<use href="#gg-p-drone-case" x="750" y="520" width="240" height="165"/>
+<g id="{{ p }}-drone-sprayer" transform="translate(730 418)"><path d="M140 70L40 22M140 70L240 22M140 70L40 118M140 70L240 118" fill="none" stroke="#333333" stroke-width="10" stroke-linecap="round"/><circle cx="40" cy="22" r="26" fill="#FFFFFF" stroke="#333333" stroke-width="7"/><circle cx="40" cy="22" r="7" fill="#FFDD19" stroke="#333333" stroke-width="5"/><circle cx="240" cy="22" r="26" fill="#FFFFFF" stroke="#333333" stroke-width="7"/><circle cx="240" cy="22" r="7" fill="#FFDD19" stroke="#333333" stroke-width="5"/><circle cx="40" cy="118" r="26" fill="#FFFFFF" stroke="#333333" stroke-width="7"/><circle cx="40" cy="118" r="7" fill="#FFDD19" stroke="#333333" stroke-width="5"/><circle cx="240" cy="118" r="26" fill="#FFFFFF" stroke="#333333" stroke-width="7"/><circle cx="240" cy="118" r="7" fill="#FFDD19" stroke="#333333" stroke-width="5"/><rect x="98" y="52" width="84" height="42" rx="10" fill="#FFFFFF" stroke="#333333" stroke-width="7"/><rect x="112" y="26" width="56" height="30" rx="8" fill="#A9D3A0" stroke="#333333" stroke-width="7"/><rect x="132" y="94" width="16" height="16" fill="#FFDD19" stroke="#333333" stroke-width="5"/></g>
 {%- assign pilot = p | append: '-top-pilot' -%}
 <g clip-path="url(#{{ p }}-topfig)"><g transform="translate(300 414) scale(0.68)">{% include boards/mascot.html id=pilot role="partner" cap="#0E3B2E" phone=true look='right' %}</g></g>
 <g id="{{ p }}-top-card" opacity="1">{% include boards/split-phone.html k=p side='top' dy=0 case='#0E3B2E' %}</g>
@@ -55,11 +55,12 @@
 </g>
 </g></g>
 </g>
+<g id="{{ p }}-pilot-label"><rect x="410" y="282" width="300" height="44" rx="22" fill="#FFDD19" stroke="#333333" stroke-width="5"/><text lang="en" data-lang="en" x="560" y="313" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#333333">DRONE PILOT</text><text lang="hi" data-lang="hi" hidden x="560" y="313" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#333333">ड्रोन पायलट</text><text lang="mr" data-lang="mr" hidden x="560" y="313" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#333333">ड्रोन पायलट</text></g>
 <g id="{{ p }}-logo" opacity="0">
-<g transform="translate(400 937) scale(0.055)"><rect width="1024" height="1024" rx="230" fill="#E0563B"/><path fill="#FFFFFF" d="M512 860 C468 800 238 640 238 430 C238 280 360 166 512 166 C664 166 786 280 786 430 C786 640 556 800 512 860 Z"/><g fill="#E0563B" transform="rotate(-14 512 440)"><path d="M512 284 C600 284 636 344 638 414 L640 462 C642 490 668 500 690 512 C712 524 704 548 680 548 L344 548 C320 548 312 524 334 512 C356 500 382 490 384 462 L386 414 C388 344 424 284 512 284 Z"/><circle cx="512" cy="636" r="44"/></g></g>
-<text x="470" y="978" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#333333">{{ site.data.site.brand_name }}</text>
-<text lang="en" data-lang="en" x="540" y="1019" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#333333">Mohalle ka Timetable</text>
-<text lang="mr" data-lang="mr" hidden x="540" y="1019" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#333333">परिसराचे टाइमटेबल</text>
-<text lang="hi" data-lang="hi" hidden x="540" y="1019" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#333333">मोहल्ले का टाइमटेबल</text>
+<g transform="translate(233 950) scale(0.055)"><rect width="1024" height="1024" rx="230" fill="#E0563B"/><path fill="#FFFFFF" d="M512 860 C468 800 238 640 238 430 C238 280 360 166 512 166 C664 166 786 280 786 430 C786 640 556 800 512 860 Z"/><g fill="#E0563B" transform="rotate(-14 512 440)"><path d="M512 284 C600 284 636 344 638 414 L640 462 C642 490 668 500 690 512 C712 524 704 548 680 548 L344 548 C320 548 312 524 334 512 C356 500 382 490 384 462 L386 414 C388 344 424 284 512 284 Z"/><circle cx="512" cy="636" r="44"/></g></g>
+<text x="303" y="996" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#333333">{{ site.data.site.brand_name }}</text>
+<text lang="en" data-lang="en" x="548" y="996" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" fill="#333333">Mohalle ka Timetable</text>
+<text lang="mr" data-lang="mr" hidden x="548" y="996" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" fill="#333333">परिसराचे टाइमटेबल</text>
+<text lang="hi" data-lang="hi" hidden x="548" y="996" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="700" fill="#333333">मोहल्ले का टाइमटेबल</text>
 </g>
 </svg>
