@@ -144,8 +144,8 @@ rural_drone:
     en: "Drone sprayer"
   alt: "A drone pilot provides spraying: she sprays farmers' fields by drone. A farmer needs his crop sprayed. The evening before Monday she plans Gangapur. Next morning farmers ask to join, and seven farmers are waiting for one visit on Monday. Villages and towns, after Pune."
   steps:
-    - en: "A drone pilot sprays fields for farmers."
-    - en: "Farmers need their crops sprayed."
+    - en: "She sprays one field per trip."
+    - en: "He waits for a sprayer."
     - en: "She plans Monday for Gangapur."
     - en: "Farmers ask to join Monday."
     - en: "She sees seven farmers waiting."

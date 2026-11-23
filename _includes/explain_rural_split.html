@@ -3,8 +3,8 @@
 <svg class="explain-svg" viewBox="0 0 1080 1920" role="img" aria-label="{{ include.alt }}" focusable="false" preserveAspectRatio="xMidYMid meet">
 <defs>
 <clipPath id="{{ p }}-topfig"><rect x="0" y="0" width="1080" height="690"/></clipPath>
-<clipPath id="{{ p }}-topwin"><rect x="0" y="270" width="1080" height="604"/></clipPath>
-<clipPath id="{{ p }}-botwin"><rect x="0" y="1074" width="1080" height="604"/></clipPath>
+<clipPath id="{{ p }}-topwin"><rect x="0" y="270" width="1080" height="607.5"/></clipPath>
+<clipPath id="{{ p }}-botwin"><rect x="0" y="877.5" width="1080" height="607.5"/></clipPath>
 <pattern id="{{ p }}-field" width="200" height="160" patternUnits="userSpaceOnUse"><use href="#gg-p-wheat" x="20" y="30" width="150" height="55"/></pattern>
 </defs>
 <rect width="1080" height="1920" fill="#FBF5EA"/>
@@ -25,11 +25,7 @@
 <circle id="{{ p }}-top-dayring" cx="540" cy="465" r="46" fill="none" stroke="#333333" stroke-width="4" opacity="0"/>
 <rect id="{{ p }}-top-dim" x="0" y="0" width="1080" height="970" fill="#333333" opacity="0"/>
 </g></g>
-<g id="{{ p }}-strip-g" transform="translate(0 874)">
-<rect x="0" y="0" width="1080" height="200" fill="#FFDD19"/>
-<path d="M0 0H1080M0 200H1080" fill="none" stroke="#333333" stroke-width="6"/>
-</g>
-<g clip-path="url(#{{ p }}-botwin)"><g id="{{ p }}-bot-plate" transform="translate(0 274)">
+<g clip-path="url(#{{ p }}-botwin)"><g id="{{ p }}-bot-plate" transform="translate(0 77.5)">
 <rect x="0" y="810" width="1080" height="440" fill="#FBF5EA"/>
 <rect x="0" y="1250" width="1080" height="670" fill="#E9C48F"/>
 <rect x="0" y="1250" width="1080" height="670" fill="url(#{{ p }}-field)"/>
@@ -60,5 +56,9 @@
 <use id="{{ p }}-full-mark-6" href="#gg-p-marker" x="895" y="1260" width="30" height="70" opacity="0"/>
 </g>
 </g></g>
+</g>
+<g id="{{ p }}-logo" opacity="0">
+<g transform="translate(250 1494) scale(0.07)"><rect width="1024" height="1024" rx="230" fill="#E0563B"/><path fill="#FFFFFF" d="M512 860 C468 800 238 640 238 430 C238 280 360 166 512 166 C664 166 786 280 786 430 C786 640 556 800 512 860 Z"/><g fill="#E0563B" transform="rotate(-14 512 440)"><path d="M512 284 C600 284 636 344 638 414 L640 462 C642 490 668 500 690 512 C712 524 704 548 680 548 L344 548 C320 548 312 524 334 512 C356 500 382 490 384 462 L386 414 C388 344 424 284 512 284 Z"/><circle cx="512" cy="636" r="44"/></g></g>
+<text x="344" y="1556" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="700" fill="#333333">{{ site.data.site.brand_name }}</text>
 </g>
 </svg>

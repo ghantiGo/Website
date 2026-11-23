@@ -218,8 +218,9 @@
 
     var ruralSplit = function (tl, get) {
         var T = function (t) { return 5 + t; };
-        var split = get('split'), close = get('close'), farmerRoot = get('bot-farmer');
-        var strip = get('strip-g'), botPlate = get('bot-plate');
+        var split = get('split'), close = get('close'), farmerRoot = get('bot-farmer'), logo = get('logo');
+        var story = split.closest('[data-explain-story]');
+        var steps = story.querySelector('.explain-steps');
         var dusk = get('top-dusk'), topDim = get('top-dim'), botDim = get('bot-dim');
         var topCard = get('top-card'), topIcon = get('top-icon'), topDay = get('top-day'), topSign = get('top-sign'), topFields = get('top-fields'), topC6 = get('top-count6'), topC7 = get('top-count7');
         var topDayRing = get('top-dayring'), topDayhi = get('top-dayhi');
@@ -285,6 +286,8 @@
         tl.set([botCard, farmerRoot, marker, botTap, botCountRing, botDim], {opacity: 0}, T(12.7));
         tl.set(close, {opacity: 1}, T(12.7));
         marks.forEach(function (mark, k) { reveal(mark, T(13.8) + k * 0.3); });
+        tl.set(steps, {opacity: 0}, T(15.9));
+        tl.fromTo(logo, {opacity: 0}, {opacity: 1, duration: 0.3}, T(15.9));
     };
 
     var lift = function (tl, get, who, at) {
