@@ -22,7 +22,6 @@
 {%- assign pilot = p | append: '-top-pilot' -%}
 <g clip-path="url(#{{ p }}-topfig)"><g transform="translate(300 465) scale(0.75)">{% include boards/mascot.html id=pilot role="partner" cap="#0E3B2E" phone=true look='right' %}</g></g>
 <g id="{{ p }}-top-card" opacity="1">{% include boards/split-phone.html k=p side='top' dy=0 case='#0E3B2E' %}</g>
-<circle id="{{ p }}-top-dayring" cx="540" cy="465" r="46" fill="none" stroke="#333333" stroke-width="4" opacity="0"/>
 <rect id="{{ p }}-top-dim" x="0" y="0" width="1080" height="970" fill="#333333" opacity="0"/>
 </g></g>
 <g clip-path="url(#{{ p }}-botwin)"><g id="{{ p }}-bot-plate" transform="translate(0 77.5)">
@@ -34,10 +33,9 @@
 <ellipse cx="240" cy="950" rx="90" ry="70" fill="#FFFFFF" stroke="#333333" stroke-width="6"/>
 {%- assign farmer = p | append: '-bot-farmer' -%}
 <g transform="translate(760 991) scale(0.85)">{% include boards/mascot.html id=farmer phone=true look='left' %}</g>
-<use id="{{ p }}-bot-marker" href="#gg-p-marker" x="300" y="1133" width="50" height="117" opacity="1"/>
+<use id="{{ p }}-bot-marker" href="#gg-p-marker" x="300" y="1133" width="50" height="117" opacity="0"/>
 <g id="{{ p }}-bot-card" opacity="1">{% include boards/split-phone.html k=p side='bot' dy=540 case='#E0563B' %}</g>
-<g id="{{ p }}-bot-tap" opacity="0"><circle cx="540" cy="1162" r="30" fill="none" stroke="#333333" stroke-width="4"/><rect x="530" y="1142" width="20" height="36" rx="10" fill="#FFFFFF" stroke="#333333" stroke-width="4"/></g>
-<circle id="{{ p }}-bot-countring" cx="540" cy="1162" r="46" fill="none" stroke="#333333" stroke-width="4" opacity="0"/>
+<g id="{{ p }}-bot-tap" opacity="0"><rect x="530" y="1142" width="20" height="36" rx="10" fill="#FFFFFF" stroke="#333333" stroke-width="4"/></g>
 <rect id="{{ p }}-bot-dim" x="0" y="810" width="1080" height="1110" fill="#333333" opacity="0.4"/>
 <g id="{{ p }}-close" opacity="0">
 {%- assign fid0 = p | append: '-full-f0' -%}<g transform="translate(640 898) scale(0.2)">{% include boards/mascot.html id=fid0 phone=false %}</g>
