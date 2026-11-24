@@ -417,7 +417,8 @@
         customers_ready: {tell: tellReady, beats: [0, 2.7, 5.4], length: 9, end: 9},
         camps: {tell: tellCamps, beats: [0, 4, 8.5, 12.5], kinds: ['clothes', 'eye', 'forms']},
         rural_drone: {tell: ruralSplit, timing: ruralTiming, manualOnly: true},
-        rural_vet: {tell: ruralSplit, timing: ruralTiming, manualOnly: true}
+        rural_vet: {tell: ruralSplit, timing: ruralTiming, manualOnly: true},
+        rural_soil: {tell: ruralSplit, timing: ruralTiming, manualOnly: true}
     };
 
     var tellStory = function (section) {

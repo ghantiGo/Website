@@ -13,11 +13,10 @@ tap:
 
 scenes:
   - {active: top, dusk: true}
-  - {active: bot, dusk: true, farmer: true}
-  - {active: top, farmer: true, topCard: true, topDay: true, topCount: 8}
-  - {active: bot, farmer: true, topCard: true, topDay: true, topCount: 8, botCard: true, list: true, rowHi: true}
+  - {active: top, dusk: true, topCard: true, topDay: true, topCount: 8}
+  - {active: bot, farmer: true}
   - {active: bot, farmer: true, topCard: true, topDay: true, topCount: 8, botCard: true, detail: true, botCount: 8}
-  - {active: bot, farmer: true, topCard: true, topDay: true, topCount: 8, botCard: true, detail: true, botCount: 8, btnHi: true, tap: join}
+  - {active: bot, farmer: true, topCard: true, topDay: true, topCount: 8, botCard: true, detail: true, botCount: 9, btnHi: true, tap: join}
   - {active: top, farmer: true, topCard: true, topDay: true, topCount: 9, botCard: true, detail: true, botCount: 9}
   - {active: none, topCard: true, topDay: true, topCount: 9, map: true, marks: true, marker: true}
   - {active: none, topCard: true, topDay: true, topCount: 9, map: true, logo: true, marker: true}
@@ -27,18 +26,15 @@ captions:
 - en: The vet rides far per call.
   hi: वह हर कॉल पर दूर-दूर तक जाता है।
   mr: तो प्रत्येक कॉलसाठी लांब प्रवास करतो.
-- en: Grandpa's buffalo is due a checkup.
-  hi: दादा की भैंस की जाँच का समय है।
-  mr: आजोबांच्या म्हशीची तपासणी करायची वेळ आली आहे.
 - en: The vet plans Wednesday for Gangapur.
   hi: वह गंगापुर के लिए बुधवार की योजना बनाता है।
   mr: तो गंगापूरसाठी बुधवारचे नियोजन करतो.
-- en: His grandson opens the timetable.
-  hi: पोता टाइमटेबल खोलता है।
-  mr: नातू GhantiGo App उघडतो.
-- en: Eight families already joined Wednesday.
-  hi: आठ परिवार बुधवार के लिए जुड़ चुके हैं।
-  mr: आठ कुटुंबे बुधवारसाठी आधीच सामील झाली आहेत.
+- en: Grandpa's buffalo is due a checkup.
+  hi: दादा की भैंस की जाँच का समय है।
+  mr: आजोबांच्या म्हशीची तपासणी करायची वेळ आली आहे.
+- en: "His grandson finds Wednesday: eight families joined."
+  hi: "पोता बुधवार देखता है: आठ परिवार जुड़ चुके हैं।"
+  mr: "नातू बुधवार पाहतो: आठ कुटुंबे सामील झाली आहेत."
 - en: He joins Wednesday for Grandpa.
   hi: वह दादा के लिए बुधवार को जुड़ता है।
   mr: तो आजोबांसाठी बुधवारी सामील होतो.

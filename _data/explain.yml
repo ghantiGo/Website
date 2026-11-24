@@ -49,7 +49,7 @@ tagline:
   en: "Mohalle ka timetable"
 opening_alt: "A resident holds up a phone showing this week's timetable: a fruit seller, a cane juice seller and a clothes drive."
 
-loops: [story, customers_week, customers_last, customers_ask, customers_ready, camps, rural_drone, rural_vet]
+loops: [story, customers_week, customers_last, customers_ask, customers_ready, camps, rural_drone, rural_vet, rural_soil]
 
 story:
   title:
@@ -130,6 +130,15 @@ rural_vet:
   tag:
     en: "The vet plans a checkup camp. His grandson joins it for Grandpa's buffalo."
   alt: "The vet rides to Gangapur on her two-wheeler and plans a checkup camp for Wednesday. Grandpa's buffalo is due a checkup, and his grandson joins the camp for him. Nine families wait for one visit."
+
+rural_soil:
+  orientation: "vertical"
+  layout: "stacked"
+  title:
+    en: "Soil testing van"
+  tag:
+    en: "The soil van plans Gangapur for 7 Dec. Eight farmers join that visit."
+  alt: "A soil-testing van team member carries an auger to a lane, and the van opens its side door. A farmer holds a handful of soil at his ploughed field, then finds the van's Gangapur date on his phone and taps to join. The team sees eight farmers waiting. Eight fields, one van visit."
 
 rural_drone:
   orientation: "vertical"

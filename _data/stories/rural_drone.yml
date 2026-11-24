@@ -14,29 +14,25 @@ tap:
 
 scenes:
   - {active: top, dusk: true}
-  - {active: bot, dusk: true, farmer: true}
-  - {active: top, dusk: true, farmer: true, topCard: true, topDay: true, topCount: 5}
-  - {active: bot, farmer: true, topCard: true, topDay: true, topCount: 5, botCard: true, list: true, rowHi: true}
+  - {active: top, dusk: true, topCard: true, topDay: true, topCount: 5}
+  - {active: bot, farmer: true}
   - {active: bot, farmer: true, topCard: true, topDay: true, topCount: 5, botCard: true, detail: true, botCount: 5}
-  - {active: bot, farmer: true, topCard: true, topDay: true, topCount: 5, botCard: true, detail: true, botCount: 5, btnHi: true, tap: join}
-  - {active: top, farmer: true, topCard: true, topDay: true, topCount: 6, botCard: true, detail: true, botCount: 6, marker: true}
-  - {active: none, topCard: true, topDay: true, topCount: 6, map: true, marks: true}
-  - {active: none, topCard: true, topDay: true, topCount: 6, map: true, logo: true}
+  - {active: bot, farmer: true, topCard: true, topDay: true, topCount: 5, botCard: true, detail: true, botCount: 6, btnHi: true, tap: join}
+  - {active: top, farmer: true, topCard: true, topDay: true, topCount: 6, botCard: true, detail: true, botCount: 6}
+  - {active: none, topCard: true, topDay: true, topCount: 6, map: true, marks: true, marker: true}
+  - {active: none, topCard: true, topDay: true, topCount: 6, map: true, logo: true, marker: true}
 
-# Captions, one per slide that shows one, in order.
+# Captions, one per slide that shows one, in order. Hindi and Marathi are drafts for native review.
 captions:
 - en: She sprays one field per trip.
   hi: वह एक बार में एक ही खेत में छिड़काव करती है।
   mr: ती एका फेरीत एकाच शेतात फवारणी करते.
-- en: He waits for a sprayer.
-  hi: वह छिड़काव करने वाले का इंतज़ार करता है।
-  mr: तो फवारणी करणाऱ्याची वाट पाहतो.
 - en: She plans Monday for Gangapur.
   hi: वह गंगापुर के लिए सोमवार की योजना बनाती है।
   mr: ती गंगापूरसाठी सोमवारचे नियोजन करते.
-- en: He looks for a sprayer.
-  hi: वह छिड़काव करने वाला ढूँढता है।
-  mr: तो फवारणी करणारा शोधतो.
+- en: He waits for a sprayer.
+  hi: वह छिड़काव करने वाले का इंतज़ार करता है।
+  mr: तो फवारणी करणाऱ्याची वाट पाहतो.
 - en: Five farmers already wait for Monday.
   hi: पाँच किसान सोमवार की राह देख रहे हैं।
   mr: पाच शेतकरी सोमवारची वाट पाहत आहेत.
