@@ -1,0 +1,59 @@
+# Story file for the rural hurda split board (explain.html, key rural_hurda).
+# Each scene is the full state of the board for one slide; it is set when the slide starts.
+# Timing: slide_seconds spaces the slides; stop_after is the pause just past each slide start.
+# Source: owner's answers, 2026-11-24. Residents see only their own society's count; Join shows only where her society's landmark is one of his stops. Discovery only: join, count, no order or payment. The last scene is the end card and has no caption.
+
+slide_seconds: 3.5
+stop_after: 0.05
+dim: 0.3
+people: 0
+
+tap:
+  drop_y: -235
+  join_y: 0
+
+scenes:
+  - {active: top}
+  - {active: top, topCard: true, topDay: true, pins: true}
+  - {active: bot, farmer: true, bubble: true, botCard: true, detail: true, botCount: 2}
+  - {active: bot, farmer: true, botCard: true, detail: true, botCount: 3, btnHi: true, tap: join}
+  - {active: bot, others: true}
+  - {active: top, filed: true}
+  - {active: none, map: true}
+  - {active: none, map: true, past: true}
+  - {active: none, map: true, logo: true}
+
+# Captions, one per slide that shows one, in order. Hindi, Marathi and Telugu are drafts for native review.
+captions:
+- en: Fresh hurda is ready this week.
+  hi: इस हफ़्ते ताज़ा हुरडा तैयार है।
+  mr: या आठवड्यात ताजा हुरडा तयार आहे.
+  te: "ఈ వారం తాజా హుర్డా సిద్ధంగా ఉంది."
+- en: He plans a day in Sai Nagar, with three stops.
+  hi: वह साई नगर में तीन पड़ाव का एक दिन तय करता है।
+  mr: तो साई नगरमध्ये तीन थांब्यांचा एक दिवस आखतो.
+  te: "అతను సాయి నగర్‌లో మూడు స్టాప్‌లతో ఒక రోజు ప్లాన్ చేస్తాడు."
+- en: Hurda is coming to Sai Nagar on 13 Dec.
+  hi: 13 दिसंबर को साई नगर में हुरडा आ रहा है।
+  mr: 13 डिसेंबरला साई नगरमध्ये हुरडा येत आहे.
+  te: "13 డిసెంబర్‌న సాయి నగర్‌కు హుర్డా వస్తోంది."
+- en: "She joins. Green Park: 3."
+  hi: "वह जुड़ती है। ग्रीन पार्क: 3।"
+  mr: "ती सामील होते. ग्रीन पार्क: 3."
+  te: "ఆమె చేరుతుంది. గ్రీన్ పార్క్: 3."
+- en: Neighbours in Shanti Vihar and Om Residency join too.
+  hi: शांति विहार और ओम रेज़िडेंसी के पड़ोसी भी जुड़ते हैं।
+  mr: शांती विहार आणि ओम रेसिडेन्सीचे शेजारीही सामील होतात.
+  te: "శాంతి విహార్, ఓం రెసిడెన్సీ పొరుగువారు కూడా చేరతారు."
+- en: He sees neighbours joining at all three stops.
+  hi: वह तीनों पड़ावों पर पड़ोसियों को जुड़ते देखता है।
+  mr: तिन्ही थांब्यांवर शेजारी सामील होताना तो पाहतो.
+  te: "మూడు స్టాప్‌ల వద్ద పొరుగువారు చేరడం అతను చూస్తాడు."
+- en: Sai Nagar, 13 Dec. He knows where to stop.
+  hi: साई नगर, 13 दिसंबर। उसे पता है कहाँ रुकना है।
+  mr: साई नगर, 13 डिसेंबर. त्याला कुठे थांबायचे ते कळते.
+  te: "సాయి నగర్, 13 డిసెంబర్. అతనికి ఎక్కడ ఆగాలో తెలుసు."
+- en: After 13 Dec, the visit leaves the Timetable.
+  hi: 13 दिसंबर के बाद यह चक्कर टाइमटेबल से हट जाता है।
+  mr: 13 डिसेंबरनंतर ही फेरी टाइमटेबलवरून निघून जाते.
+  te: "13 డిసెంబర్ తర్వాత ఆ సందర్శన టైమ్‌టేబుల్ నుండి తీసివేయబడుతుంది."

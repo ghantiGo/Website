@@ -183,10 +183,11 @@
         var dusk = get('top-dusk'), dimRect = get('dim');
         var shift = Number(dimRect.getAttribute('data-shift'));
         var topCard = get('top-card'), topDay = get('top-day');
-        var topCounts = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return get('top-count' + n); });
+        var topCounts = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (n) { return get('top-count' + n); });
         var botCard = get('bot-card'), botList = get('bot-list'), botRowHi = get('bot-rowhi'), botDay = get('bot-day'), botSign = get('bot-sign'), botFields = get('bot-fields'), botBtn = get('bot-btn'), botBtnHi = get('bot-btnhi');
-        var botCounts = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return get('bot-count' + n); });
-        var botTap = get('bot-tap'), marker = get('bot-marker'), map = get('map');
+        var botCounts = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (n) { return get('bot-count' + n); });
+        var botTap = get('bot-tap'), marker = get('bot-marker'), map = get('map'), bubble = get('bubble');
+        var pins = get('pins'), filed = get('filed'), others = get('others'), past = get('past');
         var marks = [];
         for (var m = 0; m < story.people; m++) marks.push(get('full-mark-' + m));
         var on = function (flag) { return flag ? 1 : 0; };
@@ -201,6 +202,11 @@
             put(dimRect, {opacity: s.active === 'none' ? 0 : story.dim, y: s.active === 'top' ? shift : 0}, t);
 
             put(farmerRoot, {opacity: on(s.farmer)}, t);
+            if (bubble) put(bubble, {opacity: on(s.bubble)}, t);
+            if (pins) put(pins, {opacity: on(s.pins)}, t);
+            if (filed) put(filed, {opacity: on(s.filed)}, t);
+            if (others) put(others, {opacity: on(s.others)}, t);
+            if (past) put(past, {opacity: on(s.past)}, t);
             put(topCard, {opacity: on(s.topCard)}, t);
             put(topDay, {opacity: on(s.topDay)}, t);
             topCounts.forEach(function (el, n) { put(el, {opacity: on(s.topCount === n)}, t); });
@@ -234,7 +240,8 @@
         story: {tell: tellMetro, kinds: ['fruit', 'cane', 'puja']},
         rural_drone: {tell: ruralSplit, timing: ruralTiming, manualOnly: true},
         rural_vet: {tell: ruralSplit, timing: ruralTiming, manualOnly: true},
-        rural_soil: {tell: ruralSplit, timing: ruralTiming, manualOnly: true}
+        rural_soil: {tell: ruralSplit, timing: ruralTiming, manualOnly: true},
+        rural_hurda: {tell: ruralSplit, timing: ruralTiming, manualOnly: true}
     };
 
     var tellStory = function (section) {

@@ -49,7 +49,7 @@ tagline:
   en: "Mohalle ka timetable"
 opening_alt: "A resident holds up a phone showing this week's timetable: a fruit seller, a cane juice seller and a clothes drive."
 
-loops: [story, rural_drone, rural_vet, rural_soil]
+loops: [story, rural_drone, rural_vet, rural_soil, rural_hurda]
 
 story:
   title:
@@ -98,3 +98,12 @@ rural_drone:
   tag:
     en: "She sprays one field per trip. Farmers join her Monday visit."
   alt: "A drone pilot provides spraying: she sprays farmers' fields by drone. A farmer needs his crop sprayed. The evening before Monday she plans Gangapur. Five farmers are waiting. He taps to join, and six farmers wait for one visit on Monday. Villages and towns, after Pune."
+
+rural_hurda:
+  orientation: "vertical"
+  layout: "stacked"
+  title:
+    en: "Hurda seller"
+  tag:
+    en: "The farmer plans three stops in Sai Nagar for Sun 13 Dec. Neighbours in three societies join."
+  alt: "A farmer in his field has green tender jowar ears, and he plans a Sunday visit to Sai Nagar with three landmark stops. A resident in Green Park society joins on her phone. Neighbours in two other societies join too, and the farmer sees who is joining at each stop."
