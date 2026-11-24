@@ -222,11 +222,12 @@
         var steps = section.querySelector('.explain-steps');
         var dusk = get('top-dusk'), topDim = get('top-dim'), botDim = get('bot-dim');
         var topCard = get('top-card'), topDay = get('top-day');
-        var topCounts = [0, 1, 2, 3, 4, 5, 6, 7].map(function (n) { return get('top-count' + n); });
+        var topCounts = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return get('top-count' + n); });
         var botCard = get('bot-card'), botList = get('bot-list'), botRowHi = get('bot-rowhi'), botDay = get('bot-day'), botSign = get('bot-sign'), botFields = get('bot-fields'), botBtn = get('bot-btn'), botBtnHi = get('bot-btnhi');
-        var botCounts = [0, 1, 2, 3, 4, 5, 6, 7].map(function (n) { return get('bot-count' + n); });
+        var botCounts = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return get('bot-count' + n); });
         var botTap = get('bot-tap'), marker = get('bot-marker'), map = get('map');
-        var marks = [0, 1, 2, 3, 4, 5].map(function (k) { return get('full-mark-' + k); });
+        var marks = [];
+        for (var m = 0; m < story.people; m++) marks.push(get('full-mark-' + m));
         var on = function (flag) { return flag ? 1 : 0; };
 
         put(split, {opacity: 1}, 0);
@@ -454,7 +455,7 @@
         camps: {tell: tellCamps, beats: [0, 4, 8.5, 12.5], kinds: ['clothes', 'eye', 'forms']},
         rural_drone: {tell: ruralSplit, timing: ruralTiming, manualOnly: true},
         rural_harvest: {tell: ruralSeller(1), beats: [0], length: 9, end: 9},
-        rural_vet: {tell: ruralSeller(2), beats: [0], length: 9, end: 9},
+        rural_vet: {tell: ruralSplit, timing: ruralTiming, manualOnly: true},
         rural_week: {tell: ruralWeek, beats: [0], length: 6, end: 6}
     };
 

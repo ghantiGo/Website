@@ -323,7 +323,7 @@
 }
 
 /* Rural drone: no title chip. The narration sits in the yellow strip for the whole story. */
-.explain-story[data-orientation="vertical"][data-explain-story="rural_drone"] .explain-story-title {
+.explain-story[data-orientation="vertical"][data-layout="stacked"] .explain-story-title {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -334,7 +334,7 @@
     margin: 0;
     border: 0;
 }
-.explain-story[data-orientation="vertical"][data-explain-story="rural_drone"] .explain-steps {
+.explain-story[data-orientation="vertical"][data-layout="stacked"] .explain-steps {
     top: 48.7%;
     bottom: auto;
     left: 0;
@@ -348,14 +348,14 @@
     font-size: 5.4cqi;
     line-height: 1.1;
 }
-.explain-story[data-orientation="vertical"][data-explain-story="rural_drone"] .explain-steps.is-playing {
+.explain-story[data-orientation="vertical"][data-layout="stacked"] .explain-steps.is-playing {
     font-size: 5.4cqi;
     min-height: 0;
 }
-.explain-story[data-orientation="vertical"][data-explain-story="rural_drone"] .explain-steps:not(.is-playing) .explain-step:not(:last-child) {
+.explain-story[data-orientation="vertical"][data-layout="stacked"] .explain-steps:not(.is-playing) .explain-step:not(:last-child) {
     display: none;
 }
-.explain-story[data-orientation="vertical"][data-explain-story="rural_drone"] .explain-step {
+.explain-story[data-orientation="vertical"][data-layout="stacked"] .explain-step {
     justify-self: center;
     width: fit-content;
     padding: 0.4cqi 3cqi;

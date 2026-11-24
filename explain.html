@@ -46,7 +46,7 @@ scripts:
 {% for key in explain.loops %}
 {%- assign loop = explain[key] -%}
 {%- capture stage %}explain_{{ key }}.html{% endcapture -%}
-<section class="explain-story" data-explain-story="{{ key }}" data-orientation="{{ loop.orientation | default: 'horizontal' }}">
+<section class="explain-story" data-explain-story="{{ key }}" data-orientation="{{ loop.orientation | default: 'horizontal' }}" data-layout="{{ loop.layout | default: 'default' }}">
 {%- if site.data.stories[key] %}
     <script type="application/json" data-story-file>{{ site.data.stories[key] | jsonify }}</script>
 {%- endif %}

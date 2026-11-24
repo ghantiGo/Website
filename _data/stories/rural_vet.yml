@@ -1,0 +1,50 @@
+# Story file for the animal doctor split board (explain.html, key rural_vet).
+# Each scene is the full state of the board for one slide; it is set when the slide starts.
+# Source: director's animal doctor steps (2026-11-24). The last scene is the end card and has no caption.
+
+slide_seconds: 3.5
+stop_after: 0.05
+dim: 0.3
+people: 9
+
+tap:
+  drop_y: -235
+  join_y: 0
+
+scenes:
+  - {active: top, dusk: true}
+  - {active: bot, dusk: true, farmer: true}
+  - {active: top, farmer: true, topCard: true, topDay: true, topCount: 8}
+  - {active: bot, farmer: true, topCard: true, topDay: true, topCount: 8, botCard: true, list: true, rowHi: true}
+  - {active: bot, farmer: true, topCard: true, topDay: true, topCount: 8, botCard: true, detail: true, botCount: 8}
+  - {active: bot, farmer: true, topCard: true, topDay: true, topCount: 8, botCard: true, detail: true, botCount: 8, btnHi: true, tap: join}
+  - {active: top, farmer: true, topCard: true, topDay: true, topCount: 9, botCard: true, detail: true, botCount: 9}
+  - {active: none, topCard: true, topDay: true, topCount: 9, map: true, marks: true, marker: true}
+  - {active: none, topCard: true, topDay: true, topCount: 9, map: true, logo: true, marker: true}
+
+# Captions, one per slide that shows one, in order. Hindi and Marathi are drafts for native review.
+captions:
+- en: The vet rides far per call.
+  hi: वह हर कॉल पर दूर-दूर तक जाती है।
+  mr: ती प्रत्येक कॉलसाठी लांब प्रवास करते.
+- en: Grandpa's buffalo is due a checkup.
+  hi: दादा की भैंस की जाँच का समय है।
+  mr: आजोबांच्या म्हशीची तपासणी करायची वेळ आली आहे.
+- en: The vet plans Wednesday for Gangapur.
+  hi: वह गंगापुर के लिए बुधवार की योजना बनाती है।
+  mr: ती गंगापूरसाठी बुधवारचे नियोजन करते.
+- en: His grandson opens the timetable.
+  hi: पोता टाइमटेबल खोलता है।
+  mr: नातू टाइमटेबल उघडतो.
+- en: Eight families already joined Wednesday.
+  hi: आठ परिवार बुधवार के लिए जुड़ चुके हैं।
+  mr: आठ कुटुंबे बुधवारसाठी आधीच सामील झाली आहेत.
+- en: He joins Wednesday for Grandpa.
+  hi: वह दादा के लिए बुधवार को जुड़ता है।
+  mr: तो आजोबांसाठी बुधवारी सामील होतो.
+- en: The vet sees nine families waiting.
+  hi: उसे नौ परिवार इंतज़ार में दिखते हैं।
+  mr: तिला नऊ कुटुंबे वाट पाहताना दिसतात.
+- en: Nine families, one camp day.
+  hi: नौ परिवार, एक शिविर का दिन।
+  mr: नऊ कुटुंबे, एक शिबिराचा दिवस.

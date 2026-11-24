@@ -1,0 +1,4 @@
+{%- assign pilot = p | append: '-top-pilot' -%}
+<use id="{{ p }}-top-bike" href="#gg-p-bike" x="700" y="677.5" width="160" height="120"/>
+<rect id="{{ p }}-top-bag" x="722" y="660" width="64" height="44" rx="8" fill="#FFFFFF" stroke="#333333" stroke-width="5"/>
+<g clip-path="url(#{{ p }}-topfig)"><g transform="translate(200 521.5) scale(0.68)">{% include boards/mascot.html id=pilot role="partner" cap="#0E3B2E" phone=true look='right' %}</g></g>

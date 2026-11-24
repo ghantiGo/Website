@@ -132,14 +132,14 @@ rural_harvest:
 
 rural_vet:
   orientation: "vertical"
+  layout: "stacked"
   title:
     en: "Animal doctor"
-  alt: "A vet beside his motorbike, bag in hand, holds up his phone; the animal doctor comes Wednesday. Then, at his gate, the farmer ties his buffalo to the post and waits. Villages and towns, after Pune."
-  steps:
-    - en: "The animal doctor comes Wednesday."
+  alt: "The vet rides to Gangapur on her two-wheeler and plans a checkup camp for Wednesday. Grandpa's buffalo is due a checkup, and his grandson joins the camp for him. Nine families wait for one visit."
 
 rural_drone:
   orientation: "vertical"
+  layout: "stacked"
   title:
     en: "Drone sprayer"
   alt: "A drone pilot provides spraying: she sprays farmers' fields by drone. A farmer needs his crop sprayed. The evening before Monday she plans Gangapur. Five farmers are waiting. He taps to join, and six farmers wait for one visit on Monday. Villages and towns, after Pune."
