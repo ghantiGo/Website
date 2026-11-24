@@ -187,7 +187,7 @@
         var botCard = get('bot-card'), botList = get('bot-list'), botRowHi = get('bot-rowhi'), botDay = get('bot-day'), botSign = get('bot-sign'), botFields = get('bot-fields'), botBtn = get('bot-btn'), botBtnHi = get('bot-btnhi');
         var botCounts = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(function (n) { return get('bot-count' + n); });
         var botTap = get('bot-tap'), marker = get('bot-marker'), map = get('map'), bubble = get('bubble');
-        var pins = get('pins'), filed = get('filed'), others = get('others'), past = get('past');
+        var pins = get('pins'), filed = get('filed'), others = get('others'), lastseen = get('lastseen'), nextplan = get('nextplan');
         var marks = [];
         for (var m = 0; m < story.people; m++) marks.push(get('full-mark-' + m));
         var on = function (flag) { return flag ? 1 : 0; };
@@ -206,7 +206,8 @@
             if (pins) put(pins, {opacity: on(s.pins)}, t);
             if (filed) put(filed, {opacity: on(s.filed)}, t);
             if (others) put(others, {opacity: on(s.others)}, t);
-            if (past) put(past, {opacity: on(s.past)}, t);
+            if (lastseen) put(lastseen, {opacity: on(s.lastseen)}, t);
+            if (nextplan) put(nextplan, {opacity: on(s.nextplan)}, t);
             put(topCard, {opacity: on(s.topCard)}, t);
             put(topDay, {opacity: on(s.topDay)}, t);
             topCounts.forEach(function (el, n) { put(el, {opacity: on(s.topCount === n)}, t); });

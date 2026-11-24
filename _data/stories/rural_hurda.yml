@@ -20,7 +20,8 @@ scenes:
   - {active: bot, others: true}
   - {active: top, filed: true}
   - {active: none, map: true}
-  - {active: none, map: true, past: true}
+  - {active: bot, farmer: true, lastseen: true}
+  - {active: top, nextplan: true}
   - {active: none, map: true, logo: true}
 
 # Captions, one per slide that shows one, in order. Hindi, Marathi and Telugu are drafts for native review.
@@ -53,7 +54,11 @@ captions:
   hi: साई नगर, 13 दिसंबर। उसे पता है कहाँ रुकना है।
   mr: साई नगर, 13 डिसेंबर. त्याला कुठे थांबायचे ते कळते.
   te: "సాయి నగర్, 13 డిసెంబర్. అతనికి ఎక్కడ ఆగాలో తెలుసు."
-- en: After 13 Dec, the visit leaves the Timetable.
-  hi: 13 दिसंबर के बाद यह चक्कर टाइमटेबल से हट जाता है।
-  mr: 13 डिसेंबरनंतर ही फेरी टाइमटेबलवरून निघून जाते.
-  te: "13 డిసెంబర్ తర్వాత ఆ సందర్శన టైమ్‌టేబుల్ నుండి తీసివేయబడుతుంది."
+- en: 13 Dec. He was last seen at Hanuman Mandir, 10:40.
+  hi: 13 दिसंबर। उसे आख़िरी बार हनुमान मंदिर पर सुबह 10:40 बजे देखा गया।
+  mr: 13 डिसेंबर. त्याला शेवटचा हनुमान मंदिर येथे सकाळी 10:40 वाजता पाहिला गेला.
+  te: "13 డిసెంబర్. అతన్ని చివరిసారిగా హనుమాన్ మందిర్ వద్ద 10:40కి చూశారు."
+- en: He plans Sai Nagar again next Sunday, with four stops.
+  hi: अगले रविवार वह साई नगर में चार पड़ाव के साथ फिर योजना बनाता है।
+  mr: पुढच्या रविवारी तो साई नगरसाठी चार थांब्यांसह पुन्हा नियोजन करतो.
+  te: "వచ్చే ఆదివారం అతను నాలుగు స్టాప్‌లతో సాయి నగర్‌ను మళ్లీ ప్లాన్ చేస్తాడు."
