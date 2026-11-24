@@ -322,18 +322,6 @@
     font-size: 4.2cqi;
 }
 
-/* Rural drone: no title chip. The narration sits in the yellow strip for the whole story. */
-.explain-story[data-orientation="vertical"][data-layout="stacked"] .explain-story-title {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    padding: 0;
-    margin: 0;
-    border: 0;
-}
 .explain-story[data-orientation="vertical"][data-layout="stacked"] .explain-steps {
     top: 48.7%;
     bottom: auto;
@@ -442,5 +430,31 @@
 @media (prefers-reduced-motion: reduce) {
     .explain-dim.is-moving {
         transition: none;
+    }
+}
+
+/* Stacked stories: the title and tag sit above the video; on wide screens they sit to its left. */
+.explain-story[data-layout="stacked"] .explain-story-head .explain-story-title {
+    position: static;
+    display: block;
+    width: auto;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    margin: 0 0 12px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    color: #333333;
+    z-index: auto;
+    font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+}
+@media (min-width: 900px) {
+    .explain-story[data-layout="stacked"] .explain-story-head {
+        position: absolute;
+        left: 24px;
+        top: 50%;
+        translate: 0 -50%;
+        width: calc(50% - var(--board) / 2 - var(--nav-size) - 48px);
     }
 }

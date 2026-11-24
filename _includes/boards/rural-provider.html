@@ -1,7 +1,0 @@
-{%- assign s = include.k | append: '-seller' -%}
-<g transform="translate(420 587) scale(1.125)">{% include boards/mascot.html id=s role="partner" cap="#0E3B2E" %}</g>
-{% case include.chapter %}{% when 'harvest' %}
-<svg x="560" y="310" width="303" height="588" viewBox="0 0 170 330" overflow="hidden"><use href="#gg-p-combine" x="0" y="0" width="170" height="410"/></svg>
-{% when 'vet' %}
-<use href="#gg-p-bike" x="600" y="860" width="240" height="180"/>
-{% endcase %}

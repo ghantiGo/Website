@@ -178,43 +178,6 @@
         payoff(tl, get, {who: 'resident', card: '1018 150', look: [-14, -6]});
     };
 
-    var ruralSeller = function (day) {
-        return function (tl, get) {
-            var prov = get('prov');
-            var vill = get('vill');
-            var card = get('card');
-            var sign = get('sign');
-            var dot = get('dot-' + day);
-
-            tl.set(get('still'), {opacity: 0}, 0);
-            tl.set(prov, {opacity: 1}, 0);
-            tl.set(vill, {opacity: 0}, 0);
-            tl.set(card, {opacity: 0}, 0);
-            blink(tl, get('seller-eyes'), 1.4);
-
-            tl.set(prov, {opacity: 0}, 2.7);
-            tl.set(card, {opacity: 1}, 2.7);
-            pop(tl, card, '540 735', 2.7);
-            drop(tl, sign, 3.2);
-            tl.set(dot, {fill: '#FFFFFF'}, 0);
-            tl.set(dot, {fill: '#FFDD19'}, 3.6);
-
-            tl.set(card, {opacity: 0}, 5.4);
-            tl.set(vill, {opacity: 1}, 5.4);
-            blink(tl, get('villager-eyes'), 7.2);
-        };
-    };
-
-    var ruralWeek = function (tl, get) {
-        var icons = [0, 1, 2].map(function (k) { return get('icon-' + k); });
-        var mark = get('mark');
-
-        tl.set(icons, {opacity: 0}, 0);
-        tl.set(mark, {opacity: 0}, 0);
-        icons.forEach(function (icon, k) { drop(tl, icon, 1.0 + k * 0.3); });
-        tl.to(mark, {opacity: 1, duration: 0.6, ease: 'power1.out'}, 4.8);
-    };
-
     var ruralSplit = function (tl, get, all, story) {
         var put = function (target, vars, at) { tl.set(target, Object.assign({immediateRender: false}, vars), at); };
         var split = get('split'), close = get('close'), farmerRoot = get('bot-farmer'), logo = get('logo');
@@ -454,9 +417,7 @@
         customers_ready: {tell: tellReady, beats: [0, 2.7, 5.4], length: 9, end: 9},
         camps: {tell: tellCamps, beats: [0, 4, 8.5, 12.5], kinds: ['clothes', 'eye', 'forms']},
         rural_drone: {tell: ruralSplit, timing: ruralTiming, manualOnly: true},
-        rural_harvest: {tell: ruralSeller(1), beats: [0], length: 9, end: 9},
-        rural_vet: {tell: ruralSplit, timing: ruralTiming, manualOnly: true},
-        rural_week: {tell: ruralWeek, beats: [0], length: 6, end: 6}
+        rural_vet: {tell: ruralSplit, timing: ruralTiming, manualOnly: true}
     };
 
     var tellStory = function (section) {

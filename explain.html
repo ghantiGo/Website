@@ -51,7 +51,7 @@ scripts:
     <script type="application/json" data-story-file>{{ site.data.stories[key] | jsonify }}</script>
 {%- endif %}
     <div class="wrap">
-        <div class="explain-frame">
+        {%- capture head %}
         <h2 class="explain-story-title">
             {%- for language in explain.languages -%}
             <span lang="{{ language.code }}" data-lang="{{ language.code }}"{% unless language.code == "en" %} hidden{% endunless %}>{{ loop.title[language.code] | default: loop.title.en }}</span>
@@ -64,6 +64,10 @@ scripts:
             {%- endfor -%}
         </p>
         {% endif %}
+        {%- endcapture %}
+        {%- if loop.layout == 'stacked' %}<div class="explain-story-head">{{ head }}</div>{% endif %}
+        <div class="explain-frame">
+        {%- unless loop.layout == 'stacked' %}{{ head }}{% endunless %}
         <div class="explain-stage">{% include {{ stage }} alt=loop.alt %}</div>
         <p class="explain-count explain-story-count" aria-hidden="true" data-story-count hidden></p>
         <ol class="explain-steps">

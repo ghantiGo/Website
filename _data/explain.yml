@@ -49,7 +49,7 @@ tagline:
   en: "Mohalle ka timetable"
 opening_alt: "A resident holds up a phone showing this week's timetable: a fruit seller, a cane juice seller and a clothes drive."
 
-loops: [story, customers_week, customers_last, customers_ask, customers_ready, camps, rural_drone, rural_harvest, rural_vet, rural_week]
+loops: [story, customers_week, customers_last, customers_ask, customers_ready, camps, rural_drone, rural_vet]
 
 story:
   title:
@@ -122,19 +122,13 @@ camps:
     - en: "Residents nearby see it on their timetable."
     - en: "Be there on the day."
 
-rural_harvest:
-  orientation: "vertical"
-  title:
-    en: "Harvester"
-  alt: "A harvester operator stands on the step of his harvester and holds up his phone showing Navgaon's week; the harvester comes Tuesday. Then, at his ripe wheat, the farmer stacks empty sacks at the field's edge. Villages and towns, after Pune."
-  steps:
-    - en: "The harvester comes Tuesday."
-
 rural_vet:
   orientation: "vertical"
   layout: "stacked"
   title:
     en: "Animal doctor"
+  tag:
+    en: "The vet plans a checkup camp. His grandson joins it for Grandpa's buffalo."
   alt: "The vet rides to Gangapur on her two-wheeler and plans a checkup camp for Wednesday. Grandpa's buffalo is due a checkup, and his grandson joins the camp for him. Nine families wait for one visit."
 
 rural_drone:
@@ -142,12 +136,6 @@ rural_drone:
   layout: "stacked"
   title:
     en: "Drone sprayer"
+  tag:
+    en: "She sprays one field per trip. Farmers join her Monday visit."
   alt: "A drone pilot provides spraying: she sprays farmers' fields by drone. A farmer needs his crop sprayed. The evening before Monday she plans Gangapur. Five farmers are waiting. He taps to join, and six farmers wait for one visit on Monday. Villages and towns, after Pune."
-
-rural_week:
-  orientation: "vertical"
-  title:
-    en: "Navgaon's week"
-  alt: "The phone shows Navgaon's week: seven empty day cells under the Navgaon sign. Three icons drop into Monday to Wednesday, and the whole week fills in."
-  steps:
-    - en: "Navgaon's week, at a glance."
