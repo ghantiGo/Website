@@ -86,6 +86,12 @@ scripts:
             <button type="button" class="explain-btn" data-story-next aria-label="{{ ui.next }}">{% include path_icon.html name="arrow" size=22 %}</button>
             <button type="button" class="explain-play" data-story-play hidden>{{ ui.pause }}</button>
         </div>
+        {%- if site.data.stories[key].captions and site.data.stories[key].slide_seconds %}
+        <div class="explain-captions">
+            <select class="explain-captions-lang" data-caption-lang aria-label="Caption language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option><option value="te">తెలుగు</option></select>
+            <button type="button" class="explain-captions-get" data-caption-get>Download captions (.srt)</button>
+        </div>
+        {%- endif %}
     </div>
 </section>
 {% endfor %}

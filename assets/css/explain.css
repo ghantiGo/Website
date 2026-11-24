@@ -458,3 +458,35 @@
         width: calc(50% - var(--board) / 2 - var(--nav-size) - 48px);
     }
 }
+
+/* Caption download: language choice and button under a story. */
+.explain-captions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-top: 16px;
+}
+
+.explain-captions-lang {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 2px solid #333333;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #333333;
+    font: inherit;
+    font-weight: 700;
+}
+
+.explain-captions-get {
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: #333333;
+    color: #FFFFFF;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}

@@ -547,6 +547,33 @@
 
     if (!calm) each(document.querySelectorAll('[data-explain-story]'), tellStory);
 
+    var captionStamp = function (ms) {
+        var pad = function (n, w) { return String(n).padStart(w, '0'); };
+        return pad(Math.floor(ms / 3600000), 2) + ':' + pad(Math.floor(ms / 60000) % 60, 2) + ':' + pad(Math.floor(ms / 1000) % 60, 2) + ',' + pad(ms % 1000, 3);
+    };
+    var buildSrt = function (story, code) {
+        var seconds = Number(story.slide_seconds);
+        return story.captions.map(function (caption, index) {
+            var start = Math.round(index * seconds * 1000), end = Math.round((index + 1) * seconds * 1000);
+            return (index + 1) + '\n' + captionStamp(start) + ' --> ' + captionStamp(end) + '\n' + (caption[code] || caption.en) + '\n';
+        }).join('\n');
+    };
+    each(document.querySelectorAll('[data-caption-get]'), function (button) {
+        button.addEventListener('click', function () {
+            var section = button.closest('[data-explain-story]');
+            var story = JSON.parse(section.querySelector('[data-story-file]').textContent);
+            var code = section.querySelector('[data-caption-lang]').value;
+            var blob = new Blob([buildSrt(story, code)], {type: 'application/x-subrip;charset=utf-8'});
+            var link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = section.getAttribute('data-explain-story') + '.' + code + '.srt';
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
+        });
+    });
+
     document.addEventListener('keydown', function (event) {
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
         var active = loops.filter(function (item) { return item.seen; })[0];
