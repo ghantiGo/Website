@@ -47,6 +47,9 @@ scripts:
 {%- assign loop = explain[key] -%}
 {%- capture stage %}explain_{{ key }}.html{% endcapture -%}
 <section class="explain-story" data-explain-story="{{ key }}" data-orientation="{{ loop.orientation | default: 'horizontal' }}">
+{%- if site.data.stories[key] %}
+    <script type="application/json" data-story-file>{{ site.data.stories[key] | jsonify }}</script>
+{%- endif %}
     <div class="wrap">
         <div class="explain-frame">
         <h2 class="explain-story-title">
@@ -64,7 +67,8 @@ scripts:
         <div class="explain-stage">{% include {{ stage }} alt=loop.alt %}</div>
         <p class="explain-count explain-story-count" aria-hidden="true" data-story-count hidden></p>
         <ol class="explain-steps">
-            {% for step in loop.steps %}
+            {% assign steps = site.data.stories[key].captions | default: loop.steps %}
+            {% for step in steps %}
             <li class="explain-step" data-step="{{ forloop.index0 }}">
                 {%- for language in explain.languages -%}
                 <span lang="{{ language.code }}" data-lang="{{ language.code }}"{% unless language.code == "en" %} hidden{% endunless %}>{{ step[language.code] | default: step.en }}</span>

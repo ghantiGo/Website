@@ -215,30 +215,11 @@
         tl.to(mark, {opacity: 1, duration: 0.6, ease: 'power1.out'}, 4.8);
     };
 
-    var RURAL_SLIDE = 3.5, RURAL_DIM = 0.3, RURAL_STOP = 0.05;
-    var RURAL_TAP = {dropY: -235, joinY: 0};
-    var RURAL_SCENES = [
-        {active: 'top', dusk: true},
-        {active: 'bot', dusk: true, farmer: true},
-        {active: 'top', dusk: true, farmer: true, topCard: true, topCount: 5},
-        {active: 'top', dusk: true, farmer: true, topCard: true, topDay: true, topCount: 5},
-        {active: 'bot', farmer: true, topCard: true, topDay: true, topCount: 5, botCard: true, list: true},
-        {active: 'bot', farmer: true, topCard: true, topDay: true, topCount: 5, botCard: true, list: true, rowHi: true, tap: 'drop'},
-        {active: 'bot', farmer: true, topCard: true, topDay: true, topCount: 5, botCard: true, detail: true, botCount: 5},
-        {active: 'bot', farmer: true, topCard: true, topDay: true, topCount: 5, botCard: true, detail: true, botCount: 5, btnHi: true, tap: 'join'},
-        {active: 'top', farmer: true, topCard: true, topDay: true, topCount: 6, botCard: true, detail: true, botCount: 6, marker: true},
-        {active: 'none', topCard: true, topDay: true, topCount: 6, map: true, marks: true},
-        {active: 'none', topCard: true, topDay: true, topCount: 6, map: true, logo: true}
-    ];
-    var RURAL_BEATS = RURAL_SCENES.map(function (s, k) { return k * RURAL_SLIDE; });
-    var RURAL_STOPS = RURAL_BEATS.map(function (at) { return at + RURAL_STOP; });
-    var RURAL_LENGTH = RURAL_SCENES.length * RURAL_SLIDE;
-
-    var ruralSplit = function (tl, get) {
+    var ruralSplit = function (tl, get, all, story) {
         var put = function (target, vars, at) { tl.set(target, Object.assign({immediateRender: false}, vars), at); };
         var split = get('split'), close = get('close'), farmerRoot = get('bot-farmer'), logo = get('logo');
-        var story = split.closest('[data-explain-story]');
-        var steps = story.querySelector('.explain-steps');
+        var section = split.closest('[data-explain-story]');
+        var steps = section.querySelector('.explain-steps');
         var dusk = get('top-dusk'), topDim = get('top-dim'), botDim = get('bot-dim');
         var topCard = get('top-card'), topDay = get('top-day');
         var topCounts = [0, 1, 2, 3, 4, 5, 6, 7].map(function (n) { return get('top-count' + n); });
@@ -251,9 +232,9 @@
         put(split, {opacity: 1}, 0);
         put(steps, {opacity: 1}, 0);
 
-        RURAL_SCENES.forEach(function (s, k) {
-            var t = RURAL_BEATS[k];
-            var dimOf = function (side) { return s.active === 'none' || s.active === side ? 0 : RURAL_DIM; };
+        story.scenes.forEach(function (s, k) {
+            var t = k * story.slide_seconds;
+            var dimOf = function (side) { return s.active === 'none' || s.active === side ? 0 : story.dim; };
 
             put(dusk, {opacity: on(s.dusk)}, t);
             put(topDim, {opacity: dimOf('top')}, t);
@@ -270,12 +251,12 @@
             put([botDay, botSign, botFields, botBtn], {opacity: on(s.detail)}, t);
             botCounts.forEach(function (el, n) { put(el, {opacity: on(s.botCount === n)}, t); });
             put(botBtnHi, {opacity: on(s.btnHi)}, t);
-            put(botTap, {opacity: on(s.tap), x: 0, y: s.tap === 'drop' ? RURAL_TAP.dropY : RURAL_TAP.joinY}, t);
+            put(botTap, {opacity: on(s.tap), x: 0, y: s.tap === 'drop' ? story.tap.drop_y : story.tap.join_y}, t);
             put(marker, {opacity: on(s.marker)}, t);
 
             put(close, {opacity: on(s.map)}, t);
             put(map, {opacity: on(s.map)}, t);
-            marks.forEach(function (el) { put(el, {opacity: on(s.marks)}, t); });
+            marks.forEach(function (el, n) { put(el, {opacity: on(s.marks && n < story.people)}, t); });
             put(logo, {opacity: on(s.logo)}, t);
         });
         tl.render(0, true, true);
@@ -458,6 +439,12 @@
         tl.to(walker, {opacity: 0, duration: 0.5, ease: 'power1.in'}, 8.2);
     };
 
+    var ruralTiming = function (story) {
+        var beats = story.scenes.map(function (s, k) { return k * story.slide_seconds; });
+        var length = story.scenes.length * story.slide_seconds;
+        return {beats: beats, holds: beats.map(function (at) { return at + story.stop_after; }), length: length, end: length};
+    };
+
     var tellers = {
         story: {tell: tellMetro, kinds: ['fruit', 'cane', 'puja']},
         customers_week: {tell: tellWeek, beats: [0, 2.7, 5.4], length: 9, end: 9},
@@ -465,7 +452,7 @@
         customers_ask: {tell: tellAsk, beats: [0, 2.7, 5.4], length: 9, end: 9},
         customers_ready: {tell: tellReady, beats: [0, 2.7, 5.4], length: 9, end: 9},
         camps: {tell: tellCamps, beats: [0, 4, 8.5, 12.5], kinds: ['clothes', 'eye', 'forms']},
-        rural_drone: {tell: ruralSplit, beats: RURAL_BEATS, holds: RURAL_STOPS, manualOnly: true, length: RURAL_LENGTH, end: RURAL_LENGTH},
+        rural_drone: {tell: ruralSplit, timing: ruralTiming, manualOnly: true},
         rural_harvest: {tell: ruralSeller(1), beats: [0], length: 9, end: 9},
         rural_vet: {tell: ruralSeller(2), beats: [0], length: 9, end: 9},
         rural_week: {tell: ruralWeek, beats: [0], length: 6, end: 6}
@@ -475,9 +462,12 @@
         var key = section.getAttribute('data-explain-story');
         var teller = tellers[key];
         if (!teller) return;
-        var beats = teller.beats || BEATS;
-        var end = teller.end || END;
-        var length = teller.length || LENGTH;
+        var storyFile = section.querySelector('[data-story-file]');
+        var story = storyFile ? JSON.parse(storyFile.textContent) : null;
+        var timing = teller.timing ? teller.timing(story) : teller;
+        var beats = timing.beats || BEATS;
+        var end = timing.end || END;
+        var length = timing.length || LENGTH;
         var kinds = teller.kinds || [];
         var svg = section.querySelector('svg');
         var get = function (id) { return svg.querySelector('#' + key + '-' + id); };
@@ -528,10 +518,10 @@
         loop.line.call(rest, [false], 0);
         beats.forEach(function (at, k) {
             loop.line.call(mark, [k], at);
-            loop.line.call(hold, [], teller.holds && teller.holds[k] !== undefined ? teller.holds[k] : (beats[k + 1] || end) - 0.05);
+            loop.line.call(hold, [], timing.holds && timing.holds[k] !== undefined ? timing.holds[k] : (beats[k + 1] || end) - 0.05);
         });
         loop.line.call(rest, [true], end);
-        teller.tell(loop.line, get, all);
+        teller.tell(loop.line, get, all, story);
         loop.line.to({}, {duration: length - loop.line.duration()});
         list.classList.add('is-playing');
         count.hidden = false;

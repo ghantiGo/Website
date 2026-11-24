@@ -1,0 +1,58 @@
+# Story file for the rural drone split board (explain.html, key rural_drone).
+# Each scene is the full state of the board for one slide; it is set when the slide starts.
+# Timing: slide_seconds spaces the slides; stop_after is the pause just past each slide start.
+
+slide_seconds: 3.5
+stop_after: 0.05
+dim: 0.3
+people: 6
+
+tap:
+  drop_y: -235
+  join_y: 0
+
+scenes:
+  - {active: top, dusk: true}
+  - {active: bot, dusk: true, farmer: true}
+  - {active: top, dusk: true, farmer: true, topCard: true, topCount: 5}
+  - {active: top, dusk: true, farmer: true, topCard: true, topDay: true, topCount: 5}
+  - {active: bot, farmer: true, topCard: true, topDay: true, topCount: 5, botCard: true, list: true}
+  - {active: bot, farmer: true, topCard: true, topDay: true, topCount: 5, botCard: true, list: true, rowHi: true, tap: drop}
+  - {active: bot, farmer: true, topCard: true, topDay: true, topCount: 5, botCard: true, detail: true, botCount: 5}
+  - {active: bot, farmer: true, topCard: true, topDay: true, topCount: 5, botCard: true, detail: true, botCount: 5, btnHi: true, tap: join}
+  - {active: top, farmer: true, topCard: true, topDay: true, topCount: 6, botCard: true, detail: true, botCount: 6, marker: true}
+  - {active: none, topCard: true, topDay: true, topCount: 6, map: true, marks: true}
+  - {active: none, topCard: true, topDay: true, topCount: 6, map: true, logo: true}
+
+# Captions, one per slide that shows one (the last slide is the end card, with none).
+captions:
+- en: She sprays one field per trip.
+  hi: वह एक बार में एक ही खेत में छिड़काव करती है।
+  mr: ती एका फेरीत एकाच शेतात फवारणी करते.
+- en: He waits for a sprayer.
+  hi: वह छिड़काव करने वाले का इंतज़ार करता है।
+  mr: तो फवारणी करणाऱ्याची वाट पाहतो.
+- en: She sees five farmers waiting.
+  hi: उसे पाँच किसान इंतज़ार करते दिखते हैं।
+  mr: तिला पाच शेतकरी वाट पाहताना दिसतात.
+- en: She plans Monday for Gangapur.
+  hi: वह गंगापुर के लिए सोमवार की योजना बनाती है।
+  mr: ती गंगापूरसाठी सोमवारचे नियोजन करते.
+- en: He scrolls the list of services.
+  hi: वह सेवाओं की सूची देखता है।
+  mr: तो सेवांची यादी पाहतो.
+- en: He taps drone.
+  hi: वह ड्रोन पर टैप करता है।
+  mr: तो ड्रोनवर टॅप करतो.
+- en: He sees Monday for Gangapur.
+  hi: उसे गंगापुर का सोमवार दिखता है।
+  mr: त्याला गंगापूरचा सोमवार दिसतो.
+- en: He taps to join Monday.
+  hi: वह सोमवार के लिए जुड़ने को टैप करता है।
+  mr: तो सोमवारसाठी सामील होण्यासाठी टॅप करतो.
+- en: She sees six farmers waiting.
+  hi: उसे छह किसान इंतज़ार करते दिखते हैं।
+  mr: तिला सहा शेतकरी वाट पाहताना दिसतात.
+- en: Six farmers, one visit.
+  hi: छह किसान, एक ही दौरा।
+  mr: सहा शेतकरी, एकच फेरी.
