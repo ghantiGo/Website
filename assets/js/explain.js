@@ -220,7 +220,8 @@
         var split = get('split'), close = get('close'), farmerRoot = get('bot-farmer'), logo = get('logo');
         var section = split.closest('[data-explain-story]');
         var steps = section.querySelector('.explain-steps');
-        var dusk = get('top-dusk'), topDim = get('top-dim'), botDim = get('bot-dim');
+        var dusk = get('top-dusk'), dimRect = get('dim');
+        var shift = Number(dimRect.getAttribute('data-shift'));
         var topCard = get('top-card'), topDay = get('top-day');
         var topCounts = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return get('top-count' + n); });
         var botCard = get('bot-card'), botList = get('bot-list'), botRowHi = get('bot-rowhi'), botDay = get('bot-day'), botSign = get('bot-sign'), botFields = get('bot-fields'), botBtn = get('bot-btn'), botBtnHi = get('bot-btnhi');
@@ -235,11 +236,9 @@
 
         story.scenes.forEach(function (s, k) {
             var t = k * story.slide_seconds;
-            var dimOf = function (side) { return s.active === 'none' || s.active === side ? 0 : story.dim; };
 
             put(dusk, {opacity: on(s.dusk)}, t);
-            put(topDim, {opacity: dimOf('top')}, t);
-            put(botDim, {opacity: dimOf('bot')}, t);
+            put(dimRect, {opacity: s.active === 'none' ? 0 : story.dim, y: s.active === 'top' ? shift : 0}, t);
 
             put(farmerRoot, {opacity: on(s.farmer)}, t);
             put(topCard, {opacity: on(s.topCard)}, t);
@@ -261,6 +260,7 @@
             put(logo, {opacity: on(s.logo)}, t);
         });
         tl.render(0, true, true);
+        requestAnimationFrame(function () { dimRect.classList.add('is-moving'); });
     };
 
     var lift = function (tl, get, who, at) {

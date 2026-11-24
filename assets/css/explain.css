@@ -433,3 +433,14 @@
         aspect-ratio: 25 / 17;
     }
 }
+
+/* Rural split: the dim moves to the unfocused window; the transition starts after the first render. */
+.explain-dim.is-moving {
+    transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .explain-dim.is-moving {
+        transition: none;
+    }
+}
