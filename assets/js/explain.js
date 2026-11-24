@@ -27,9 +27,6 @@
         tl.to(eyes, {scaleY: 0.1, duration: 0.08, svgOrigin: origin(eyes)}, at)
           .to(eyes, {scaleY: 1, duration: 0.12, svgOrigin: origin(eyes)}, at + 0.08);
     };
-    var swing = function (tl, arm, from, to, at) {
-        tl.fromTo(arm, {rotation: from, svgOrigin: origin(arm)}, {rotation: to, duration: 0.7, ease: 'back.out(1.6)', svgOrigin: origin(arm)}, at);
-    };
 
     var crop = function () {
         each(document.querySelectorAll('[data-explain] .explain-svg, [data-explain-story] .explain-svg'), function (svg) {
@@ -226,182 +223,6 @@
         requestAnimationFrame(function () { dimRect.classList.add('is-moving'); });
     };
 
-    var lift = function (tl, get, who, at) {
-        swing(tl, get(who + '-arm-r'), 40, -10, at);
-        tl.set(get(who + '-screen'), {fill: '#FFDD19'}, at + 0.6);
-    };
-    var lower = function (tl, get, who) {
-        var arm = get(who + '-arm-r');
-        tl.set(arm, {rotation: 40, svgOrigin: origin(arm)}, 0);
-        tl.set(get(who + '-screen'), {fill: '#D3D3D3'}, 0);
-        tl.set(get(who + '-eyes'), {x: 0, y: 0}, 0);
-    };
-
-    var tellCamps = function (tl, get) {
-        var poster = get('disc-poster');
-        var calendar = get('disc-calendar');
-        var card = get('card');
-        var reach = get('elder-arm-l');
-        tl.set(get('street'), {opacity: 1}, 0);
-        tl.set(get('home'), {opacity: 0}, 0);
-        tl.set([poster, calendar, get('venue'), get('table'), get('mark'), get('item'), card], {opacity: 0}, 0);
-        tl.set(get('cal-front'), {display: 'inline'}, 0);
-        tl.set(get('cal-back'), {display: 'none'}, 0);
-        tl.set(reach, {rotation: 0, svgOrigin: origin(reach)}, 0);
-        lower(tl, get, 'organiser');
-        lower(tl, get, 'elder');
-
-        tl.set(poster, {opacity: 1}, 0.5);
-        pop(tl, poster, '880 300', 0.5);
-        lift(tl, get, 'organiser', 1.3);
-        tl.to(poster, {scale: 0.9, duration: 0.12, yoyo: true, repeat: 1, svgOrigin: '880 300'}, 2.6);
-        blink(tl, get('organiser-eyes'), 3.2);
-
-        tl.set(calendar, {opacity: 1}, 4.3);
-        pop(tl, calendar, '1140 300', 4.3);
-        tl.to(calendar, {scaleX: 0, duration: 0.16, ease: 'power2.in', svgOrigin: '1140 300'}, 5.2);
-        tl.set(get('cal-front'), {display: 'none'}, 5.36);
-        tl.set(get('cal-back'), {display: 'inline'}, 5.36);
-        tl.to(calendar, {scaleX: 1, duration: 0.3, ease: 'power2.out', svgOrigin: '1140 300'}, 5.36);
-        tl.to(get('cal-day'), {scale: 1.3, duration: 0.2, yoyo: true, repeat: 1, svgOrigin: '1144 304'}, 5.9);
-        tl.set(get('venue'), {opacity: 1}, 6.4);
-        drop(tl, get('venue'), 6.4);
-        tl.set(get('table'), {opacity: 1}, 7.2);
-        pop(tl, get('table'), '1400 905', 7.2);
-        var sun = get('sun');
-        var shadow = get('shadow');
-        tl.set([sun, shadow], {opacity: 0}, 0);
-        tl.set(sun, {rotation: 0, opacity: 1, svgOrigin: '1400 905'}, 6.6);
-        tl.to(sun, {rotation: 180, duration: 2, ease: 'none', svgOrigin: '1400 905'}, 6.6);
-        tl.set(shadow, {opacity: 0.18, x: 90}, 6.6);
-        tl.to(shadow, {x: -90, duration: 2, ease: 'none'}, 6.6);
-        blink(tl, get('organiser-eyes'), 8);
-
-        tl.to(get('street'), {opacity: 0, duration: 0.4, ease: 'power1.inOut'}, 8.5);
-        tl.to(get('home'), {opacity: 1, duration: 0.4, ease: 'power1.inOut'}, 8.5);
-        lift(tl, get, 'elder', 9.1);
-        tl.set(card, {opacity: 1}, 9.8);
-        pop(tl, card, '1005 539', 9.8);
-        tl.to(get('elder-eyes'), {x: 14, y: -8, duration: 0.3, ease: 'power2.out'}, 10.6);
-        blink(tl, get('elder-eyes'), 11.6);
-
-        swing(tl, reach, 0, 115, 12.8);
-        tl.set(get('mark'), {opacity: 1}, 13.5);
-        pop(tl, get('mark'), '572 474', 13.5);
-        tl.to(reach, {rotation: 0, duration: 0.6, ease: 'power2.inOut', svgOrigin: origin(reach)}, 14.2);
-        tl.set(get('item'), {opacity: 1}, 14.8);
-        drop(tl, get('item'), 14.8);
-        blink(tl, get('elder-eyes'), 15.7);
-    };
-
-    var ROW_CENTRES = ['540 525', '540 725', '540 925'];
-    var HAND = {x: 543.4, y: 568.2, scale: 0.16};
-    var resetHer = function (tl, get) {
-        tl.set(get('resident').querySelector('.head'), {rotation: 0, y: 0, svgOrigin: '0 96'}, 0);
-        tl.set(get('resident-eyes'), {x: 0, y: 0}, 0);
-    };
-    var phoneState = function (tl, get) {
-        var v = {x: HAND.x, y: HAND.y, s: HAND.scale};
-        var place = function () { get('phone').setAttribute('transform', 'translate(' + v.x + ' ' + v.y + ') scale(' + v.s + ')'); };
-        tl.call(function () { v.x = HAND.x; v.y = HAND.y; v.s = HAND.scale; place(); }, null, 0);
-        return {v: v, place: place};
-    };
-    var pushPhone = function (tl, get, ph, at) {
-        tl.to(ph.v, {x: 0, y: 0, s: 1, duration: 0.5, ease: 'power2.inOut', onUpdate: ph.place}, at);
-        tl.to(get('her'), {opacity: 0, duration: 0.3, ease: 'power1.in'}, at);
-    };
-    var pullPhone = function (tl, get, ph, at) {
-        tl.to(ph.v, {x: HAND.x, y: HAND.y, s: HAND.scale, duration: 0.5, ease: 'power2.inOut', onUpdate: ph.place}, at);
-        tl.to(get('her'), {opacity: 1, duration: 0.3, ease: 'power1.out'}, at + 0.2);
-    };
-    var lookAt = function (tl, get, eyeX, deg, at, dur) {
-        tl.to(get('resident-eyes'), {x: eyeX, duration: dur, ease: 'power2.out'}, at);
-        tl.to(get('resident').querySelector('.head'), {rotation: deg, duration: dur, ease: 'power2.inOut', svgOrigin: '0 96'}, at);
-    };
-    var nod = function (tl, get, at) {
-        tl.to(get('resident').querySelector('.head'), {y: 8, duration: 0.2, yoyo: true, repeat: 1, ease: 'sine.inOut'}, at);
-    };
-
-    var tellWeek = function (tl, get) {
-        var rows = [get('row-0'), get('row-1'), get('row-2')];
-        var ring = get('ring');
-        resetHer(tl, get);
-        var ph = phoneState(tl, get);
-        tl.set(get('her'), {opacity: 1}, 0);
-        tl.set(rows, {scale: 0}, 0);
-        tl.set(ring, {opacity: 0, scale: 1.2, svgOrigin: '540 525'}, 0);
-        lookAt(tl, get, -10, -6, 0.4, 0.6);
-        blink(tl, get('resident-eyes'), 1.6);
-        pushPhone(tl, get, ph, 2.7);
-        rows.forEach(function (row, k) { pop(tl, row, ROW_CENTRES[k], 3.2 + k * 0.4); });
-        tl.to(ring, {opacity: 1, scale: 1, duration: 0.5, ease: 'power2.out', svgOrigin: '540 525'}, 5.4);
-    };
-
-    var tellLast = function (tl, get) {
-        var first = get('first');
-        var seen = get('seen');
-        resetHer(tl, get);
-        var ph = phoneState(tl, get);
-        tl.set(get('her'), {opacity: 1}, 0);
-        tl.set([first, seen], {scale: 0}, 0);
-        blink(tl, get('resident-eyes'), 1.2);
-        pushPhone(tl, get, ph, 2.7);
-        pop(tl, first, '540 720', 3.1);
-        pop(tl, seen, '540 850', 4.0);
-        pullPhone(tl, get, ph, 5.4);
-        lookAt(tl, get, -14, -6, 5.9, 0.5);
-        nod(tl, get, 6.8);
-    };
-
-    var tellAsk = function (tl, get) {
-        var ask = get('ask');
-        var count = get('count');
-        var thumb = get('thumb');
-        var btnAsk = get('btn-ask');
-        var btnDone = get('btn-done');
-        resetHer(tl, get);
-        var ph = phoneState(tl, get);
-        tl.set(get('her'), {opacity: 1}, 0);
-        tl.set(ask, {scale: 0}, 0);
-        tl.set(count, {y: 0}, 0);
-        tl.set(thumb, {opacity: 0, x: 0, y: 0}, 0);
-        tl.set(btnAsk, {opacity: 1}, 0);
-        tl.set(btnDone, {opacity: 0}, 0);
-        lookAt(tl, get, 0, 8, 0.4, 0.8);
-        pushPhone(tl, get, ph, 2.7);
-        pop(tl, ask, '540 720', 3.0);
-        tl.set(thumb, {opacity: 1}, 3.4);
-        tl.fromTo(thumb, {x: 0, y: 0}, {x: -160, y: -170, duration: 0.5, ease: 'power2.inOut'}, 3.4);
-        tl.to(thumb, {scale: 0.85, duration: 0.12, yoyo: true, repeat: 1, ease: 'power1.inOut', svgOrigin: '700 1010'}, 4.0);
-        tl.set(thumb, {opacity: 0}, 4.6);
-        tl.to(count, {y: -200, duration: 0.6, ease: 'power2.inOut'}, 5.4);
-        tl.set(btnAsk, {opacity: 0}, 5.4);
-        tl.set(btnDone, {opacity: 1}, 5.4);
-    };
-
-    var tellReady = function (tl, get) {
-        var win = get('win');
-        var arcs = get('arcs');
-        var bag = get('bag');
-        var walker = get('walker');
-        resetHer(tl, get);
-        tl.set(get('her'), {opacity: 1}, 0);
-        tl.set(win, {opacity: 0}, 0);
-        tl.set(arcs, {opacity: 0, x: 0}, 0);
-        tl.set(bag, {y: 0}, 0);
-        tl.set(walker, {x: 0, opacity: 1}, 0);
-        lookAt(tl, get, -14, -4, 0.6, 0.6);
-        lookAt(tl, get, 0, 0, 2.2, 0.4);
-        tl.set(get('her'), {opacity: 0}, 2.7);
-        tl.set(win, {opacity: 1}, 2.7);
-        tl.fromTo(arcs, {x: -90, opacity: 0}, {x: 0, opacity: 1, duration: 2.2, ease: 'power1.out'}, 2.7);
-        tl.to(arcs, {opacity: 0, duration: 0.4}, 4.9);
-        tl.set(win, {opacity: 0}, 5.4);
-        tl.set(get('her'), {opacity: 1}, 5.4);
-        tl.to(bag, {y: -150, duration: 0.6, ease: 'power2.out'}, 5.4);
-        tl.to(walker, {x: 620, duration: 2.6, ease: 'power1.in'}, 5.8);
-        tl.to(walker, {opacity: 0, duration: 0.5, ease: 'power1.in'}, 8.2);
-    };
 
     var ruralTiming = function (story) {
         var beats = story.scenes.map(function (s, k) { return k * story.slide_seconds; });
@@ -411,11 +232,6 @@
 
     var tellers = {
         story: {tell: tellMetro, kinds: ['fruit', 'cane', 'puja']},
-        customers_week: {tell: tellWeek, beats: [0, 2.7, 5.4], length: 9, end: 9},
-        customers_last: {tell: tellLast, beats: [0, 2.7, 5.4], length: 9, end: 9},
-        customers_ask: {tell: tellAsk, beats: [0, 2.7, 5.4], length: 9, end: 9},
-        customers_ready: {tell: tellReady, beats: [0, 2.7, 5.4], length: 9, end: 9},
-        camps: {tell: tellCamps, beats: [0, 4, 8.5, 12.5], kinds: ['clothes', 'eye', 'forms']},
         rural_drone: {tell: ruralSplit, timing: ruralTiming, manualOnly: true},
         rural_vet: {tell: ruralSplit, timing: ruralTiming, manualOnly: true},
         rural_soil: {tell: ruralSplit, timing: ruralTiming, manualOnly: true}

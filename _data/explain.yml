@@ -1,5 +1,5 @@
-# /explain/ — an opening still (`tagline`, _includes/explain_opening.html), then four looping stories in `loops` order: sellers (`story`), residents (`customers`), camps, and rural.
-# Each story draws from _includes/explain_<key>.html and has a title, an optional tag, alt text for screen readers, and four steps.
+# /explain/ — an opening still (`tagline`, _includes/explain_opening.html), then looping stories in `loops` order: sellers (`story`) and the rural stories.
+# Each story draws from _includes/explain_<key>.html and has a title, an optional tag, alt text for screen readers, and steps or captions.
 # To add a language: add it to `languages`, then add its code under `ui`, the tagline, and each story's title, tag and steps. A missing line falls back to English.
 
 title: "GhantiGo, explained"
@@ -49,7 +49,7 @@ tagline:
   en: "Mohalle ka timetable"
 opening_alt: "A resident holds up a phone showing this week's timetable: a fruit seller, a cane juice seller and a clothes drive."
 
-loops: [story, customers_week, customers_last, customers_ask, customers_ready, camps, rural_drone, rural_vet, rural_soil]
+loops: [story, rural_drone, rural_vet, rural_soil]
 
 story:
   title:
@@ -71,56 +71,6 @@ story:
       hi: "पास के निवासी आपको अपने टाइमटेबल पर देखते हैं।"
       mr: "जवळचे रहिवासी तुम्हाला त्यांच्या वेळापत्रकात पाहतात."
 
-
-customers_week:
-  orientation: "vertical"
-  title:
-    en: "Who is coming"
-  alt: "A resident looks out of a tall window, then holds up her phone. The phone shows this week's timetable: three sellers with their days and times."
-  steps:
-    - en: "Which sellers come to my area this week?"
-    - en: "GhantiGo shows her area's timetable."
-    - en: "Fruit on Tuesday at ten. Noted."
-
-customers_last:
-  orientation: "vertical"
-  title:
-    en: "Where he was today"
-  alt: "Past ten, and no fruit seller yet. Her phone shows where he was last seen today: Shanti Market, 25 minutes ago."
-  steps:
-    - en: "Past ten, and no fruit seller yet."
-    - en: "Last seen at Shanti Market, 25 minutes ago."
-    - en: "She judges the distance herself."
-
-customers_ask:
-  orientation: "vertical"
-  title:
-    en: "Ask him to stop"
-  alt: "Her phone asks the seller to stop at Green Park Society. She taps, and the count of neighbours asking rises from three to four."
-  steps:
-    - en: "She wants him at her society."
-    - en: "Three neighbours asked. She taps too."
-    - en: "Now four are asking. He sees it."
-
-customers_ready:
-  orientation: "vertical"
-  title:
-    en: "Be ready"
-  alt: "Morning light at the window. Sound rings drift in from the street, and she lifts her cloth bag and goes down."
-  steps:
-    - en: "Tuesday, a little after ten."
-    - en: "His bell rings down the lane."
-    - en: "She goes down with her bag."
-
-camps:
-  title:
-    en: "How camps use GhantiGo"
-  alt: "An organiser with a clipboard announces a camp with a poster, picks a day on a calendar, and sets a table at a clubhouse. Then, at home, an older resident sees the camp on their timetable, marks the day on a wall calendar, and puts what they will bring by the door."
-  steps:
-    - en: "Announce your camp with a poster."
-    - en: "Pick the day and the place."
-    - en: "Residents nearby see it on their timetable."
-    - en: "Be there on the day."
 
 rural_vet:
   orientation: "vertical"
