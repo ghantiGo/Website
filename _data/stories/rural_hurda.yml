@@ -19,8 +19,8 @@ scenes:
   - {active: bot, farmer: true, botCard: true, detail: true, botCount: 3, btnHi: true, tap: join}
   - {active: bot, others: true}
   - {active: top, filed: true}
-  - {active: none, map: true}
   - {active: bot, farmer: true, lastseen: true}
+  - {active: none, map: true}
   - {active: top, nextplan: true}
   - {active: none, map: true, logo: true}
 
@@ -50,14 +50,14 @@ captions:
   hi: वह तीनों पड़ावों पर पड़ोसियों को जुड़ते देखता है।
   mr: तिन्ही थांब्यांवर शेजारी सामील होताना तो पाहतो.
   te: "మూడు స్టాప్‌ల వద్ద పొరుగువారు చేరడం అతను చూస్తాడు."
-- en: Sai Nagar, 13 Dec. He knows where to stop.
-  hi: साई नगर, 13 दिसंबर। उसे पता है कहाँ रुकना है।
-  mr: साई नगर, 13 डिसेंबर. त्याला कुठे थांबायचे ते कळते.
-  te: "సాయి నగర్, 13 డిసెంబర్. అతనికి ఎక్కడ ఆగాలో తెలుసు."
 - en: 13 Dec. He was last seen at Hanuman Mandir, 10:40.
   hi: 13 दिसंबर। उसे आख़िरी बार हनुमान मंदिर पर सुबह 10:40 बजे देखा गया।
   mr: 13 डिसेंबर. त्याला शेवटचा हनुमान मंदिर येथे सकाळी 10:40 वाजता पाहिला गेला.
   te: "13 డిసెంబర్. అతన్ని చివరిసారిగా హనుమాన్ మందిర్ వద్ద 10:40కి చూశారు."
+- en: Sai Nagar, 13 Dec. He knows where to stop.
+  hi: साई नगर, 13 दिसंबर। उसे पता है कहाँ रुकना है।
+  mr: साई नगर, 13 डिसेंबर. त्याला कुठे थांबायचे ते कळते.
+  te: "సాయి నగర్, 13 డిసెంబర్. అతనికి ఎక్కడ ఆగాలో తెలుసు."
 - en: He plans Sai Nagar again next Sunday, with four stops.
   hi: अगले रविवार वह साई नगर में चार पड़ाव के साथ फिर योजना बनाता है।
   mr: पुढच्या रविवारी तो साई नगरसाठी चार थांब्यांसह पुन्हा नियोजन करतो.
