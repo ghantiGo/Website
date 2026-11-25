@@ -7,9 +7,12 @@
 <style>
 html, body { margin: 0; height: 100%; background: #FBF5EA; overflow: hidden; touch-action: none; }
 canvas { display: block; width: 100vw; height: 100vh; object-fit: contain; }
+.crumbs { position: fixed; top: 12px; left: 12px; z-index: 1; font: 600 13px/1.2 Arial, Helvetica, sans-serif; background: #FBF5EA; color: #333; padding: 6px 10px; border: 2px solid #333; border-radius: 6px; }
+.crumbs a { color: #333; }
 </style>
 </head>
 <body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">GhantiGo</a> &rsaquo; <a href="/stories/">Stories</a> &rsaquo; Paper run</nav>
 <canvas id="game" width="1080" height="1920" aria-label="The Newspaper Tower: a 30-second GhantiGo episode"></canvas>
 <script>
 (function () {
