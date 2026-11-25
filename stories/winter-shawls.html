@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check the terrace</title>
+<style>
+html, body { margin: 0; height: 100%; background: #FBF5EA; overflow: hidden; }
+canvas { display: block; width: 100vw; height: 100vh; object-fit: contain; }
+.crumbs { position: fixed; top: 12px; left: 12px; z-index: 1; font: 600 13px/1.2 Arial, Helvetica, sans-serif; background: #FBF5EA; color: #333; padding: 6px 10px; border: 2px solid #333; border-radius: 6px; }
+.crumbs a { color: #333; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">GhantiGo</a> &rsaquo; <a href="/stories/">Stories</a> &rsaquo; Check the terrace</nav>
+<canvas id="story" width="1080" height="1920" aria-label="A man searches the house for his sweater, and his mother's clue sends him to the terrace clothesline"></canvas>
+<script>
+(function () {
+    var canvas = document.getElementById('story');
+    var ctx = canvas.getContext('2d');
+    var S = 3, W = 360, H = 640, GROUND = 480;
+    var INK = '#333333', CREAM = '#FBF5EA', WALL = '#FFF3C4', TAN = '#E9C48F', WOOD = '#B5854F';
+    var BLUE = '#3D7EA6', PLUM = '#8E3B46', GREEN = '#2E7D32', SUN = '#FFDD19';
+    var GREY = '#D3D3D3', WHITE = '#FFFFFF', TRUNK = '#8A6A4A', CHIKKI = '#C8843A', SKY = '#CDE8F0';
+    var LOOP = 30, STEP = 1 / 60, T = 0;
+    var CAPTIONS = [
+        [0, 3, "Winter's here. Where's my sweater?"],
+        [3, 5.25, 'Almirah. Nothing.'],
+        [5.25, 7.5, 'The trunk. Mothballs.'],
+        [7.5, 9.75, 'Under the bed. Only dust.'],
+        [9.75, 12, 'Coat pockets. A mask. A chikki.'],
+        [12, 18, 'Mummy said something about the sun.'],
+        [18, 24, 'Mummy aired it on the terrace.'],
+        [24, 30, 'Found it. Where Mummy kept it.']
+    ];
+
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function seg(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+    function lerp(a, b, p) { return a + (b - a) * p; }
+    function easeIO(p) { return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
+    function easeOutBack(p) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); }
+    function rad(deg) { return deg * Math.PI / 180; }
+
+    function block(x, y, w, h, fill) {
+        ctx.fillStyle = fill; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+        ctx.fillRect(x, y, w, h); ctx.strokeRect(x, y, w, h);
+    }
+
+    function line(x1, y1, x2, y2, w, c) {
+        ctx.strokeStyle = c || INK; ctx.lineWidth = w; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    }
+
+    function ground() {
+        ctx.fillStyle = TAN; ctx.fillRect(0, GROUND, W, H - GROUND);
+        line(0, GROUND, W, GROUND, 4);
+    }
+
+    /* Bedroom: almirah (wardrobe) left, trunk middle, bed right. */
+    function bedroom(o) {
+        o = o || {};
+        ground();
+        block(20, 170, 80, GROUND - 170, WOOD);
+        if (o.almirahOpen) {
+            ctx.fillStyle = '#5A4A3A'; ctx.fillRect(30, 182, 60, GROUND - 194);
+            if (o.coat) {
+                ctx.fillStyle = '#7B6B52'; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+                ctx.fillRect(40, 230, 40, 110); ctx.strokeRect(40, 230, 40, 110);
+            }
+        } else {
+            line(60, 180, 60, GROUND - 10, 3);
+        }
+        block(118, GROUND - 48, 84, 48, TRUNK);
+        if (o.trunkOpen) {
+            ctx.fillStyle = '#5A4A3A'; ctx.fillRect(122, GROUND - 60, 76, 14);
+            block(118, GROUND - 88, 84, 40, TRUNK);
+        }
+        block(232, GROUND - 60, 110, 60, TAN);
+        block(232, GROUND - 92, 110, 34, BLUE);
+        if (o.dust) {
+            ctx.fillStyle = GREY; ctx.strokeStyle = INK; ctx.lineWidth = 2;
+            [[246, 470], [268, 476], [296, 468], [322, 474]].forEach(function (d) {
+                ctx.beginPath(); ctx.arc(d[0], d[1], 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            });
+        }
+    }
+
+    /* The mascot, drawn from the paths and pivots in _includes/boards/mascot.html.
+       Feet sit at (x, GROUND). */
+    var K = '#333333';
+    var P = {
+        armL: 'M-44 132Q-92 190 -82 252',
+        armR: 'M44 136Q104 176 116 128',
+        body: 'M-36 92C-64 120 -60 220 -58 398H58C60 220 64 120 36 92Z',
+        bodyShade: 'M-50 124C-56 200 -53 300 -53 392H-32C-34 300 -40 200 -28 112Z',
+        shoeL: 'M-72 403C-72 380 -8 380 -6 403Z',
+        shoeR: 'M6 403C8 380 72 380 72 403Z',
+        headShade: 'M-88 -32A94 94 0 0 0 56 75A120 120 0 0 1 -88 -32Z',
+        head: 'M0 -100A100 100 0 1 0 0 100A100 100 0 1 0 0 -100Z',
+        mouth: 'M-6 42L34 36C30 54 19 64 11 63C2 62 -4 52 -6 42Z',
+        cap: 'M512 284C600 284 636 344 638 414L640 462C642 490 668 500 690 512C712 524 704 548 680 548L344 548C320 548 312 524 334 512C356 500 382 490 384 462L386 414C388 344 424 284 512 284Z'
+    };
+    var PATH = {};
+    Object.keys(P).forEach(function (k) { PATH[k] = new Path2D(P[k]); });
+
+    function strokeOn(path, w) { ctx.strokeStyle = K; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(path); }
+    function fillOn(path, c) { ctx.fillStyle = c; ctx.fill(path); }
+    function pivot(px, py, a) { ctx.translate(px, py); ctx.rotate(a); ctx.translate(-px, -py); }
+
+    /* o: k (scale), hop, squash, aL / aR (arm raise, radians), head (tilt), blink, phone,
+       cap, shirt, nocap, sweater (torso in sweater colour with stripes), shiver (x offset) */
+    function mascot(x, o) {
+        o = o || {};
+        var k = o.k || 0.36;
+        var sy = o.squash || 1, sx = 1 / Math.sqrt(sy);
+        ctx.save();
+        ctx.translate(x + (o.shiver || 0), GROUND - (o.hop || 0));
+        ctx.scale(k * sx, k * sy);
+        ctx.translate(0, -403);
+
+        var aL = o.aL || 0, aR = o.aR || 0;
+        ctx.save(); pivot(-44, 132, aL);
+        strokeOn(PATH.armL, 36); strokeOn(new Path2D(P.armL), 12);
+        ctx.restore();
+
+        fillOn(PATH.body, o.sweater ? PLUM : (o.shirt || WHITE));
+        fillOn(PATH.bodyShade, o.sweater ? '#6E2F38' : GREY);
+        strokeOn(PATH.body, 12);
+        if (o.sweater) {
+            ctx.strokeStyle = WHITE; ctx.lineWidth = 8;
+            [150, 190, 230, 270].forEach(function (yy) { ctx.beginPath(); ctx.moveTo(-50, yy); ctx.lineTo(50, yy); ctx.stroke(); });
+        }
+        fillOn(PATH.shoeL, GREY); strokeOn(PATH.shoeL, 12);
+        fillOn(PATH.shoeR, GREY); strokeOn(PATH.shoeR, 12);
+
+        ctx.save(); pivot(0, 96, o.head || 0);
+        fillOn(new Path2D(P.head), WHITE);
+        fillOn(PATH.headShade, GREY);
+        strokeOn(new Path2D(P.head), 12);
+
+        ctx.save(); pivot(14, 12, 0);
+        if (o.blink) { ctx.translate(14, 12); ctx.scale(1, 0.15); ctx.translate(-14, -12); }
+        ctx.fillStyle = K;
+        ctx.beginPath(); ctx.ellipse(-16, 12, 9, 10, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(44, 12, 9, 10, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        ctx.save(); pivot(14, 48, 0);
+        fillOn(PATH.mouth, WHITE); strokeOn(PATH.mouth, 8);
+        ctx.restore();
+
+        if (!o.nocap) {
+            ctx.save();
+            ctx.translate(4, -44); ctx.rotate(rad(-14)); ctx.scale(0.62, 0.62); ctx.translate(-512, -548);
+            fillOn(PATH.cap, o.cap || BLUE); strokeOn(PATH.cap, 19.4);
+            ctx.restore();
+        }
+        ctx.restore();
+
+        ctx.save(); pivot(44, 132, -aR);
+        strokeOn(PATH.armR, 36); strokeOn(new Path2D(P.armR), 12);
+        if (o.phone) {
+            ctx.save(); ctx.translate(122, 92); ctx.rotate(rad(8));
+            ctx.fillStyle = WHITE; ctx.fillRect(-17, -30, 34, 60); ctx.strokeStyle = K; ctx.lineWidth = 10; ctx.strokeRect(-17, -30, 34, 60);
+            ctx.fillStyle = SUN; ctx.fillRect(-8, -20, 16, 30);
+            ctx.restore();
+        }
+        ctx.beginPath(); ctx.arc(118, 124, 15, 0, Math.PI * 2); ctx.fillStyle = WHITE; ctx.fill(); ctx.lineWidth = 12; ctx.strokeStyle = K; ctx.stroke();
+        ctx.restore();
+
+        ctx.restore();
+    }
+
+    function puff(x, y, age) {
+        if (age < 0 || age > 1.2) return;
+        ctx.save(); ctx.globalAlpha = 1 - age / 1.2;
+        ctx.fillStyle = WHITE; ctx.strokeStyle = K; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(x + age * 14, y - age * 36, 4 + age * 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+    }
+
+    function mask(x, y, a) { ctx.save(); ctx.translate(x, y); ctx.rotate(a); block(-14, -8, 28, 16, WHITE); line(-10, -2, 10, -2, 2); ctx.restore(); }
+    function chikki(x, y, a) { ctx.save(); ctx.translate(x, y); ctx.rotate(a); block(-8, -6, 16, 12, CHIKKI); ctx.restore(); }
+    function ticket(x, y, a) { ctx.save(); ctx.translate(x, y); ctx.rotate(a); block(-16, -7, 32, 14, '#F3D9A4'); ctx.restore(); }
+
+    function moth(x, y, t) {
+        ctx.strokeStyle = '#9A9A9A'; ctx.lineWidth = 2; ctx.beginPath();
+        for (var i = 0; i < 3; i++) {
+            var xx = x + i * 18;
+            ctx.moveTo(xx, y); ctx.bezierCurveTo(xx + 4, y - 10 - Math.sin(t * 6 + i) * 3, xx - 4, y - 20, xx, y - 30);
+        }
+        ctx.stroke();
+    }
+
+    function sceneWhere(lt) {
+        bedroom();
+        mascot(170, {aL: 0.2, aR: 0.3, shiver: Math.sin(lt * 38) * 1.4});
+        puff(190, GROUND - 130, lt - 0.8);
+        puff(190, GROUND - 130, lt - 1.4);
+    }
+
+    /* Four search stops; the mascot moves between them. */
+    function sceneSearch(lt) {
+        var stopAt = [0, 2.25, 4.5, 6.75];
+        var xs = [120, 150, 270, 110];
+        var s = lt < 2.25 ? 0 : (lt < 4.5 ? 1 : (lt < 6.75 ? 2 : 3));
+        var x = xs[s];
+        if (s > 0) x = lerp(xs[s - 1], xs[s], easeIO(seg(lt, stopAt[s], stopAt[s] + 0.4)));
+        bedroom({almirahOpen: true, trunkOpen: lt >= 2.25, dust: lt >= 4.5, coat: lt >= 6.75});
+        if (s === 1) moth(150, GROUND - 100, lt);
+        var mo = {aR: 0.3, aL: 0.2};
+        if (s === 1) mo.head = 0.2;
+        if (s === 2) { mo.squash = 0.82; mo.head = 0.3; }
+        if (s === 3) { mo.aL = 1.0; mo.head = -0.1; }
+        mascot(x, mo);
+        if (s === 3) {
+            if (lt >= 7.6) mask(lerp(70, 90, seg(lt, 7.6, 8.0)), lerp(260, GROUND - 8, seg(lt, 7.6, 8.4)), 0.6);
+            if (lt >= 8.1) chikki(lerp(70, 100, seg(lt, 8.1, 8.5)), lerp(260, GROUND - 8, seg(lt, 8.1, 8.9)), -0.4);
+            if (lt >= 8.6) ticket(lerp(70, 120, seg(lt, 8.6, 9.0)), lerp(260, GROUND - 8, seg(lt, 8.6, 9.4)), 0.2);
+        }
+    }
+
+    /* Mother's clue: a bubble from the kitchen with three dots, then a sun. */
+    function sceneMom(lt) {
+        bedroom();
+        mascot(170, {aL: 0.2, aR: 0.3, head: 0.35});
+        var pop = easeOutBack(seg(lt, 0, 0.35));
+        ctx.save(); ctx.translate(300, 170); ctx.scale(pop, pop); ctx.translate(-300, -170);
+        ctx.fillStyle = WHITE; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(300, 170, 44, 30, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(286, 196); ctx.lineTo(276, 214); ctx.lineTo(296, 200); ctx.fill(); ctx.stroke();
+        if (lt < 3) {
+            ctx.fillStyle = INK;
+            [0, 1, 2].forEach(function (j) {
+                var up = Math.max(0, Math.sin((lt * 6) - j * 0.8)) * 3;
+                ctx.beginPath(); ctx.arc(288 + j * 12, 170 - up, 3, 0, Math.PI * 2); ctx.fill();
+            });
+        } else {
+            ctx.fillStyle = SUN; ctx.beginPath(); ctx.arc(300, 170, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.strokeStyle = INK; ctx.lineWidth = 3;
+            for (var r = 0; r < 8; r++) {
+                var a = r * Math.PI / 4;
+                ctx.beginPath(); ctx.moveTo(300 + Math.cos(a) * 16, 170 + Math.sin(a) * 16); ctx.lineTo(300 + Math.cos(a) * 22, 170 + Math.sin(a) * 22); ctx.stroke();
+            }
+        }
+        ctx.restore();
+    }
+
+    /* Terrace: clothesline in the sun, with his sweater on it. */
+    function sceneTerrace(lt) {
+        ctx.fillStyle = SKY; ctx.fillRect(0, 0, W, GROUND);
+        ctx.fillStyle = SUN; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(300, 200, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ground();
+        block(0, GROUND - 26, W, 26, WALL);
+        ctx.fillStyle = '#7D7D7D'; ctx.fillRect(30, GROUND - 170, 8, 170); ctx.fillRect(322, GROUND - 170, 8, 170);
+        line(34, GROUND - 150, 326, GROUND - 150, 2);
+        var hang = [[70, BLUE], [120, GREEN], [170, PLUM], [220, '#9C6B3D'], [270, BLUE]];
+        var pulled = seg(lt, 3.0, 5.0);
+        hang.forEach(function (h, i) {
+            if (i === 2 && pulled > 0) return;
+            block(h[0] - 18, GROUND - 150, 36, 46, h[1]);
+        });
+        var walkX = lerp(-30, 110, easeIO(seg(lt, 0, 3.0)));
+        var fly = seg(lt, 3.6, 5.6), flyArc = 60 * fly * (1 - fly);
+        if (lt >= 3.0 && lt < 5.6) {
+            var sx0 = 170, sy0 = GROUND - 127, sx1 = 110, sy1 = GROUND - 150;
+            block(lerp(sx0, sx1, fly) - 18, lerp(sy0, sy1, fly) - flyArc, 36, 46, PLUM);
+        }
+        var reach = lt >= 3.0 && lt < 4.0 ? seg(lt, 3.0, 3.6) : 0;
+        var wear = lt >= 5.6;
+        mascot(walkX, {aR: reach ? 1.2 * reach : (lt < 3.0 ? 0.3 : 0.3), aL: 0.2, sweater: wear, hop: lt < 3.0 ? Math.abs(Math.sin(lt * 9)) * 5 : 0});
+    }
+
+    function caption() {
+        for (var i = 0; i < CAPTIONS.length; i++) {
+            var c = CAPTIONS[i];
+            if (T >= c[0] && T < c[1]) {
+                block(22, 100, 270, 34, CREAM);
+                var size = 16;
+                ctx.font = '700 ' + size + 'px Arial, Helvetica, sans-serif';
+                while (ctx.measureText(c[2]).width > 250 && size > 10) { size -= 0.5; ctx.font = '700 ' + size + 'px Arial, Helvetica, sans-serif'; }
+                ctx.fillStyle = INK;
+                ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(c[2], 157, 117);
+                ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+                return;
+            }
+        }
+    }
+
+    function draw() {
+        ctx.setTransform(S, 0, 0, S, 0, 0);
+        ctx.fillStyle = CREAM; ctx.fillRect(0, 0, W, H);
+        if (T < 3) sceneWhere(T);
+        else if (T < 12) sceneSearch(T - 3);
+        else if (T < 18) sceneMom(T - 12);
+        else sceneTerrace(T - 18);
+        caption();
+    }
+
+    function advance(dt) {
+        T += dt;
+        if (T >= LOOP) T -= LOOP;
+    }
+
+    window.storyStep = function (dt) { advance(dt); draw(); };
+    window.storySeek = function (t) { T = 0; while (T < t) advance(STEP); draw(); };
+    window.storyInfo = function () { return {t: T}; };
+
+    var params = new URLSearchParams(location.search);
+    if (params.has('t')) { window.storySeek(parseFloat(params.get('t'))); }
+    else { draw(); }
+
+    if (!params.has('step') && !params.has('t')) {
+        var last = performance.now();
+        (function frame(now) {
+            advance(Math.min(0.05, (now - last) / 1000));
+            last = now;
+            draw();
+            requestAnimationFrame(frame);
+        })(last);
+    }
+})();
+</script>
+</body>
+</html>

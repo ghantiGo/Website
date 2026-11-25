@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mattar and halwa</title>
+<style>
+html, body { margin: 0; height: 100%; background: #FBF5EA; overflow: hidden; }
+canvas { display: block; width: 100vw; height: 100vh; object-fit: contain; }
+.crumbs { position: fixed; top: 12px; left: 12px; z-index: 1; font: 600 13px/1.2 Arial, Helvetica, sans-serif; background: #FBF5EA; color: #333; padding: 6px 10px; border: 2px solid #333; border-radius: 6px; }
+.crumbs a { color: #333; }
+</style>
+</head>
+<body>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">GhantiGo</a> &rsaquo; <a href="/stories/">Stories</a> &rsaquo; Mattar and halwa</nav>
+<canvas id="story" width="1080" height="1920" aria-label="A family shells mattar, then takes turns stirring gajar halwa, and the one who stirred least gets the first bowl"></canvas>
+<script>
+(function () {
+    var canvas = document.getElementById('story');
+    var ctx = canvas.getContext('2d');
+    var S = 3, W = 360, H = 640, GROUND = 480;
+    var INK = '#333333', CREAM = '#FBF5EA', WALL = '#FFF3C4', TAN = '#E9C48F', WOOD = '#B5854F';
+    var BLUE = '#3D7EA6', PLUM = '#8E3B46', GREEN = '#2E7D32', PEA = '#7DBA4E', SUN = '#FFDD19';
+    var GREY = '#D3D3D3', WHITE = '#FFFFFF', HALWA = '#E8912D', POT = '#9A9A9A', PINK = '#F4B6C2', SACK = '#B8A07A';
+    var LOOP = 30, STEP = 1 / 60, T = 0;
+    var CAPTIONS = [
+        [0, 4, 'Mattar season. Everyone shells.'],
+        [4, 10, 'Four in the bowl. Forty in the mouth.'],
+        [10, 18, 'Gajar halwa needs an hour of stirring.'],
+        [18, 24, 'Your turn. Your arm is tired now.'],
+        [24, 30, 'The one who stirred least gets the first bowl.']
+    ];
+    var STIRS = [
+        [10, 12, 'mum'], [12, 14, 'boy'], [14, 15, 'kid'], [15, 16.5, 'mum'], [16.5, 18, 'boy'],
+        [18, 19, 'mum'], [19.5, 20.5, 'boy'], [21, 21.6, 'mum'], [22.5, 23, 'kid'], [23.2, 24, 'boy']
+    ];
+
+    function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function seg(t, a, b) { return clamp((t - a) / (b - a), 0, 1); }
+    function lerp(a, b, p) { return a + (b - a) * p; }
+    function easeIO(p) { return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; }
+    function easeOutBack(p) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); }
+    function rad(deg) { return deg * Math.PI / 180; }
+
+    function block(x, y, w, h, fill) {
+        ctx.fillStyle = fill; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+        ctx.fillRect(x, y, w, h); ctx.strokeRect(x, y, w, h);
+    }
+    function line(x1, y1, x2, y2, w, c) {
+        ctx.strokeStyle = c || INK; ctx.lineWidth = w; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    }
+    function dot(x, y, r, c) {
+        ctx.fillStyle = c; ctx.strokeStyle = INK; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+
+    function ground() {
+        ctx.fillStyle = TAN; ctx.fillRect(0, GROUND, W, H - GROUND);
+        line(0, GROUND, W, GROUND, 4);
+    }
+
+    function courtyard() {
+        ground();
+        block(0, GROUND - 170, W, 170, WALL);
+        block(14, GROUND - 120, 60, 120, WOOD);
+        block(286, GROUND - 120, 60, 120, WOOD);
+    }
+
+    var P = {
+        armL: 'M-44 132Q-92 190 -82 252',
+        armR: 'M44 136Q104 176 116 128',
+        body: 'M-36 92C-64 120 -60 220 -58 398H58C60 220 64 120 36 92Z',
+        bodyShade: 'M-50 124C-56 200 -53 300 -53 392H-32C-34 300 -40 200 -28 112Z',
+        shoeL: 'M-72 403C-72 380 -8 380 -6 403Z',
+        shoeR: 'M6 403C8 380 72 380 72 403Z',
+        headShade: 'M-88 -32A94 94 0 0 0 56 75A120 120 0 0 1 -88 -32Z',
+        head: 'M0 -100A100 100 0 1 0 0 100A100 100 0 1 0 0 -100Z',
+        mouth: 'M-6 42L34 36C30 54 19 64 11 63C2 62 -4 52 -6 42Z',
+        cap: 'M512 284C600 284 636 344 638 414L640 462C642 490 668 500 690 512C712 524 704 548 680 548L344 548C320 548 312 524 334 512C356 500 382 490 384 462L386 414C388 344 424 284 512 284Z'
+    };
+    var PATH = {};
+    Object.keys(P).forEach(function (k) { PATH[k] = new Path2D(P[k]); });
+    var K = INK;
+
+    function strokeOn(path, w) { ctx.strokeStyle = K; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(path); }
+    function fillOn(path, c) { ctx.fillStyle = c; ctx.fill(path); }
+    function pivot(px, py, a) { ctx.translate(px, py); ctx.rotate(a); ctx.translate(-px, -py); }
+
+    /* Mascot drawn from the paths and pivots in _includes/boards/mascot.html.
+       Feet at (x, GROUND). o: k scale, hop, squash, aL/aR arm angles, head tilt, blink,
+       cap colour, shirt colour, nocap, sweater (stripes in plum), bowl (hand holds a bowl). */
+    function mascot(x, o) {
+        o = o || {};
+        var k = o.k || 0.36;
+        var sy = o.squash || 1, sx = 1 / Math.sqrt(sy);
+        ctx.save();
+        ctx.translate(x, GROUND - (o.hop || 0));
+        ctx.scale(k * sx, k * sy);
+        ctx.translate(0, -403);
+
+        ctx.save(); pivot(-44, 132, o.aL || 0);
+        strokeOn(PATH.armL, 36); strokeOn(new Path2D(P.armL), 12);
+        ctx.restore();
+
+        fillOn(PATH.body, o.sweater ? PLUM : (o.shirt || WHITE));
+        fillOn(PATH.bodyShade, o.sweater ? '#6E2F38' : GREY);
+        strokeOn(PATH.body, 12);
+        if (o.sweater) {
+            ctx.strokeStyle = WHITE; ctx.lineWidth = 8;
+            [150, 190, 230, 270].forEach(function (yy) { ctx.beginPath(); ctx.moveTo(-50, yy); ctx.lineTo(50, yy); ctx.stroke(); });
+        }
+        fillOn(PATH.shoeL, GREY); strokeOn(PATH.shoeL, 12);
+        fillOn(PATH.shoeR, GREY); strokeOn(PATH.shoeR, 12);
+
+        ctx.save(); pivot(0, 96, o.head || 0);
+        fillOn(new Path2D(P.head), WHITE);
+        fillOn(PATH.headShade, GREY);
+        strokeOn(new Path2D(P.head), 12);
+
+        ctx.save(); pivot(14, 12, 0);
+        if (o.blink) { ctx.translate(14, 12); ctx.scale(1, 0.15); ctx.translate(-14, -12); }
+        ctx.fillStyle = K;
+        ctx.beginPath(); ctx.ellipse(-16, 12, 9, 10, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(44, 12, 9, 10, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        ctx.save(); pivot(14, 48, 0);
+        fillOn(PATH.mouth, WHITE); strokeOn(PATH.mouth, 8);
+        ctx.restore();
+
+        if (!o.nocap) {
+            ctx.save();
+            ctx.translate(4, -44); ctx.rotate(rad(-14)); ctx.scale(0.62, 0.62); ctx.translate(-512, -548);
+            fillOn(PATH.cap, o.cap || BLUE); strokeOn(PATH.cap, 19.4);
+            ctx.restore();
+        }
+        ctx.restore();
+
+        ctx.save(); pivot(44, 132, -(o.aR || 0));
+        strokeOn(PATH.armR, 36); strokeOn(new Path2D(P.armR), 12);
+        ctx.beginPath(); ctx.arc(118, 124, 15, 0, Math.PI * 2); ctx.fillStyle = WHITE; ctx.fill(); ctx.lineWidth = 12; ctx.strokeStyle = K; ctx.stroke();
+        ctx.restore();
+
+        ctx.restore();
+    }
+
+    /* Hand of a mascot at x (matches the arm end at scale k, no arm angle). */
+    function hand(x, k, hop) {
+        return { x: x + 118 * k, y: GROUND - (hop || 0) + (124 - 403) * k };
+    }
+
+    function peasInBowl(x, y, n) {
+        ctx.fillStyle = '#B8D8F0'; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(x, y, 34, 14, 0, 0, Math.PI); ctx.fill(); ctx.stroke();
+        for (var i = 0; i < n; i++) {
+            var px = x - 26 + (i * 37) % 52, py = y - 6 - ((i * 13) % 6);
+            dot(px, py, 6, PEA);
+        }
+    }
+
+    function sceneShell(lt) {
+        courtyard();
+        block(150, GROUND - 60, 56, 26, WHITE);
+        ctx.fillStyle = SACK; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(160, GROUND - 56, 38, 26, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        for (var i = 0; i < 6; i++) dot(140 + (i * 17) % 40, GROUND - 60 - (i * 9) % 14, 5, PEA);
+        mascot(70, {k: 0.36, shirt: PINK, cap: GREEN, aR: 0.2, aL: 0.2});
+        mascot(260, {k: 0.36, aR: 0.3, aL: 0.2, head: -0.1});
+    }
+
+    function sceneBowl(lt) {
+        courtyard();
+        var eaten = Math.floor(lerp(0, 36, seg(lt, 0.5, 5)));
+        var inBowl = 40 - eaten;
+        peasInBowl(180, GROUND - 6, inBowl);
+        block(160, GROUND - 26, 40, 24, WHITE);
+        mascot(70, {k: 0.36, shirt: PINK, cap: GREEN, head: 0.2});
+        mascot(290, {k: 0.36, aR: 0.4, aL: 0.4, head: -0.2});
+        var kidX = 230;
+        mascot(kidX, {k: 0.25, sweater: true, cap: PLUM, squash: 0.95, aR: 0.4 + 0.8 * Math.abs(Math.sin(lt * 5)), aL: 0.3});
+        for (var j = 0; j < Math.min(eaten, 14); j++) {
+            var dx = kidX + 34 + (j * 7) % 14, dy = GROUND - 50 - (j * 19) % 23;
+            dot(dx, dy, 3.5, PEA);
+        }
+    }
+
+    function sceneStir(lt, mode) {
+        courtyard();
+        var active = null;
+        var speed = mode === 'fast' ? 1 : 0;
+        STIRS.forEach(function (s) { if (lt + 10 >= s[0] && lt + 10 < s[1]) active = s[2]; });
+        var t2 = lt + 10;
+        var xs = {mum: 100, boy: 180, kid: 258};
+        var cols = {mum: {shirt: PINK, cap: GREEN, k: 0.36}, boy: {cap: BLUE, k: 0.36}, kid: {sweater: true, cap: PLUM, k: 0.25}};
+        ['mum', 'boy', 'kid'].forEach(function (who) {
+            var isActive = active === who;
+            var stirAngle = isActive ? 1.1 + Math.sin((t2) * 12) * 0.45 : 0.2;
+            var droop = mode === 'tired' ? 0.25 : 0;
+            var c = cols[who];
+            var o = {k: c.k, shirt: c.shirt, cap: c.cap, sweater: c.sweater, aR: stirAngle + droop, aL: 0.2, head: isActive ? -0.15 : 0.1};
+            if (who === 'kid') o.squash = 0.97;
+            mascot(xs[who], o);
+        });
+        ctx.fillStyle = POT; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+        block(146, GROUND - 22, 68, 22, POT);
+        ctx.fillStyle = HALWA; ctx.beginPath(); ctx.ellipse(180, GROUND - 22, 30, 6, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        if (active) {
+            var h = hand(xs[active], cols[active].k);
+            line(h.x, h.y - 10, 180, GROUND - 30, 6, WOOD);
+        }
+    }
+
+    function sceneBowlFinal(lt) {
+        courtyard();
+        mascot(100, {k: 0.36, shirt: PINK, cap: GREEN, head: 0.3, aL: 1.0, aR: 0.4});
+        mascot(190, {k: 0.36, aR: 0.2, aL: 0.2, head: 0.35});
+        var pop = easeOutBack(seg(lt, 0.5, 1.2));
+        var kidX = 268;
+        ctx.save(); ctx.translate(kidX, GROUND - 60); ctx.scale(pop, pop); ctx.translate(-kidX, -(GROUND - 60));
+        mascot(kidX, {k: 0.25, sweater: true, cap: PLUM, aR: 1.3, aL: 0.2});
+        ctx.restore();
+        var bx = kidX + 60, by = GROUND - 84;
+        ctx.fillStyle = WHITE; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(bx, by, 22, 10, 0, 0, Math.PI); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = HALWA; ctx.beginPath(); ctx.ellipse(bx, by - 2, 20, 5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+
+    function caption() {
+        for (var i = 0; i < CAPTIONS.length; i++) {
+            var c = CAPTIONS[i];
+            if (T >= c[0] && T < c[1]) {
+                block(22, 100, 270, 34, CREAM);
+                var size = 16;
+                ctx.font = '700 ' + size + 'px Arial, Helvetica, sans-serif';
+                while (ctx.measureText(c[2]).width > 250 && size > 10) { size -= 0.5; ctx.font = '700 ' + size + 'px Arial, Helvetica, sans-serif'; }
+                ctx.fillStyle = INK;
+                ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(c[2], 157, 117);
+                ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+                return;
+            }
+        }
+    }
+
+    function draw() {
+        ctx.setTransform(S, 0, 0, S, 0, 0);
+        ctx.fillStyle = CREAM; ctx.fillRect(0, 0, W, H);
+        if (T < 4) sceneShell(T);
+        else if (T < 10) sceneBowl(T - 4);
+        else if (T < 18) sceneStir(T - 10, 'normal');
+        else if (T < 24) sceneStir(T - 10, 'tired');
+        else sceneBowlFinal(T - 24);
+        caption();
+    }
+
+    function advance(dt) {
+        T += dt;
+        if (T >= LOOP) T -= LOOP;
+    }
+
+    window.storyStep = function (dt) { advance(dt); draw(); };
+    window.storySeek = function (t) { T = 0; while (T < t) advance(STEP); draw(); };
+    window.storyInfo = function () { return {t: T}; };
+
+    var params = new URLSearchParams(location.search);
+    if (params.has('t')) { window.storySeek(parseFloat(params.get('t'))); }
+    else { draw(); }
+
+    if (!params.has('step') && !params.has('t')) {
+        var last = performance.now();
+        (function frame(now) {
+            advance(Math.min(0.05, (now - last) / 1000));
+            last = now;
+            draw();
+            requestAnimationFrame(frame);
+        })(last);
+    }
+})();
+</script>
+</body>
+</html>
