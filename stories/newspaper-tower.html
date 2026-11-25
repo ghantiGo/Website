@@ -1,19 +1,22 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paper run</title>
+---
+layout: default
+title: "Paper run"
+description: "The Newspaper Tower: a 30-second GhantiGo episode"
+permalink: /stories/newspaper-tower.html
+---
+<section class="section story-page">
+    <div class="wrap">
+        <nav class="crumbs-page" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">GhantiGo</a> &rsaquo; <a href="{{ '/stories/' | relative_url }}">Stories</a> &rsaquo; <span>Paper run</span></nav>
+        <div class="story-frame">
+            <canvas id="game" width="1080" height="1920" aria-label="The Newspaper Tower: a 30-second GhantiGo episode"></canvas>
+        </div>
+    </div>
+</section>
 <style>
-html, body { margin: 0; height: 100%; background: #FBF5EA; overflow: hidden; touch-action: none; }
-canvas { display: block; width: 100vw; height: 100vh; object-fit: contain; }
-.crumbs { position: fixed; top: 12px; left: 12px; z-index: 1; font: 600 13px/1.2 Arial, Helvetica, sans-serif; background: #FBF5EA; color: #333; padding: 6px 10px; border: 2px solid #333; border-radius: 6px; }
-.crumbs a { color: #333; }
+.crumbs-page { font-size: 0.9rem; margin-bottom: 12px; }
+.story-frame { width: min(100%, calc(72svh * 9 / 16)); aspect-ratio: 9 / 16; margin: 0 auto; border-radius: var(--radius); overflow: hidden; background: #FBF5EA; }
+.story-frame canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 </style>
-</head>
-<body>
-<nav class="crumbs" aria-label="Breadcrumb"><a href="/">GhantiGo</a> &rsaquo; <a href="/stories/">Stories</a> &rsaquo; Paper run</nav>
-<canvas id="game" width="1080" height="1920" aria-label="The Newspaper Tower: a 30-second GhantiGo episode"></canvas>
 <script>
 (function () {
     var canvas = document.getElementById('game');
@@ -394,5 +397,3 @@ canvas { display: block; width: 100vw; height: 100vh; object-fit: contain; }
     }
 })();
 </script>
-</body>
-</html>
