@@ -49,7 +49,7 @@ tagline:
   en: "Mohalle ka timetable"
 opening_alt: "A resident holds up a phone showing this week's timetable: a fruit seller, a cane juice seller and a clothes drive."
 
-loops: [story, rural_drone, rural_vet, rural_soil, rural_hurda]
+loops: [story, lane, rural_drone, rural_vet, rural_soil, rural_hurda]
 
 story:
   title:
@@ -70,6 +70,20 @@ story:
     - en: "Residents nearby see you on their timetable."
       hi: "पास के निवासी आपको अपने टाइमटेबल पर देखते हैं।"
       mr: "जवळचे रहिवासी तुम्हाला त्यांच्या वेळापत्रकात पाहतात."
+
+
+lane:
+  orientation: "vertical"
+  layout: "stacked"
+  title:
+    en: "The lane"
+    hi: "गली"
+    mr: "गल्ली"
+  tag:
+    en: "The same lane, before and after GhantiGo."
+    hi: "वही गली, GhantiGo से पहले और बाद में।"
+    mr: "तीच गल्ली, GhantiGo आधी आणि नंतर."
+  alt: "A fruit seller pushes his handcart along a lane of shut gates and rings his bell, and nobody comes out. At night he plans his stops with his phone. The next day he stops at the temple, and a resident on a balcony sees where he was last seen. At Green Park the gate is open and twelve neighbours wait with yellow flags."
 
 
 rural_vet:

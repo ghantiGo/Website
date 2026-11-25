@@ -237,8 +237,51 @@
         return {beats: beats, holds: beats.map(function (at) { return at + story.stop_after; }), length: length, end: length};
     };
 
+    var LANE_OFFSETS = [-300, -300, -630, -1300, -1300];
+    var laneTiming = function (story) {
+        var timing = ruralTiming(story);
+        var from = function (k) { return k === 0 ? 0 : LANE_OFFSETS[k - 1]; };
+        timing.holds = timing.beats.map(function (at, k) {
+            var moved = LANE_OFFSETS[k] !== from(k);
+            return at + (moved ? story.slide_seconds * 0.7 : 0) + story.stop_after;
+        });
+        return timing;
+    };
+
+    var laneTell = function (tl, get, all, story) {
+        var put = function (target, vars, at) { tl.set(target, Object.assign({immediateRender: false}, vars), at); };
+        var world = get('world'), dusk = get('dusk'), sun = get('sun'), signs = get('signs'), card = get('card');
+        var stamp = get('stamp'), titleA = get('title-a'), titleB = get('title-b'), gateShut = get('gate-shut');
+        var gateOpen = get('gate-open'), flags = get('flags'), ripples = all('.lane-ripple');
+        var timing = laneTiming(story);
+        var beats = timing.beats;
+        var sunX = [120, 120, 300, 620, 900];
+        var on = function (flag) { return flag ? 1 : 0; };
+        story.scenes.forEach(function (s, k) {
+            var at = timing.holds[k] - story.stop_after;
+            put(dusk, {opacity: k === 1 ? 0.55 : 0}, at);
+            put(sun, {x: sunX[k], opacity: k === 1 ? 0 : 1}, at);
+            put(signs, {opacity: on(k === 1)}, at);
+            put(card, {opacity: on(k === 2)}, at);
+            put(titleA, {opacity: on(k === 0)}, at);
+            put(titleB, {opacity: on(k === 4)}, at);
+            put(stamp, {opacity: on(k >= 2)}, at);
+            put(gateShut, {opacity: on(k < 3)}, at);
+            put(gateOpen, {opacity: on(k >= 3)}, at);
+            put(flags, {opacity: on(k >= 3)}, at);
+            var from = k === 0 ? 0 : LANE_OFFSETS[k - 1];
+            if (LANE_OFFSETS[k] !== from) tl.to(world, {x: LANE_OFFSETS[k], duration: story.slide_seconds * 0.7, ease: 'power1.inOut'}, beats[k]);
+        });
+        [0, 4].forEach(function (k) {
+            ripples.forEach(function (ring, i) {
+                tl.fromTo(ring, {opacity: 0.9, scale: 0.4}, {opacity: 0, scale: 2.4, duration: 0.9, ease: 'power1.out'}, beats[k] + 0.3 + i * 0.25);
+            });
+        });
+    };
+
     var tellers = {
         story: {tell: tellMetro, kinds: ['fruit', 'cane', 'puja']},
+        lane: {tell: laneTell, timing: laneTiming},
         rural_drone: {tell: ruralSplit, timing: ruralTiming, manualOnly: true},
         rural_vet: {tell: ruralSplit, timing: ruralTiming, manualOnly: true},
         rural_soil: {tell: ruralSplit, timing: ruralTiming, manualOnly: true},
