@@ -46,7 +46,7 @@ ui:
     language: "भाषा"
 
 tagline:
-  en: "Mohalle ka timetable"
+  en: "Mohalle ka Timetable"
 opening_alt: "A resident holds up a phone showing this week's timetable: a fruit seller, a cane juice seller and a clothes drive."
 
 loops: [story, lane, rural_drone, rural_vet, rural_soil, rural_hurda]
@@ -92,8 +92,8 @@ rural_vet:
   title:
     en: "Animal doctor"
   tag:
-    en: "The vet plans a checkup camp. His grandson joins it for Grandpa's buffalo."
-  alt: "The vet rides to Gangapur on her two-wheeler and plans a checkup camp for Wednesday. Grandpa's buffalo is due a checkup, and his grandson joins the camp for him. Nine families wait for one visit."
+    en: "The vet sets a Wednesday visit. His grandson books Grandpa's buffalo in."
+  alt: "The vet rides to Gangapur on her two-wheeler and sets a Wednesday visit there. Grandpa's buffalo is due a checkup, and his grandson adds him to Wednesday. Four families, one trip, and Grandpa stays home."
 
 rural_soil:
   orientation: "vertical"

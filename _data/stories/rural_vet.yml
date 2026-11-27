@@ -5,7 +5,7 @@
 slide_seconds: 3.5
 stop_after: 0.05
 dim: 0.3
-people: 9
+people: 4
 
 tap:
   drop_y: -235
@@ -13,41 +13,41 @@ tap:
 
 scenes:
   - {active: top, dusk: true}
-  - {active: top, dusk: true, topCard: true, topDay: true, topCount: 8}
+  - {active: top, dusk: true, topCard: true, topDay: true, topCount: 3}
   - {active: bot, farmer: true}
-  - {active: bot, farmer: true, topCard: true, topDay: true, topCount: 8, botCard: true, detail: true, botCount: 8}
-  - {active: bot, farmer: true, topCard: true, topDay: true, topCount: 8, botCard: true, detail: true, botCount: 9, btnHi: true, tap: join}
-  - {active: top, farmer: true, topCard: true, topDay: true, topCount: 9, botCard: true, detail: true, botCount: 9}
-  - {active: none, topCard: true, topDay: true, topCount: 9, map: true, marks: true, marker: true}
-  - {active: none, topCard: true, topDay: true, topCount: 9, map: true, logo: true, marker: true}
+  - {active: bot, farmer: true, topCard: true, topDay: true, topCount: 3, botCard: true, detail: true, botCount: 3}
+  - {active: bot, farmer: true, topCard: true, topDay: true, topCount: 3, botCard: true, detail: true, botCount: 4, btnHi: true, tap: join}
+  - {active: top, farmer: true, topCard: true, topDay: true, topCount: 4, botCard: true, detail: true, botCount: 4}
+  - {active: none, topCard: true, topDay: true, topCount: 4, map: true, marks: true, marker: true}
+  - {active: none, topCard: true, topDay: true, topCount: 4, map: true, logo: true, marker: true}
 
 # Captions, one per slide that shows one, in order. Hindi and Marathi are drafts for native review.
 captions:
 - en: The vet rides far per call.
-  hi: वह हर कॉल पर दूर-दूर तक जाता है।
-  mr: तो प्रत्येक कॉलसाठी लांब प्रवास करतो.
+  hi: पशु डॉक्टर हर बुलावे पर दूर तक जाते हैं।
+  mr: पशुवैद्य प्रत्येक भेटीसाठी दूरवर जातात.
   te: "డాక్టర్ ప్రతి కాల్‌కు చాలా దూరం వెళ్తారు."
 - en: The vet plans Wednesday for Gangapur.
-  hi: वह गंगापुर के लिए बुधवार की योजना बनाता है।
-  mr: तो गंगापूरसाठी बुधवारचे नियोजन करतो.
+  hi: डॉक्टर गंगापुर के लिए बुधवार तय करते हैं।
+  mr: डॉक्टर गंगापूरसाठी बुधवार ठरवतात.
   te: "డాక్టర్ గంగాపూర్ కోసం బుధవారం ప్లాన్ చేస్తారు."
 - en: Grandpa's buffalo is due a checkup.
-  hi: दादा की भैंस की जाँच का समय है।
-  mr: आजोबांच्या म्हशीची तपासणी करायची वेळ आली आहे.
+  hi: दादाजी की भैंस की जाँच होनी है।
+  mr: आजोबांच्या म्हशीची तपासणी बाकी आहे.
   te: "తాతగారి గేదెకు పరీక్ష చేయాల్సిన సమయం వచ్చింది."
-- en: "His grandson finds Wednesday: eight families joined."
-  hi: "पोता बुधवार देखता है: आठ परिवार जुड़ चुके हैं।"
-  mr: "नातू बुधवार पाहतो: आठ कुटुंबे सामील झाली आहेत."
-  te: "మనవడు బుధవారాన్ని చూస్తాడు: ఎనిమిది కుటుంబాలు చేరాయి."
-- en: He joins Wednesday for Grandpa.
-  hi: वह दादा के लिए बुधवार को जुड़ता है।
-  mr: तो आजोबांसाठी बुधवारी सामील होतो.
-  te: "తాత కోసం అతను బుధవారం చేరతాడు."
-- en: The vet sees nine families waiting.
-  hi: उसे नौ परिवार इंतज़ार में दिखते हैं।
-  mr: त्याला नऊ कुटुंबे वाट पाहताना दिसतात.
-  te: "డాక్టర్‌కు తొమ్మిది కుటుంబాలు ఎదురుచూడటం కనిపిస్తుంది."
-- en: Nine families, one camp day.
-  hi: नौ परिवार, एक शिविर का दिन।
-  mr: नऊ कुटुंबे, एक शिबिराचा दिवस.
-  te: "తొమ్మిది కుటుంబాలు, ఒక శిబిరం రోజు."
+- en: "His grandson finds Wednesday: three families joined."
+  hi: "पोता बुधवार देखता है: तीन परिवार जुड़ चुके हैं।"
+  mr: "नातू बुधवार पाहतो: तीन कुटुंबे सामील झाली आहेत."
+  te: "మనవడు బుధవారాన్ని చూస్తాడు: మూడు కుటుంబాలు చేరాయి."
+- en: He adds Grandpa to Wednesday.
+  hi: वह दादाजी का नाम भी बुधवार में जोड़ता है।
+  mr: तो आजोबांचे नावही बुधवारमध्ये जोडतो.
+  te: "అతను తాతగారి పేరును కూడా బుధవారంలో చేరుస్తాడు."
+- en: Four families, one trip for the vet.
+  hi: चार परिवार, डॉक्टर का एक ही चक्कर।
+  mr: चार कुटुंबे, डॉक्टरांची एकच फेरी.
+  te: "నాలుగు కుటుంబాలు, డాక్టర్‌కు ఒకే ప్రయాణం."
+- en: Grandpa stays home. The vet comes on Wednesday.
+  hi: दादाजी घर पर रहते हैं। डॉक्टर बुधवार को आते हैं।
+  mr: आजोबा घरीच राहतात. डॉक्टर बुधवारी येतात.
+  te: "తాతగారు ఇంట్లోనే ఉంటారు. డాక్టర్ బుధవారం వస్తారు."
