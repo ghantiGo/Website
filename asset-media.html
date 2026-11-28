@@ -1,0 +1,45 @@
+---
+permalink: /asset-media/
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="color-scheme" content="light">
+    <title>Asset media</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,100..800&family=Anek+Latin:wdth,wght@75..125,100..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ '/assets/css/asset-media.css' | relative_url }}">
+</head>
+<body data-locked>
+    <main class="gate" id="gate">
+        <form id="gate-form">
+            <label for="pw">Password</label>
+            <input id="pw" type="password" autocomplete="off">
+            <button type="submit">Open</button>
+            <p id="gate-msg" hidden>Wrong password.</p>
+        </form>
+    </main>
+
+    <section class="boards" aria-label="A seller beside an open fruit tempo, with regulars waiting at a building in the lane, and the words GhantiGo, Mohalle ka Timetable.">
+        {%- assign boards = "partner,resident,resident-map,partner-minimal" | split: "," -%}
+        {%- for b in boards -%}
+        {%- assign file = "boards/" | append: b | append: ".html" %}
+        <figure class="board" id="board-{{ b }}" data-board="{{ b }}">
+            <span class="board-name" aria-hidden="true">{{ b }}</span>
+            {% include {{ file }} %}
+            <div class="guides" aria-hidden="true">
+                <span class="safe"></span>
+                <span class="play"></span>
+            </div>
+        </figure>
+        {%- endfor %}
+    </section>
+
+    <script src="{{ '/assets/js/asset-media.js' | relative_url }}"></script>
+</body>
+</html>

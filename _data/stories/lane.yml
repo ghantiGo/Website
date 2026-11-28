@@ -1,0 +1,36 @@
+# Story file for the lane board (explain.html, key lane): one side-scrolling lane, one change per stop.
+# Each scene is the state of the board for one slide; the slide order is the order of the scenes.
+# Source: director's lane-scroll template, story 1 "The lane" (2026-11-25).
+
+slide_seconds: 4.5
+stop_after: 0.05
+
+scenes:
+  - {scene: before}
+  - {scene: plan}
+  - {scene: day}
+  - {scene: green}
+  - {scene: finish}
+
+# Captions, one per scene, in order. Hindi, Marathi and Telugu are drafts for native review.
+captions:
+- en: He rings. The lane stays quiet.
+  hi: वह घंटी बजाता है। गली शांत रहती है।
+  mr: तो घंटी वाजवतो. गल्ली शांतच राहते.
+  te: "అతను గంట కొడతాడు. వీధి నిశ్శబ్దంగా ఉంటుంది."
+- en: Tonight he plans tomorrow's stops.
+  hi: आज रात वह कल के पड़ाव तय करता है।
+  mr: आज रात्री तो उद्याचे थांबे ठरवतो.
+  te: "ఈ రాత్రి అతను రేపటి స్టాప్‌లను ప్లాన్ చేస్తాడు."
+- en: They see where he was last seen.
+  hi: उन्हें दिखता है कि उसे आख़िरी बार कहाँ देखा गया।
+  mr: त्यांना दिसते की त्याला शेवटचे कुठे पाहिले होते.
+  te: "అతను చివరిసారి ఎక్కడ కనిపించాడో వారికి కనిపిస్తుంది."
+- en: Twelve neighbours joined. They're ready.
+  hi: बारह पड़ोसी जुड़े। वे तैयार हैं।
+  mr: बारा शेजारी सामील झाले. ते तयार आहेत.
+  te: "పన్నెండు మంది పొరుగువారు చేరారు. వారు సిద్ధంగా ఉన్నారు."
+- en: Same lane. Now they're waiting.
+  hi: वही गली। अब वे इंतज़ार में हैं।
+  mr: तीच गल्ली. आता ते वाट पाहत आहेत.
+  te: "అదే వీధి. ఇప్పుడు వారు ఎదురుచూస్తున్నారు."

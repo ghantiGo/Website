@@ -1,0 +1,11 @@
+{%- assign farmer = p | append: '-bot-farmer' -%}
+{%- assign grandpa = farmer | append: '-grandpa' -%}
+{%- assign grandson = farmer | append: '-grandson' -%}
+<g id="{{ p }}-map" opacity="0"><rect x="0" y="800" width="1080" height="610" fill="#F3EBDD"/><path d="M0 1060Q300 1080 520 1150T1080 1270" fill="none" stroke="#E9C48F" stroke-width="30" stroke-linecap="round"/><rect x="740" y="1230" width="240" height="70" rx="12" fill="#E9C48F" stroke="#333333" stroke-width="6"/><circle cx="800" cy="1190" r="52" fill="#A9D3A0" stroke="#333333" stroke-width="6"/><circle cx="920" cy="1190" r="52" fill="#A9D3A0" stroke="#333333" stroke-width="6"/></g>
+<use id="{{ p }}-bot-marker" href="#gg-p-marker" x="840" y="1100" width="50" height="117" opacity="0"/>
+<use href="#gg-p-gatepost" x="240" y="1217.5" width="30" height="140"/>
+<g id="{{ farmer }}">
+<use href="#gg-p-buffalo" x="30" y="1237.5" width="200" height="120"/>
+<g transform="translate(345 1140) scale(0.6)">{% include boards/mascot.html id=grandpa phone=false look='right' %}</g>
+<g transform="translate(745 1150) scale(0.55)">{% include boards/mascot.html id=grandson phone=true look='left' %}</g>
+</g>

@@ -76,67 +76,6 @@
     text-transform: none;
 }
 
-.explain-tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: clamp(16px, 2.4vw, 28px);
-    overflow-x: auto;
-    scrollbar-width: none;
-}
-
-.explain-tab {
-    flex: none;
-    min-height: 48px;
-    padding: 0 20px;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--ink);
-    font: inherit;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.explain-tab[aria-pressed="true"] {
-    border-color: var(--brand);
-    background: var(--brand);
-    color: #FFFFFF;
-}
-
-.explain-deck + .explain-deck {
-    margin-top: clamp(48px, 7vw, 96px);
-}
-
-.explain-ready .explain-deck:not(.is-active) {
-    display: none;
-}
-
-.explain-ready .explain-deck + .explain-deck {
-    margin-top: 0;
-}
-
-.explain-deck-title {
-    margin-bottom: 12px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--muted);
-}
-
-.explain-slides {
-    display: grid;
-    gap: clamp(32px, 5vw, 64px);
-}
-
-.explain-ready .explain-slides {
-    gap: 0;
-}
-
-.explain-ready .explain-slide:not(.is-active) {
-    display: none;
-}
-
 .explain-stage {
     overflow: hidden;
     border-radius: var(--radius);
@@ -157,58 +96,11 @@
     font-family: var(--face);
 }
 
-.explain-text {
-    display: grid;
-    justify-items: start;
-    gap: 8px;
-    margin-top: clamp(16px, 2.4vw, 28px);
-}
-
-.explain-ready .explain-text {
-    min-height: 8.5em;
-    align-content: start;
-}
-
 .explain-count {
     font-size: 0.82rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     color: var(--muted);
-}
-
-.explain-caption {
-    max-width: 34ch;
-    font-size: clamp(1.35rem, 2.8vw, 2.3rem);
-    font-weight: 700;
-    line-height: 1.2;
-    text-wrap: balance;
-}
-
-.explain-caption:lang(hi),
-.explain-caption:lang(mr) {
-    line-height: 1.45;
-}
-
-.explain-join {
-    margin-top: 12px;
-}
-
-.explain-bar {
-    margin-top: clamp(16px, 2.4vw, 28px);
-}
-
-.explain-progress {
-    height: 4px;
-    border-radius: 999px;
-    background: var(--rule);
-    overflow: hidden;
-}
-
-.explain-progress span {
-    display: block;
-    width: 0;
-    height: 100%;
-    background: var(--brand);
 }
 
 .explain-nav {
@@ -226,7 +118,7 @@
     border: 1px solid var(--rule);
 }
 
-.explain-btn[data-explain-prev] .icon {
+.explain-btn[data-story-prev] .icon {
     transform: scaleX(-1);
 }
 
@@ -235,45 +127,365 @@
     cursor: default;
 }
 
-.explain-dots {
-    display: flex;
-    align-items: center;
-}
-
-.explain-dot {
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 48px;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-}
-
-.explain-dot::before {
-    content: '';
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--rule);
-}
-
-.explain-dot[aria-current="true"]::before {
-    background: var(--brand);
-}
-
 .explain-play {
     margin-left: auto;
     padding: 0 20px;
     border: 1px solid var(--rule);
 }
 
+.explain-story {
+    padding-bottom: clamp(64px, 9vw, 128px);
+}
+
+.explain-story-title {
+    margin-bottom: clamp(16px, 2.4vw, 28px);
+    font-stretch: 75%;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    line-height: 1;
+    text-wrap: balance;
+}
+
+.explain-story-tag {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #FFDD19;
+    color: #333333;
+    font-weight: 800;
+    font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+}
+
+.explain-story + .explain-story {
+    padding-top: 0;
+}
+
+.explain-kinds {
+    display: flex;
+    gap: 8px;
+    margin: 12px 0 0;
+}
+
+.explain-kinds span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #D3D3D3;
+}
+
+.explain-kinds .is-on {
+    background: #333333;
+}
+
+.explain-story .explain-stage,
+.explain-opening .explain-stage {
+    background: #FBF5EA;
+}
+
+.explain-steps {
+    display: grid;
+    gap: 10px;
+    margin-top: clamp(16px, 2.4vw, 28px);
+    padding-left: 1.6em;
+    font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.explain-step:lang(hi),
+.explain-step:lang(mr),
+.explain-step :lang(hi),
+.explain-step :lang(mr) {
+    line-height: 1.5;
+}
+
+.explain-story-count {
+    margin-top: clamp(16px, 2.4vw, 28px);
+}
+
+.explain-steps.is-playing {
+    min-height: 3em;
+    margin-top: 8px;
+    padding-left: 0;
+    list-style: none;
+    font-size: clamp(1.35rem, 2.8vw, 2.3rem);
+}
+
+.explain-steps.is-playing .explain-step {
+    max-width: 34ch;
+    text-wrap: balance;
+    transition: opacity 0.4s ease;
+}
+
+.explain-steps.is-playing .explain-step:not(.is-active) {
+    display: none;
+}
+
+.explain-steps.is-resting .explain-step.is-active {
+    opacity: 0.4;
+}
+
+.explain-opening {
+    margin: 0;
+}
+
+.explain-tagline {
+    margin-top: clamp(16px, 2.4vw, 28px);
+    font-stretch: 75%;
+    font-weight: 800;
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    line-height: 1;
+}
+
+.explain-story .explain-play {
+    margin-left: 0;
+}
+
+/* Vertical 9:16 stories (Reels / Shorts), 1080x1920 canvas. The board covers
+   the frame in canvas units; the title chip sits at y 290-370, the picture
+   fills x 100-900, the narration sits at y 1110-1250. */
+.explain-story[data-orientation="vertical"] {
+    overflow-x: clip;
+}
+
+.explain-story[data-orientation="vertical"] .explain-frame {
+    container-type: inline-size;
+    position: relative;
+    display: block;
+    width: var(--board);
+    aspect-ratio: 9 / 16;
+    margin-left: 50%;
+    translate: -50% 0;
+    padding: 0;
+    overflow: hidden;
+    background: #FBF5EA;
+    color: #333333;
+    border-radius: var(--radius);
+}
+
+.explain-story[data-orientation="vertical"] .explain-frame > * {
+    position: absolute;
+    left: 9.26cqi;
+    right: 16.67cqi;
+    margin: 0;
+}
+
+.explain-story[data-orientation="vertical"] .explain-frame > .explain-stage {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    aspect-ratio: auto;
+    border-radius: 0;
+    background: transparent;
+    z-index: 0;
+}
+
+.explain-story[data-orientation="vertical"] .explain-story-title {
+    top: 15.1%;
+    bottom: auto;
+    margin: 0;
+    display: inline-block;
+    width: auto;
+    right: auto;
+    padding: 0.5cqi 2.4cqi;
+    border-radius: 999px;
+    background: #FFDD19;
+    font-size: 4.4cqi;
+    z-index: 2;
+}
+
+.explain-story[data-orientation="vertical"] .explain-count {
+    display: none;
+}
+
+.explain-story[data-orientation="vertical"] .explain-steps {
+    top: 57.8%;
+    z-index: 2;
+    margin: 0;
+    padding-left: 0;
+    font-size: 4.8cqi;
+}
+
+.explain-story[data-orientation="vertical"] .explain-steps.is-playing {
+    min-height: 0;
+    font-size: 4.8cqi;
+}
+
+/* Rural stories: the animal doctor line is the longest and wraps at the default size. */
+.explain-story[data-orientation="vertical"][data-explain-story^="rural_"] .explain-steps,
+.explain-story[data-orientation="vertical"][data-explain-story^="rural_"] .explain-steps.is-playing {
+    font-size: 4.2cqi;
+}
+
+.explain-story[data-orientation="vertical"][data-layout="stacked"] .explain-steps {
+    top: 48.7%;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    height: 4.43%;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    align-content: center;
+    text-align: center;
+    font-size: 5.4cqi;
+    line-height: 1.1;
+}
+.explain-story[data-orientation="vertical"][data-layout="stacked"] .explain-steps.is-playing {
+    font-size: 5.4cqi;
+    min-height: 0;
+}
+.explain-story[data-orientation="vertical"][data-layout="stacked"] .explain-steps:not(.is-playing) .explain-step:not(:last-child) {
+    display: none;
+}
+.explain-story[data-orientation="vertical"][data-layout="stacked"] .explain-step {
+    justify-self: center;
+    width: fit-content;
+    padding: 0.4cqi 3cqi;
+    border-radius: 999px;
+    background: #FBF5EA;
+}
+
+/* Vertical stories: the board is centred and the controls sit in the gutters beside it, outside the recorded frame. Below 700px there is no gutter, so the controls form a row under the board. */
+.explain-story[data-orientation="vertical"] {
+    --board: min(100vw, calc((100svh - var(--nav-h)) * 9 / 16));
+    --nav-size: 64px;
+}
+
+.explain-story[data-orientation="vertical"] .explain-story-nav .explain-btn {
+    width: var(--nav-size);
+    height: var(--nav-size);
+}
+
+.explain-story[data-orientation="vertical"] .explain-story-nav .explain-play {
+    min-height: var(--nav-size);
+}
+
+.explain-story[data-orientation="vertical"] .explain-story-nav .icon {
+    width: 30px;
+    height: 30px;
+}
+
+.explain-story[data-orientation="vertical"] .explain-story-nav {
+    justify-content: center;
+}
+
+@media (min-width: 700px) {
+    .explain-story[data-orientation="vertical"] .wrap {
+        position: relative;
+    }
+
+    .explain-story[data-orientation="vertical"] .explain-story-nav {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: calc(var(--board) * 16 / 9);
+        margin: 0;
+        display: block;
+        pointer-events: none;
+    }
+
+    .explain-story[data-orientation="vertical"] .explain-story-nav .explain-btn,
+    .explain-story[data-orientation="vertical"] .explain-story-nav .explain-play {
+        position: absolute;
+        margin: 0;
+        pointer-events: auto;
+    }
+
+    .explain-story[data-orientation="vertical"] [data-story-prev] {
+        left: calc(50% - var(--board) / 2 - var(--nav-size) - 24px);
+        top: 50%;
+        translate: 0 -50%;
+    }
+
+    .explain-story[data-orientation="vertical"] [data-story-next] {
+        left: calc(50% + var(--board) / 2 + 24px);
+        top: 50%;
+        translate: 0 -50%;
+    }
+
+    .explain-story[data-orientation="vertical"] .explain-story-nav .explain-play {
+        left: calc(50% + var(--board) / 2 + 24px);
+        top: calc(50% + var(--nav-size) + 24px);
+    }
+}
+
 @media (max-width: 700px) {
     .explain-stage {
         aspect-ratio: 25 / 17;
     }
+}
 
-    .explain-dot {
-        width: 22px;
+/* Rural split: the dim moves to the unfocused window; the transition starts after the first render. */
+.explain-dim.is-moving {
+    transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .explain-dim.is-moving {
+        transition: none;
     }
+}
+
+/* Stacked stories: the title and tag sit above the video; on wide screens they sit to its left. */
+.explain-story[data-layout="stacked"] .explain-story-head .explain-story-title {
+    position: static;
+    display: block;
+    width: auto;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    margin: 0 0 12px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    z-index: auto;
+    font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+}
+@media (min-width: 900px) {
+    .explain-story[data-layout="stacked"] .explain-story-head {
+        position: absolute;
+        left: 24px;
+        top: 50%;
+        translate: 0 -50%;
+        width: calc(50% - var(--board) / 2 - var(--nav-size) - 48px);
+    }
+}
+
+/* Caption download: language choice and button under a story. */
+.explain-captions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-top: 16px;
+}
+
+.explain-captions-lang {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 2px solid #333333;
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: #333333;
+    font: inherit;
+    font-weight: 700;
+}
+
+.explain-captions-get {
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: #333333;
+    color: #FFFFFF;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
 }

@@ -1,0 +1,399 @@
+---
+layout: default
+title: "Paper run"
+description: "The Newspaper Tower: a 30-second GhantiGo episode"
+permalink: /stories/newspaper-tower.html
+---
+<section class="section story-page">
+    <div class="wrap">
+        <nav class="crumbs-page" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">GhantiGo</a> &rsaquo; <a href="{{ '/stories/' | relative_url }}">Stories</a> &rsaquo; <span>Paper run</span></nav>
+        <div class="story-frame">
+            <canvas id="game" width="1080" height="1920" aria-label="The Newspaper Tower: a 30-second GhantiGo episode"></canvas>
+        </div>
+    </div>
+</section>
+<style>
+.crumbs-page { font-size: 0.9rem; margin-bottom: 12px; }
+.story-frame { width: min(100%, calc(72svh * 9 / 16)); aspect-ratio: 9 / 16; margin: 0 auto; border-radius: var(--radius); overflow: hidden; background: #FBF5EA; }
+.story-frame canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+</style>
+<script>
+(function () {
+    var canvas = document.getElementById('game');
+    var ctx = canvas.getContext('2d');
+    var S = 3, W = 360, H = 640;
+    var GROUND = 480, INK = '#333333', CREAM = '#FBF5EA', WALL = '#FFF3C4', TAN = '#E9C48F';
+    var ORANGE = '#FF7A1A', PLUM = '#8E3B46', BLUE = '#3D7EA6', GREEN = '#2E7D32';
+    var WATER = '#7FB8D6', DOG = '#C9A27E', LIT = '#FFE98A', SUN = '#FFDD19';
+    var LOOP = 30, RUN_START = 9, RUN_END = 22, STEP = 1 / 60;
+    var SPEED = 280 / S, GRAVITY = 1800, JUMP = -630;
+    var HERO_X = 120, STOP_T = 10.5, ATTRACT_AFTER = 8;
+    var STOP = HERO_X + STOP_T * SPEED, GATE = STOP + 50;
+    var CAPTIONS = [
+        [0, 2, 'The tower is falling!'],
+        [2, 5, 'No shop comes for old papers.'],
+        [5, 9, 'Neighbours tap. Three now.'],
+        [22, 26, 'Gate open. Ready!'],
+        [26, 30, "See who's coming."]
+    ];
+    var T = 0, g = null, manualLeft = 0;
+
+    function at(t) { return HERO_X + t * SPEED; }
+
+    function freshRun() {
+        return {
+            scroll: 0, y: GROUND, vy: 0, stall: 0, wobble: 0, pile: 0, friend: false, arrived: false,
+            obstacles: [
+                {type: 'puddle', x: at(2.5), w: 56, h: 10},
+                {type: 'barrier', x: at(4.1), w: 22, h: 40},
+                {type: 'puddle', x: at(5.3), w: 50, h: 10},
+                {type: 'puddle', x: at(6.5), w: 50, h: 10},
+                {type: 'auto', x: at(7.9), w: 84, h: 48, leave: 1.5, gone: false},
+                {type: 'dog', x: at(10.2), w: 40, h: 22, passed: false}
+            ],
+            bundles: [
+                {x: at(3.4) + 18, y: GROUND - 58, air: true, got: false},
+                {x: at(7.2), y: GROUND - 18, air: false, got: false},
+                {x: at(9.2), y: GROUND - 28, air: false, got: false}
+            ],
+            walls: [{x: at(3.4), w: 60, h: 40}],
+            steps: [{x: at(9.0), w: 46, h: 10}]
+        };
+    }
+
+    function block(x, y, w, h, fill) {
+        ctx.fillStyle = fill; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+        ctx.fillRect(x, y, w, h); ctx.strokeRect(x, y, w, h);
+    }
+
+    function drawGround() {
+        ctx.fillStyle = TAN; ctx.fillRect(0, GROUND, W, H - GROUND);
+        ctx.strokeStyle = INK; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(0, GROUND); ctx.lineTo(W, GROUND); ctx.stroke();
+    }
+
+    function drawPerson(x, y, shirt, o) {
+        o = o || {};
+        var s = o.scale || 1;
+        ctx.save(); ctx.translate(x, y - (o.hop || 0)); ctx.scale(s, s);
+        ctx.strokeStyle = INK; ctx.lineWidth = 3;
+        block(-12, -40, 24, 40, shirt);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(0, -52, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        if (o.arms) {
+            ctx.beginPath(); ctx.moveTo(-12, -34); ctx.lineTo(-24, -62); ctx.moveTo(12, -34); ctx.lineTo(24, -62); ctx.stroke();
+        } else if (o.wave) {
+            ctx.beginPath(); ctx.moveTo(12, -34); ctx.lineTo(30, -66); ctx.stroke();
+        }
+        ctx.restore();
+    }
+
+    function drawDog(x, y, sitting) {
+        ctx.save(); ctx.translate(x, y); ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.fillStyle = DOG;
+        if (sitting) {
+            ctx.fillRect(-14, -36, 22, 36); ctx.strokeRect(-14, -36, 22, 36);
+            ctx.beginPath(); ctx.arc(10, -40, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        } else {
+            ctx.fillRect(-26, -22, 52, 22); ctx.strokeRect(-26, -22, 52, 22);
+            ctx.beginPath(); ctx.arc(26, -26, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.fillRect(-20, 0, 6, 8); ctx.fillRect(14, 0, 6, 8);
+        }
+        ctx.restore();
+    }
+
+    function drawHero(x, y, pile, wobble, event) {
+        ctx.save(); ctx.translate(x, y);
+        ctx.rotate(wobble > 0 ? Math.sin(wobble * 40) * 0.12 : 0);
+        ctx.strokeStyle = INK; ctx.lineWidth = 3;
+        block(14, -20, 40, 20, TAN);
+        ctx.beginPath(); ctx.moveTo(54, -20); ctx.lineTo(66, -34); ctx.stroke();
+        for (var i = 0; i < pile; i++) block(18, -28 - i * 9, 30, 8, '#FFFFFF');
+        ctx.fillStyle = INK;
+        ctx.beginPath(); ctx.arc(22, 0, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(48, 0, 5, 0, Math.PI * 2); ctx.fill();
+        block(-12, -40, 24, 40, '#FFFFFF');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(0, -52, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = GREEN;
+        ctx.beginPath(); ctx.arc(0, -52, 13, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.restore();
+        if (event !== null && event < 1.0) {
+            ctx.strokeStyle = INK; ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.arc(x + 40, GROUND - 72, 26, -0.9, 0.9); ctx.stroke();
+            ctx.beginPath(); ctx.arc(x + 40, GROUND - 72, 44, -0.9, 0.9); ctx.stroke();
+        }
+    }
+
+    function drawTower(lt) {
+        drawGround();
+        var angle = lt < 1.2 ? 0.3 * lt * lt : Math.min(1.5, 0.43 + (lt - 1.2) * 2.5);
+        ctx.save(); ctx.translate(95, GROUND); ctx.rotate(angle);
+        for (var i = 0; i < 4; i++) block(-25, -(i + 1) * 16, 50, 16, '#FFFFFF');
+        ctx.restore();
+        var hop = lt > 1.0 && lt < 1.8 ? Math.sin((lt - 1.0) / 0.8 * Math.PI) * 70 : 0;
+        drawPerson(250, GROUND, PLUM, {hop: hop, arms: lt > 1.2});
+        var p = Math.min(1, Math.max(0, (lt - 1.1) / 0.6));
+        var bx = 95 + (232 - 95) * p, by = (GROUND - 80) + ((GROUND - 72 - hop) - (GROUND - 80)) * p;
+        block(bx - 11, by - 9, 22, 18, '#FFFFFF');
+    }
+
+    function drawShops(lt) {
+        drawGround();
+        for (var i = 0; i < 3; i++) {
+            var x = 30 + i * 105;
+            block(x, GROUND - 130, 90, 130, WALL);
+            ctx.strokeStyle = INK; ctx.lineWidth = 2;
+            for (var k = 1; k <= 6; k++) {
+                ctx.beginPath(); ctx.moveTo(x, GROUND - 130 + k * 20); ctx.lineTo(x + 90, GROUND - 130 + k * 20); ctx.stroke();
+            }
+        }
+        drawPerson(300, GROUND, PLUM, {hop: 0});
+    }
+
+    function ripple(cx, cy, age) {
+        if (age < 0 || age > 0.6) return;
+        ctx.strokeStyle = INK; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(cx, cy, 8 + age * 60, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    function drawBuilding(lt) {
+        drawGround();
+        block(70, 180, 220, 300, WALL);
+        ctx.strokeStyle = INK; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(70, 280); ctx.lineTo(290, 280); ctx.moveTo(70, 380); ctx.lineTo(290, 380); ctx.stroke();
+        block(90, 200, 50, 60, lt >= 1.0 ? LIT : '#FFFFFF');
+        block(220, 200, 50, 60, lt >= 1.8 ? LIT : '#FFFFFF');
+        block(155, 300, 50, 60, lt >= 2.6 ? LIT : '#FFFFFF');
+        ripple(115, 230, lt - 1.0);
+        ripple(245, 230, lt - 1.8);
+        ripple(180, 330, lt - 2.6);
+        var pop = lt >= 2.8 && lt < 3.1 ? 1 + 0.2 * Math.sin((lt - 2.8) / 0.3 * Math.PI) : 1;
+        ctx.save(); ctx.translate(180, 151); ctx.scale(pop, pop); ctx.translate(-180, -151);
+        block(110, 136, 140, 30, ORANGE);
+        var count = lt >= 2.8 ? 3 : 2;
+        ctx.fillStyle = '#FFFFFF';
+        for (var i = 0; i < count; i++) {
+            ctx.beginPath(); ctx.arc(140 + i * 30, 151, 7, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.restore();
+    }
+
+    function drawObstacle(o) {
+        if (o.gone) return;
+        var x = o.x - g.scroll, y = GROUND - o.h;
+        if (x > W || x < -o.w - 10) return;
+        if (o.type === 'dog') {
+            if (!o.passed) {
+                drawDog(x + 26, GROUND, false);
+                ctx.strokeStyle = INK; ctx.lineWidth = 2;
+                for (var z = 0; z < 3; z++) {
+                    ctx.beginPath(); ctx.arc(x + 46 + z * 7, GROUND - 40 - z * 8, 3 + z * 2, Math.PI * 1.2, Math.PI * 1.9); ctx.stroke();
+                }
+            }
+            return;
+        }
+        if (o.type === 'puddle') {
+            block(x, y, o.w, o.h, WATER);
+        } else if (o.type === 'barrier') {
+            block(x, y, o.w, o.h, '#FFFFFF');
+            ctx.fillStyle = INK; ctx.fillRect(x, y + 10, o.w, 6); ctx.fillRect(x, y + 26, o.w, 6);
+        } else if (o.type === 'auto') {
+            block(x, y, o.w, o.h - 10, SUN);
+            block(x + 12, y - 12, o.w - 30, 14, SUN);
+            ctx.fillStyle = INK;
+            ctx.beginPath(); ctx.arc(x + 18, GROUND, 8, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(x + o.w - 18, GROUND, 8, 0, Math.PI * 2); ctx.fill();
+        }
+    }
+
+    function drawGate(open) {
+        var gx = GATE - g.scroll;
+        if (gx > W + 20 || gx < -120) return;
+        ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.fillStyle = '#D3D3D3';
+        ctx.fillRect(gx, GROUND - 170, 12, 170); ctx.strokeRect(gx, GROUND - 170, 12, 170);
+        ctx.fillRect(gx + 68, GROUND - 170, 12, 170); ctx.strokeRect(gx + 68, GROUND - 170, 12, 170);
+        var panel = 56 * (1 - open);
+        ctx.fillRect(gx + 12, GROUND - 150, panel, 150); ctx.strokeRect(gx + 12, GROUND - 150, panel, 150);
+        block(gx - 10, GROUND - 200, 100, 34, WALL);
+        ctx.fillStyle = INK; ctx.font = '700 18px Arial, Helvetica, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('Green Park', gx + 40, GROUND - 176);
+        ctx.textAlign = 'start';
+    }
+
+    function drawLane(event) {
+        ctx.fillStyle = SUN;
+        ctx.strokeStyle = INK; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(300, 90, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        drawGround();
+        g.walls.forEach(function (w) { block(w.x - g.scroll, GROUND - w.h, w.w, w.h, WALL); });
+        g.steps.forEach(function (s) { block(s.x - g.scroll, GROUND - s.h, s.w, s.h, WALL); });
+        g.obstacles.forEach(drawObstacle);
+        g.bundles.forEach(function (b) {
+            if (b.got) return;
+            var x = b.x - g.scroll;
+            if (x > W || x < -40) return;
+            block(x, b.y, 22, 18, '#FFFFFF');
+            ctx.strokeStyle = INK; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(x, b.y + 6); ctx.lineTo(x + 22, b.y + 6); ctx.stroke();
+        });
+        var open = event === null ? 0 : Math.min(1, Math.max(0, (event - 0.6) / 0.8));
+        drawGate(open);
+        if (g.friend) drawDog(HERO_X - 40, GROUND, event !== null);
+        if (event !== null) {
+            drawPerson(GATE - g.scroll + 96, GROUND, BLUE, {scale: 0.7, hop: event > 0.8 && event < 2.8 ? Math.max(0, Math.sin((event - 0.8) * 6)) * 40 : 0});
+            drawPerson(GATE - g.scroll + 116, GROUND, PLUM, {scale: 0.85, wave: event > 0.9});
+        }
+        drawHero(HERO_X, g.y, g.pile, g.wobble, event);
+    }
+
+    function drawBell(cx, cy, angle) {
+        ctx.save();
+        ctx.translate(cx, cy - 26); ctx.rotate(angle); ctx.translate(-cx, -(cy - 26));
+        ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.fillStyle = ORANGE;
+        ctx.beginPath();
+        ctx.moveTo(cx - 24, cy + 14); ctx.quadraticCurveTo(cx - 20, cy - 26, cx, cy - 26);
+        ctx.quadraticCurveTo(cx + 20, cy - 26, cx + 24, cy + 14); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.fillRect(cx - 30, cy + 14, 60, 6); ctx.strokeRect(cx - 30, cy + 14, 60, 6);
+        ctx.beginPath(); ctx.arc(cx, cy + 26, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx, cy - 34, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.restore();
+    }
+
+    function drawEnd(lt) {
+        drawBell(W / 2, 200, Math.sin(lt * 6) * 0.15 * Math.max(0, 1 - lt / 2));
+        ctx.fillStyle = ORANGE; ctx.font = '700 44px Arial, Helvetica, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('GhantiGo', W / 2, 300);
+        ctx.textAlign = 'start';
+    }
+
+    function drawCaption() {
+        for (var i = 0; i < CAPTIONS.length; i++) {
+            var c = CAPTIONS[i];
+            if (T >= c[0] && T < c[1]) {
+                block(22, 100, 270, 34, CREAM);
+                ctx.fillStyle = INK; ctx.font = '700 16px Arial, Helvetica, sans-serif';
+                ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText(c[2], 157, 117);
+                ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+                return;
+            }
+        }
+    }
+
+    function draw() {
+        ctx.setTransform(S, 0, 0, S, 0, 0);
+        ctx.fillStyle = CREAM; ctx.fillRect(0, 0, W, H);
+        if (T < 2) drawTower(T);
+        else if (T < 5) drawShops(T - 2);
+        else if (T < RUN_START) drawBuilding(T - 5);
+        else if (T < RUN_END) drawLane(null);
+        else if (T < 26) drawLane(T - RUN_END);
+        else drawEnd(T - 26);
+        drawCaption();
+    }
+
+    function jump() {
+        if (g.y >= GROUND && g.stall <= 0 && !g.arrived) g.vy = JUMP;
+    }
+
+    function takeControl() { manualLeft = ATTRACT_AFTER; jump(); }
+
+    function autopilot() {
+        if (manualLeft > 0 || g.y < GROUND || g.stall > 0 || g.arrived) return;
+        var front = HERO_X + g.scroll + 30;
+        var near = g.obstacles.some(function (o) {
+            if (o.gone || o.type === 'auto') return false;
+            var d = o.x - front;
+            return d > 0 && d < 40;
+        });
+        var nearAir = g.bundles.some(function (b) {
+            if (b.got || !b.air) return false;
+            var d = b.x - front;
+            return d > 0 && d < 40;
+        });
+        if (near || nearAir) jump();
+    }
+
+    function runStep(dt) {
+        if (manualLeft > 0) manualLeft -= dt;
+        autopilot();
+        g.vy += GRAVITY * dt; g.y += g.vy * dt;
+        if (g.y >= GROUND) { g.y = GROUND; g.vy = 0; }
+        if (g.wobble > 0) g.wobble = Math.max(0, g.wobble - dt);
+        if (g.stall > 0) g.stall -= dt;
+        if (g.arrived) return;
+
+        var front = HERO_X + g.scroll + 30;
+        var advance = g.stall > 0 ? 0 : SPEED * dt;
+        g.obstacles.forEach(function (o) {
+            if (o.gone) return;
+            var newFront = front + advance;
+            if (o.type === 'auto') {
+                if (newFront > o.x && front <= o.x + 0.5 && g.y > GROUND - o.h - 4) {
+                    advance = Math.max(0, o.x - front);
+                    o.leave -= dt;
+                    if (o.leave <= 0) o.gone = true;
+                }
+            } else if (o.type !== 'dog' && front < o.x && newFront >= o.x && g.y > GROUND - o.h - 4) {
+                advance = Math.max(0, o.x - front);
+                g.stall = 0.5; g.wobble = 0.5;
+            }
+        });
+        g.scroll += advance;
+        front = HERO_X + g.scroll + 30;
+        g.obstacles.forEach(function (o) {
+            if (o.type === 'dog' && !o.passed && front > o.x + o.w) { o.passed = true; g.friend = true; }
+        });
+        g.bundles.forEach(function (b) {
+            if (b.got) return;
+            var pos = HERO_X + g.scroll;
+            var overlaps = pos - 14 < b.x + 22 && pos + 30 > b.x;
+            if (overlaps && (!b.air || g.y < GROUND - 30)) {
+                b.got = true; g.pile = Math.min(g.pile + 1, 6);
+            }
+        });
+        if (HERO_X + g.scroll >= STOP) {
+            g.scroll = STOP - HERO_X;
+            g.arrived = true; g.vy = 0; g.y = GROUND;
+        }
+    }
+
+    function advance(dt) {
+        var prev = T;
+        T += dt;
+        if (T >= LOOP) T -= LOOP;
+        if (prev < RUN_START && T >= RUN_START) g = freshRun();
+        if (T >= RUN_START && T < RUN_END) runStep(dt);
+    }
+
+    window.gameStep = function (dt) { advance(dt); draw(); };
+    window.gameSeek = function (t) {
+        T = 0; g = freshRun(); manualLeft = 0;
+        while (T < t) advance(STEP);
+        draw();
+    };
+    window.gameInfo = function () {
+        return {t: T, arrived: g.arrived, pile: g.pile, friend: g.friend, stall: g.stall};
+    };
+
+    canvas.addEventListener('pointerdown', takeControl);
+    window.addEventListener('keydown', function (e) {
+        if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); takeControl(); }
+    });
+
+    g = freshRun();
+    draw();
+
+    if (!/[?&]step=1/.test(location.search)) {
+        var last = performance.now();
+        (function frame(now) {
+            var dt = Math.min(0.05, (now - last) / 1000);
+            last = now;
+            advance(dt);
+            draw();
+            requestAnimationFrame(frame);
+        })(last);
+    }
+})();
+</script>

@@ -1,0 +1,32 @@
+# Frame geometry for the split-screen board, on the 1080 x 1920 canvas.
+# Read by _includes/explain_rural_split.html. Changing a value here moves the matching part of every split story.
+
+top_window:
+  y: 270
+  height: 607.5
+
+bottom_window:
+  y: 1077.5
+  height: 607.5
+
+top_plate:
+  y: 30
+  fig_height: 810
+  sky_height: 797.5
+  ground_y: 797.5
+  ground_height: 50
+  dim_height: 970
+
+bottom_plate:
+  y: 277.5
+  sky_y: 810
+  sky_height: 547.5
+  ground_y: 1357.5
+  ground_height: 50
+
+top_card:
+  dy: 0
+  up: 35
+
+bottom_card:
+  dy: 540
