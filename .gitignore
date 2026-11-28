@@ -4,3 +4,6 @@ _site/
 .jekyll-metadata
 Gemfile.lock
 .DS_Store
+
+# katputli films and their render work (never committed)
+build/katputli/film/

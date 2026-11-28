@@ -6,7 +6,7 @@
 slide_seconds: 3.5
 stop_after: 0.05
 dim: 0.3
-people: 6
+people: 3
 
 tap:
   drop_y: -235
@@ -14,41 +14,52 @@ tap:
 
 scenes:
   - {active: top, dusk: true}
-  - {active: top, dusk: true, topCard: true, topDay: true, topCount: 5}
+  - {active: top, dusk: true, topCard: true, topDay: true, topCount: 2}
   - {active: bot, farmer: true}
-  - {active: bot, farmer: true, topCard: true, topDay: true, topCount: 5, botCard: true, detail: true, botCount: 5}
-  - {active: bot, farmer: true, topCard: true, topDay: true, topCount: 5, botCard: true, detail: true, botCount: 6, btnHi: true, tap: join}
-  - {active: top, farmer: true, topCard: true, topDay: true, topCount: 6, botCard: true, detail: true, botCount: 6}
-  - {active: none, topCard: true, topDay: true, topCount: 6, map: true, marks: true, marker: true}
-  - {active: none, topCard: true, topDay: true, topCount: 6, map: true, logo: true, marker: true}
+  - {active: bot, farmer: true, topCard: true, topDay: true, topCount: 2, botCard: true, detail: true, botCount: 2}
+  - {active: bot, farmer: true, topCard: true, topDay: true, topCount: 2, botCard: true, detail: true, botCount: 3, btnHi: true, tap: join}
+  - {active: top, farmer: true, topCard: true, topDay: true, topCount: 3, botCard: true, detail: true, botCount: 3}
+  - {active: none, topCard: true, topDay: true, topCount: 3, map: true, marks: true, marker: true}
+  - {active: none, topCard: true, topDay: true, topCount: 3, map: true, logo: true, marker: true}
 
-# Captions, one per slide that shows one, in order. Hindi and Marathi are drafts for native review.
+# The film's hook line, over the teaser (frames 1-75, the drone mid-spray) and on its cover frame. Written for
+# farmers: it asks how, and the film answers (three neighbours share one Monday trip). The spray in this story is a planned
+# spray due at a crop stage; nothing tells anyone to wait out a pest attack. Hindi, Marathi and Telugu are drafts for
+# native review.
+hook:
+  en: How 3 farmers got the spray drone to Gangapur.
+  hi: 3 किसान स्प्रे ड्रोन को गंगापुर कैसे लाए?
+  mr: 3 शेतकऱ्यांनी फवारणी ड्रोन गंगापूरला कसा आणला?
+  te: "3 మంది రైతులు స్ప్రే డ్రోన్‌ను గంగాపూర్‌కు ఎలా రప్పించారు?"
+
+# Captions, one per slide that shows one, in order (claudedocs/katputli-drone-redraft.md). Hindi, Marathi and Telugu
+# are drafts for native review.
 captions:
-- en: She sprays one field per trip.
-  hi: वह एक चक्कर में एक ही खेत में छिड़काव करती है।
-  mr: ती एका फेरीत एकाच शेतात फवारणी करते.
-  te: "ఆమె ఒక్కో ప్రయాణంలో ఒక పొలానికి పిచికారీ చేస్తుంది."
-- en: She plans Monday for Gangapur.
-  hi: वह गंगापुर के लिए सोमवार की योजना बनाती है।
-  mr: ती गंगापूरसाठी सोमवारचे नियोजन करते.
-  te: "ఆమె గంగాపూర్ కోసం సోమవారం ప్లాన్ చేస్తుంది."
-- en: He waits for the drone.
-  hi: वह ड्रोन से छिड़काव का इंतज़ार करता है।
-  mr: तो ड्रोन फवारणीची वाट पाहतो.
-  te: "అతను డ్రోన్ కోసం ఎదురుచూస్తాడు."
-- en: Five farmers already wait for Monday.
-  hi: पाँच किसान पहले से सोमवार की राह देख रहे हैं।
-  mr: पाच शेतकरी आधीच सोमवारची वाट पाहत आहेत.
-  te: "ఐదుగురు రైతులు ఇప్పటికే సోమవారం కోసం ఎదురుచూస్తున్నారు."
+- en: The drone pilot rides far for one field.
+  hi: ड्रोन पायलट एक खेत के लिए दूर तक जाती है।
+  mr: ड्रोन पायलट एका शेतासाठी दूरवर जाते.
+  te: "డ్రోన్ పైలట్ ఒక్క పొలం కోసం చాలా దూరం వెళ్తుంది."
+- en: On the GhantiGo App, she sets a Monday visit to Gangapur.
+  hi: GhantiGo App पर वह गंगापुर के लिए सोमवार की विज़िट तय करती है।
+  mr: GhantiGo App वर ती गंगापूरसाठी सोमवारची भेट ठरवते.
+  te: "GhantiGo App లో ఆమె గంగాపూర్‌కు సోమవారం సందర్శన ఖరారు చేస్తుంది."
+- en: His soybean's next spray is due.
+  hi: उसकी सोयाबीन पर अगला छिड़काव होना है।
+  mr: त्याच्या सोयाबीनची पुढची फवारणी बाकी आहे.
+  te: "అతని సోయాబీన్‌కు తదుపరి పిచికారీ సమయం వచ్చింది."
+- en: Two Gangapur farmers have joined Monday.
+  hi: गंगापुर के दो किसान सोमवार से जुड़ चुके हैं।
+  mr: गंगापूरचे दोन शेतकरी सोमवारसाठी सामील झाले आहेत.
+  te: "గంగాపూర్‌లో ఇద్దరు రైతులు ఇప్పటికే సోమవారంలో చేరారు."
 - en: He taps to join Monday.
-  hi: वह सोमवार के लिए जुड़ता है।
-  mr: तो सोमवारसाठी सामील होतो.
+  hi: वह टैप करके सोमवार से जुड़ता है।
+  mr: तो टॅप करून सोमवारसाठी सामील होतो.
   te: "సోమవారంలో చేరడానికి అతను నొక్కుతాడు."
-- en: She sees six farmers waiting.
-  hi: उसे छह किसान इंतज़ार में दिखते हैं।
-  mr: तिला सहा शेतकरी वाट पाहताना दिसतात.
-  te: "ఆమెకు ఆరుగురు రైతులు ఎదురుచూడటం కనిపిస్తుంది."
-- en: Six farmers, one visit.
-  hi: छह किसान, एक चक्कर।
-  mr: सहा शेतकरी, एक फेरी.
-  te: "ఆరుగురు రైతులు, ఒకే సందర్శన."
+- en: One trip, three fields.
+  hi: एक चक्कर, तीन खेत।
+  mr: एक फेरी, तीन शेतं.
+  te: "ఒకే ప్రయాణం, మూడు పొలాలు."
+- en: Three farmers share one drone trip.
+  hi: तीन किसान, ड्रोन का एक ही चक्कर।
+  mr: तीन शेतकरी, ड्रोनची एकच फेरी.
+  te: "ముగ్గురు రైతులు, ఒకే డ్రోన్ ప్రయాణం."
