@@ -17,7 +17,8 @@ contact_phone: "+919271237273"
 
 # URLs (update with real values)
 url: "https://www.ghantigo.com"
-play_store_url: "[UPDATE: Add Play Store URL when published]"
+# Google Play listing, standard form https://play.google.com/store/apps/details?id=<package name>
+play_store_url: "https://play.google.com/store/apps/details?id=com.ghantigo.seller" # GhantiGo Partner (sellers)
 
 # Social / external links
 youtube_channel: "https://www.youtube.com/@ghantiGo"
