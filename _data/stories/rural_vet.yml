@@ -21,20 +21,29 @@ scenes:
   - {active: none, topCard: true, topDay: true, topCount: 4, map: true, marks: true, marker: true}
   - {active: none, topCard: true, topDay: true, topCount: 4, map: true, logo: true, marker: true}
 
+# The film's hook line, over the teaser (frames 1-75, the payoff tableau) and on its cover frame. Written for farmers:
+# it asks how, and the film answers (neighbours join one visit); it tells no one to wait or to stay away from a vet.
+# Hindi, Marathi and Telugu are drafts for native review.
+hook:
+  en: How 4 families got the vet to Gangapur.
+  hi: 4 परिवार पशु डॉक्टर को गंगापुर कैसे लाए?
+  mr: 4 कुटुंबांनी पशुवैद्यांना गंगापूरला कसे आणले?
+  te: "4 కుటుంబాలు డాక్టర్‌ను గంగాపూర్‌కు ఎలా రప్పించాయి?"
+
 # Captions, one per slide that shows one, in order. Hindi and Marathi are drafts for native review.
 captions:
-- en: The vet rides far per call.
+- en: The vet rides far for every call.
   hi: पशु डॉक्टर हर बुलावे पर दूर तक जाते हैं।
   mr: पशुवैद्य प्रत्येक भेटीसाठी दूरवर जातात.
   te: "డాక్టర్ ప్రతి కాల్‌కు చాలా దూరం వెళ్తారు."
-- en: The vet plans Wednesday for Gangapur.
-  hi: डॉक्टर गंगापुर के लिए बुधवार तय करते हैं।
-  mr: डॉक्टर गंगापूरसाठी बुधवार ठरवतात.
-  te: "డాక్టర్ గంగాపూర్ కోసం బుధవారం ప్లాన్ చేస్తారు."
-- en: Grandpa's buffalo is due a checkup.
-  hi: दादाजी की भैंस की जाँच होनी है।
-  mr: आजोबांच्या म्हशीची तपासणी बाकी आहे.
-  te: "తాతగారి గేదెకు పరీక్ష చేయాల్సిన సమయం వచ్చింది."
+- en: On GhantiGo, the vet sets a Wednesday visit to Gangapur.
+  hi: GhantiGo पर पशु डॉक्टर गंगापुर के लिए बुधवार की विज़िट तय करते हैं।
+  mr: GhantiGo वर पशुवैद्य गंगापूरसाठी बुधवारची भेट ठरवतात.
+  te: "GhantiGoలో డాక్టర్ గంగాపూర్‌కు బుధవారం సందర్శన ప్లాన్ చేస్తారు."
+- en: Grandpa's buffalo is due a routine checkup.
+  hi: दादाजी की भैंस की नियमित जाँच होनी है।
+  mr: आजोबांच्या म्हशीची नियमित तपासणी बाकी आहे.
+  te: "తాతగారి గేదెకు సాధారణ పరీక్ష చేయాల్సిన సమయం వచ్చింది."
 - en: "His grandson finds Wednesday: three families joined."
   hi: "पोता बुधवार देखता है: तीन परिवार जुड़ चुके हैं।"
   mr: "नातू बुधवार पाहतो: तीन कुटुंबे सामील झाली आहेत."
@@ -43,11 +52,11 @@ captions:
   hi: वह दादाजी का नाम भी बुधवार में जोड़ता है।
   mr: तो आजोबांचे नावही बुधवारमध्ये जोडतो.
   te: "అతను తాతగారి పేరును కూడా బుధవారంలో చేరుస్తాడు."
-- en: Four families, one trip for the vet.
-  hi: चार परिवार, डॉक्टर का एक ही चक्कर।
-  mr: चार कुटुंबे, डॉक्टरांची एकच फेरी.
-  te: "నాలుగు కుటుంబాలు, డాక్టర్‌కు ఒకే ప్రయాణం."
-- en: Grandpa stays home. The vet comes on Wednesday.
-  hi: दादाजी घर पर रहते हैं। डॉक्टर बुधवार को आते हैं।
-  mr: आजोबा घरीच राहतात. डॉक्टर बुधवारी येतात.
-  te: "తాతగారు ఇంట్లోనే ఉంటారు. డాక్టర్ బుధవారం వస్తారు."
+- en: Four families share one vet visit.
+  hi: चार परिवार, पशु डॉक्टर की एक ही विज़िट।
+  mr: चार कुटुंबे, पशुवैद्यांची एकच भेट.
+  te: "నాలుగు కుటుంబాలు, డాక్టర్ ఒకే సందర్శన."
+- en: The checkup comes to Grandpa on Wednesday.
+  hi: बुधवार को जाँच दादाजी के घर आती है।
+  mr: बुधवारी तपासणी आजोबांच्या दारी येते.
+  te: "బుధవారం పరీక్ష తాతగారి ఇంటికే వస్తుంది."
