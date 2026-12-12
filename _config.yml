@@ -3,7 +3,6 @@ description: "GhantiGo — Mohalle ka Timetable. See who is coming to your lane 
 url: "https://www.ghantigo.com"
 baseurl: ""
 
-waitlist_endpoint: "https://api.visiblechain.com/api/pre-registrations"
 deletion_endpoint: "https://api.visiblechain.com/api/account-deletion"
 
 markdown: kramdown
