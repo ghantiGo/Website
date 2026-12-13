@@ -216,12 +216,12 @@ layout: default
     <div class="wrap join-grid">
         <div class="join-copy">
             <p class="label"><span>07</span>{{ hero.cta_text }}</p>
-            <h2 class="title">{{ site.data.waitlist.title }}</h2>
-            <p class="lede">{{ site.data.waitlist.subtitle }}</p>
+            <h2 class="title">{{ hero.get_title }}</h2>
+            <p class="lede">{{ hero.get_text }}</p>
             <a class="join-call" href="tel:{{ site.data.site.contact_phone }}">Prefer a call? {{ site.data.site.contact_phone }}</a>
         </div>
         <div class="join-form scope scope--paper">
-            {% include waitlist_form.html %}
+            {% include app_list.html %}
         </div>
     </div>
 </section>

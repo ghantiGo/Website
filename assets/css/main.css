@@ -1285,8 +1285,7 @@ ul {
     font-size: 1.1rem;
 }
 
-.waitlist-role,
-.waitlist-check {
+.waitlist-role {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -1299,69 +1298,21 @@ ul {
     cursor: pointer;
 }
 
-.waitlist-role:has(input:checked),
-.waitlist-check:has(input:checked) {
+.waitlist-role:has(input:checked) {
     border-color: var(--ink);
     box-shadow: inset 0 0 0 1px var(--ink);
     background: var(--paper-2);
 }
 
-.waitlist-role input,
-.waitlist-check input {
+.waitlist-role input {
     width: 24px;
     height: 24px;
     flex: none;
     accent-color: var(--brand-deep);
 }
 
-.waitlist-field,
-.waitlist-consent {
+.waitlist-field {
     margin-bottom: 20px;
-}
-
-.waitlist-choices {
-    min-width: 0;
-    margin-bottom: 20px;
-}
-
-.waitlist-choices[hidden] {
-    display: none;
-}
-
-.chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.chip-check {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 48px;
-    padding: 6px 16px;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.chip-check:has(input:checked) {
-    border-color: var(--ink);
-    box-shadow: inset 0 0 0 1px var(--ink);
-    background: var(--paper-2);
-}
-
-.chip-check input {
-    width: 20px;
-    height: 20px;
-    flex: none;
-    accent-color: var(--brand-deep);
-}
-
-.chip-check:has(input:focus-visible) {
-    outline: 3px solid var(--ink);
-    outline-offset: 2px;
 }
 
 .waitlist .phone-row {
@@ -1427,12 +1378,6 @@ ul {
     font-weight: 400;
 }
 
-.waitlist .optional {
-    font-size: 0.85rem;
-    font-weight: 400;
-    opacity: 0.8;
-}
-
 .field-hint {
     margin-top: 6px;
     font-size: 0.9rem;
@@ -1443,14 +1388,6 @@ ul {
     margin-top: 6px;
     color: #B3261E;
     font-weight: 700;
-}
-
-.waitlist-trap {
-    position: absolute;
-    left: -10000px;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
 }
 
 .waitlist-submit {

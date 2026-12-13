@@ -49,11 +49,11 @@ data_retention:
 
 # Policy dates — bumped when the substance changes.
 privacy_policy:
-  version: "2"
+  version: "3"
   effective_date: "2026-08-13"
-  last_updated: "2026-11-18"
+  last_updated: "2026-12-13"
 
 terms:
-  version: "2"
+  version: "3"
   effective_date: "2026-08-13"
-  last_updated: "2026-11-18"
+  last_updated: "2026-12-13"

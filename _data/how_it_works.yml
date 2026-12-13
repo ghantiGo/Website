@@ -53,7 +53,7 @@ apps:
     app: "GhantiGo Camp"
     verb: "Announce it."
     verb_hindi: "बताओ।"
-    note: "Running a camp? Join the waitlist as a camp organiser."
+    note: "Running a camp? The GhantiGo Camp app is coming soon."
     steps:
       - heading: "Pick the date and place"
         hindi: "तारीख और जगह"
