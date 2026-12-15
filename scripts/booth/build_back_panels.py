@@ -83,7 +83,7 @@ art = f'''
 <g font-family="{LATIN}" font-size="50" fill="{CREAM}">
   <text x="68" y="2075">{trades[0]}</text><text x="68" y="2140">{trades[1]}</text><text x="68" y="2205">{trades[2]}</text><text x="68" y="2270">{trades[3]}</text></g>
 <rect x="{CX - 150}" y="1945" width="300" height="300" rx="20" fill="#FFF"/>
-<text x="{CX}" y="2320" text-anchor="middle" font-family="{LATIN}" font-weight="700" font-size="64" fill="#FFF">www.ghantigo.com/app</text>
+<text x="{CX}" y="2320" text-anchor="middle" font-family="{LATIN}" font-weight="700" font-size="64" fill="#FFF">www.ghantigo.com/apps</text>
 '''
 
 def guides(x0):
