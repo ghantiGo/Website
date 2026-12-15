@@ -51,7 +51,7 @@ PHONE = f'''<rect x="6" y="10" width="200" height="400" rx="30" fill="#000" opac
 <g transform="translate(8 66)">{rows}</g>
 <text x="100" y="381" text-anchor="middle" font-family="{LATIN}" font-size="10" fill="#8A8374">Example</text>'''
 
-trades = ("Kulfi · Jhalmuri · Sabzi", "Ganne ka ras · Iron kadhai", "Knife sharpening · Mixer repair", "Cycle repair · Chair repair · Kalai")
+trades = ("Kulfi · Sabzi · Jhalmuri · Kalai", "Knife sharpening · Mixer repair", "LPG cylinder · Meter reader", "Water tanker · Soil-testing van", "Vet · Health · Aadhaar camps")
 CX = PW + PW / 2  # centre of panel B
 
 art = f'''
@@ -81,7 +81,7 @@ art = f'''
 <rect y="1900" width="{2 * PW}" height="{H - 1900}" fill="{GREEN}"/>
 <text x="68" y="1995" font-family="{LATIN}" font-size="40" letter-spacing="6" fill="{SUN}">EVERYONE WHO COMES BY</text>
 <g font-family="{LATIN}" font-size="50" fill="{CREAM}">
-  <text x="68" y="2075">{trades[0]}</text><text x="68" y="2140">{trades[1]}</text><text x="68" y="2205">{trades[2]}</text><text x="68" y="2270">{trades[3]}</text></g>
+  <text x="68" y="2050">{trades[0]}</text><text x="68" y="2112">{trades[1]}</text><text x="68" y="2174">{trades[2]}</text><text x="68" y="2236">{trades[3]}</text><text x="68" y="2298">{trades[4]}</text></g>
 <rect x="{CX - 150}" y="1945" width="300" height="300" rx="20" fill="#FFF"/>
 <text x="{CX}" y="2320" text-anchor="middle" font-family="{LATIN}" font-weight="700" font-size="64" fill="#FFF">www.ghantigo.com/apps</text>
 '''
