@@ -41,7 +41,23 @@ rural:
   label: "Next"
   title: "Villages, after Pune."
   hindi: "गाँव का टाइमटेबल"
+  lede: "In a village, the visits that matter most are the ones nobody announces. The person who is coming posts the day on GhantiGo, and the village sees it first. These are examples of how it works."
   items:
+    - title: "Water tanker"
+      text: "In drought-prone areas, nobody knows which day the tanker will come. The supplier posts the day and time, so families can plan their water and their work."
+
+    - title: "LPG cylinder"
+      text: "Know the cylinder delivery day before the van leaves, so someone is home to receive it."
+
+    - title: "Electricity meter reading"
+      text: "The reading day for your lane, posted for the month. Be home, and keep the meter reachable."
+
+    - title: "Soil testing van and drone sprayer"
+      text: "The van or the drone plans a village for one day. Farmers who need it join that visit, so one trip serves many fields."
+
+    - title: "Cooperative visits"
+      text: "Milk collection rounds and equipment hiring days, posted once so that every member sees them."
+
     - title: "Feriwale on cycle"
       text: "The bangle seller, the kalai wala who re-tins brass pots, the fish seller, the kulfi cycle. Know their day in your gaon."
 
