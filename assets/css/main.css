@@ -88,6 +88,7 @@ body {
     --ink: #1B1A17;
     --muted: #5E584E;
     --brand-text: #B23A20;
+    --dawn: #FFE3CF;
 }
 
 img {
@@ -451,6 +452,22 @@ ul {
 
 .hero-stage .phone {
     transform: rotate(4deg);
+}
+
+/* a cream edge, like a sticker, keeps the drawing clear on the coral sun and in dark mode */
+.hero-art {
+    height: auto;
+    filter: drop-shadow(3px 0 0 #FBF5EA) drop-shadow(-3px 0 0 #FBF5EA) drop-shadow(0 3px 0 #FBF5EA) drop-shadow(0 -3px 0 #FBF5EA);
+}
+
+.hero-art--narrow {
+    display: block;
+    width: min(100%, 440px);
+    margin-top: 20px;
+}
+
+.hero-art--wide {
+    display: none;
 }
 
 .phone {
@@ -1234,6 +1251,13 @@ ul {
     border-top: 1px solid var(--rule);
 }
 
+:where(.village-art) {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 16px;
+}
+
 .village-list h3 {
     font-size: clamp(1.3rem, 1.9vw, 1.7rem);
     font-weight: 700;
@@ -1533,6 +1557,19 @@ ul {
 
     .hero-grid {
         grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+
+    .hero-art--narrow {
+        display: none;
+    }
+
+    .hero-art--wide {
+        display: block;
+        position: relative;
+        z-index: 1;
+        width: min(100%, 410px);
+        margin-top: -4px;
+        transform: translateX(-10%);
     }
 
     .display {

@@ -15,6 +15,7 @@ layout: default
             <p class="chip" data-clock hidden><span class="chip-dot" aria-hidden="true"></span>{{ hero.clock_place }} · <time data-clock-time></time></p>
             <h1 class="display" lang="hi-Latn">{% for line in hero.headline_lines %}<span class="display-line">{{ line }}</span> {% endfor %}</h1>
             <p class="hero-deva" lang="hi" aria-hidden="true">{{ hero.headline_devanagari }}</p>
+            <img class="hero-art hero-art--narrow" src="{{ '/assets/images/scenes/lane.webp' | relative_url }}" alt="A seller with a handcart and a woman in a saree holding a basket of fruit" width="1400" height="728">
             <p class="hero-line">{{ hero.line }}</p>
             <p class="hero-support">{{ hero.support }}</p>
             <div class="hero-actions">
@@ -30,6 +31,7 @@ layout: default
         <div class="hero-stage">
             <span class="sun" aria-hidden="true"></span>
             {% include phone.html %}
+            <img class="hero-art hero-art--wide" src="{{ '/assets/images/scenes/lane.webp' | relative_url }}" alt="A seller with a handcart and a woman in a saree holding a basket of fruit" width="1400" height="728">
         </div>
     </div>
 </section>
@@ -205,6 +207,7 @@ layout: default
         <ul class="village-list">
             {% for item in who.rural.items %}
             <li class="reveal">
+                {% if item.art %}<img class="village-art" src="{{ item.art | relative_url }}" alt="{{ item.art_alt }}" width="830" height="520" loading="lazy">{% endif %}
                 <h3>{{ item.title }}</h3>
                 <p>{{ item.text }}</p>
             </li>

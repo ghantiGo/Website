@@ -44,12 +44,18 @@ rural:
   lede: "In a village, the visits that matter most are the ones nobody announces. The person who is coming posts the day on GhantiGo, and the village sees it first. These are examples of how it works."
   items:
     - title: "Water tanker"
+      art: "/assets/images/scenes/water-tanker.svg"
+      art_alt: "A man with an empty bucket wonders about the water tanker while a neighbour flags it for Tuesday 8 am"
       text: "In drought-prone areas, nobody knows which day the tanker will come. The supplier posts the day and time, so families can plan their water and their work."
 
     - title: "LPG cylinder"
+      art: "/assets/images/scenes/lpg-cylinder.svg"
+      art_alt: "A man with a cylinder wonders about delivery while a neighbour flags the gas van for Saturday"
       text: "Know the cylinder delivery day before the van leaves, so someone is home to receive it."
 
     - title: "Electricity meter reading"
+      art: "/assets/images/scenes/meter-reading.svg"
+      art_alt: "A man checks his phone for the meter reading day, the 12th, beside a house with a meter"
       text: "The reading day for your lane, posted for the month. Be home, and keep the meter reachable."
 
     - title: "Soil testing van and drone sprayer"
