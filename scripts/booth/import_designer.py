@@ -78,27 +78,35 @@ ROWS = (("Mon", "meter", "Electricity meter reading", "बिजली मीट
         ("Thu", "cylinder", "LPG cylinder van", "गैस सिलेंडर गाड़ी", "2 pm"),
         ("Fri", "drone", "Pesticide drone spray", "कीटनाशक ड्रोन छिड़काव", "7 am"),
         ("Sat", "tent", "Health &amp; Aadhaar camp", "स्वास्थ्य और आधार शिविर", "10 am"),
-        ("Sun", "paw", "Vet doctor visit", "पशु डॉक्टर का दौरा", "9 am"))
+        ("Sun", "paw", "Vet doctor visit", "पशु डॉक्टर का दौरा", "9 am"),
+        ("", "diya", "Bhajan kirtan", "भजन कीर्तन", "6 pm"))
 
 def paw(cx, cy):
     toes = "".join(f'<ellipse cx="{cx + x}" cy="{cy + y}" rx="8" ry="11" fill="{GREEN}"/>' for x, y in ((-25, -5), (-10, -22), (10, -22), (25, -5)))
     return toes + f'<path d="M{cx} {cy - 4}c14 0 25 18 25 27s-9 11-25 6c-16 5-25 3-25-6s11-27 25-27z" fill="{GREEN}"/>'
 
+def diya(cx, cy):
+    return (f'<path d="M{cx} {cy - 34}c16 18 16 34 0 34s-16-16 0-34z" fill="{CORAL}"/>'
+            f'<path d="M{cx - 34} {cy + 7}h68c-3 18-16 26-34 26s-31-8-34-26z" fill="{GREEN}"/>')
+
 def timetable():
     """Drawn over her week box, same place and size; her small flags and one-word rows are replaced."""
-    x, y, w, height, head = 58, 788, 834, 705, 82
+    x, y, w, height, head = 58, 788, 834, 705, 70
     row = (height - head) / len(ROWS)
     s = (f'<rect x="{x}" y="{y}" width="{w}" height="{height}" rx="24" fill="#FFF" stroke="#EADFC9" stroke-width="5"/>'
          f'<rect x="{x}" y="{y}" width="{w}" height="{head}" rx="24" fill="{GREEN}"/>'
          f'<rect x="{x}" y="{y + head - 24}" width="{w}" height="24" fill="{GREEN}"/>'
-         + label(x + 28, y + 57, "Timetable", 48, CREAM, "start") + hindi(x + w - 28, y + 58, "टाइमटेबल", 44, SUN, "end"))
+         + label(x + 28, y + 50, "Timetable", 46, CREAM, "start") + hindi(x + w - 28, y + 52, "टाइमटेबल", 42, SUN, "end"))
+    days = -1
     for i, (day, name, en, hi, time) in enumerate(ROWS):
         top = y + head + i * row
         mid = top + row / 2
-        if i % 2:  # every other day is shaded, so each English + Hindi pair reads as one row
+        days += bool(day)
+        together = i + 1 < len(ROWS) and not ROWS[i + 1][0]
+        if days % 2:  # every other day is shaded, so each English + Hindi pair reads as one row
             s += f'<rect x="{x + 10}" y="{top:.0f}" width="{w - 20}" height="{row:.0f}" rx="14" fill="#F3E9D2"/>'
-        s += (label(x + 24, mid + 14, day, 40, MUTED, "start") + (paw(x + 154, mid) if name == "paw" else icon(name, x + 154, mid, 66, GREEN, "#FFF"))
-              + label(x + 210, mid - 7, en, 36, INK, "start") + hindi(x + 210, mid + 29, hi, 31, GREEN, "start")
+        s += (label(x + 24, mid + 14 + (row / 2 if together else 0), day, 40, MUTED, "start") + (paw(x + 154, mid) if name == "paw" else diya(x + 154, mid) if name == "diya" else icon(name, x + 154, mid, 62, GREEN, "#FFF"))
+              + label(x + 210, mid - 5, en, 34, INK, "start") + hindi(x + 210, mid + 28, hi, 29, GREEN, "start")
               + f'<rect x="{x + w - 150}" y="{mid - 27:.0f}" width="128" height="54" rx="27" fill="{CORAL}"/>'
               + label(x + w - 86, mid + 12, time, 33, "#FFF"))
     return s

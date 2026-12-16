@@ -53,7 +53,7 @@ def phone(x, y, w, h):
     s = (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="6" fill="{INK}"/>'
          f'<rect x="{x + 2}" y="{y + 2}" width="{w - 4}" height="{h - 4}" rx="4.5" fill="#FFFDF8"/>'
          f'<rect x="{x + 2}" y="{y + 2}" width="{w - 4}" height="12" rx="4.5" fill="{CORAL}"/>'
-         f'<rect x="{x + 2}" y="{y + 8.5}" width="{w - 4}" height="5" fill="{CORAL}"/>'
+         f'<rect x="{x + 2}" y="{y + 8}" width="{w - 4}" height="5" fill="{CORAL}"/>'
          f'<rect x="{x + 6}" y="{y + 7}" width="19" height="3.4" rx="1.7" fill="#FFF"/>')
     for i, dot in enumerate(("#7BB661", "#FFC94A", CORAL, "#8E7CC3")):
         top = y + 16.5 + i * (h - 20) / 4
@@ -77,26 +77,31 @@ def crop(panel, x, y, w, h, at_x, at_y, width):
 WEEK = (("Mon", "meter", "Electricity meter reading", "10 am"), ("Tue", "tanker", "Drinking water tanker", "8 am"),
         ("Wed", "flask", "Soil testing van", "11 am"), ("Thu", "cylinder", "LPG cylinder van", "2 pm"),
         ("Fri", "drone", "Pesticide drone spray", "7 am"), ("Sat", "tent", "Health &amp; Aadhaar camp", "10 am"),
-        ("Sun", "diya", "Bhajan kirtan", "6 pm"))
+        ("Sun", "paw", "Vet doctor visit", "9 am"),
+        ("", "diya", "Bhajan kirtan", "6 pm"))
 
 def diya(cx, cy):
     return (f'<path d="M{cx} {cy - 4.6}c2.2 2.4 2.2 4.6 0 4.6s-2.2-2.2 0-4.6z" fill="{CORAL}"/>'
             f'<path d="M{cx - 4.6} {cy + .9}h9.2c-.4 2.4-2.2 3.6-4.6 3.6s-4.2-1.2-4.6-3.6z" fill="{GREEN}"/>')
 
+def paw(cx, cy):
+    toes = "".join(f'<ellipse cx="{cx + x}" cy="{cy + y}" rx="1" ry="1.35" fill="{GREEN}"/>' for x, y in ((-3.1, -.6), (-1.25, -2.7), (1.25, -2.7), (3.1, -.6)))
+    return toes + f'<path d="M{cx} {cy - .5}c1.7 0 3.1 2.2 3.1 3.3s-1.1 1.4-3.1.7c-2 .7-3.1.4-3.1-.7s1.4-3.3 3.1-3.3z" fill="{GREEN}"/>'
+
 def week(x, y, w):
-    head, row = 12, 10.6
+    head, row = 11, 9.5
     height = head + row * len(WEEK)
     s = (f'<rect x="{x}" y="{y}" width="{w}" height="{height}" rx="3" fill="#FFF"/>'
          f'<rect x="{x}" y="{y}" width="{w}" height="{head}" rx="3" fill="{GREEN}"/>'
          f'<rect x="{x}" y="{y + head - 3}" width="{w}" height="3" fill="{GREEN}"/>')
-    s += (label(x + 5, y + 8.3, "Timetable", 6.4, "#FFF", "start")
-          + f'<text x="{x + w - 5}" y="{y + 8.5}" text-anchor="end" font-family="{DEVA}" font-weight="700" font-size="5.2" fill="{SUN}">टाइमटेबल</text>')
+    s += (label(x + 5, y + 7.7, "Timetable", 6.4, "#FFF", "start")
+          + f'<text x="{x + w - 5}" y="{y + 8}" text-anchor="end" font-family="{DEVA}" font-weight="700" font-size="5.2" fill="{SUN}">टाइमटेबल</text>')
     for i, (day, name, what, time) in enumerate(WEEK):
         top = y + head + i * row
         mid = top + row / 2
-        if i:
+        if day and i:
             s += f'<rect x="{x + 4}" y="{top}" width="{w - 8}" height=".3" fill="#EADFC9"/>'
-        s += (label(x + 5, mid + 2, day, 5.4, MUTED, "start") + (diya(x + 23, mid) if name == "diya" else icon(name, x + 23, mid, 8.2, GREEN, "#FFF"))
+        s += (label(x + 5, mid + 2 + (row / 2 if i + 1 < len(WEEK) and not WEEK[i + 1][0] else 0), day, 5.4, MUTED, "start") + (diya(x + 23, mid) if name == "diya" else paw(x + 23, mid) if name == "paw" else icon(name, x + 23, mid, 7.8, GREEN, "#FFF"))
               + label(x + 33, mid + 2.2, what, 6.3, INK, "start")
               + f'<rect x="{x + w - 25}" y="{mid - 4}" width="21" height="8" rx="4" fill="{CORAL}"/>'
               + label(x + w - 14.5, mid + 1.8, time, 5, "#FFF"))
@@ -107,9 +112,9 @@ def back():
     for panel, x, name, hi in (("F", 9, "Urban", "शहर"), ("G", 79, "Rural", "गाँव")):
         top = 1290 if panel == "F" else 70
         s += crop(panel, 60, top, 830, 521, x, 22, 66)
-        s += (label(x + 32, 71, name, 6.4, GREEN, "end")
-              + f'<text x="{x + 35}" y="71" font-family="{DEVA}" font-weight="700" font-size="6" fill="{GREEN}">{hi}</text>')
-    s += week(9, 75, 136)
+        s += (label(x + 32, 69.8, name, 6.4, GREEN, "end")
+              + f'<text x="{x + 35}" y="69.8" font-family="{DEVA}" font-weight="700" font-size="6" fill="{GREEN}">{hi}</text>')
+    s += week(9, 73.5, 136)
     s += qr(10, 169, 38)
     s += (label(54, 178, "www.ghantigo.com/apps", 7, "#FFF", "start")
           + label(54, 189, "Sandesh Soni, Founder", 5, CREAM, "start")
