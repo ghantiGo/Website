@@ -201,6 +201,7 @@ layout: default
     <div class="wrap">
         <p class="label"><span>06</span>{{ who.rural.label }}</p>
         <h2 class="title reveal">{{ who.rural.title }} <span class="title-hindi" lang="hi">{{ who.rural.hindi }}</span></h2>
+        {% if who.rural.lede %}<p class="lede reveal">{{ who.rural.lede }}</p>{% endif %}
         <ul class="village-list">
             {% for item in who.rural.items %}
             <li class="reveal">
