@@ -2,6 +2,7 @@
 1 unit = 1 mm. Art is drawn once on a 1900 x 2410 canvas and cut at x=950, so the
 background flows across the join. Text stays 60 mm clear of every panel edge.
 GUIDES=1 adds safe-zone guides (separate *-guides.svg files)."""
+import base64
 import os
 
 PW, H = 950, 2410
@@ -51,24 +52,31 @@ PHONE = f'''<rect x="6" y="10" width="200" height="400" rx="30" fill="#000" opac
 <g transform="translate(8 66)">{rows}</g>
 <text x="100" y="381" text-anchor="middle" font-family="{LATIN}" font-size="10" fill="#8A8374">Example</text>'''
 
-trades = ("Kulfi · Sabzi · Jhalmuri · Kalai", "Knife sharpening · Mixer repair", "LPG cylinder · Meter reader", "Water tanker · Soil-testing van", "Vet · Health · Aadhaar camps")
 CX = PW + PW / 2  # centre of panel B
+
+# ---- panel A scene: the illustrator's drawing, used as drawn, timetable phone masked out ----
+ART = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "booth", "art", "panel-A-illustration.png")
+
+def scene():
+    with open(ART, "rb") as f:
+        data = base64.b64encode(f.read()).decode()
+    w, h = 830, 830 * 870 / 1668
+    return f'<image href="data:image/png;base64,{data}" x="60" y="{1840 - h:.0f}" width="{w}" height="{h:.0f}"/>'
 
 art = f'''
 <rect width="{2 * PW}" height="{H}" fill="{PAPER}"/>
-<circle cx="-40" cy="1500" r="380" fill="{CREAM}"/>
 <circle cx="{CX - 45}" cy="650" r="420" fill="{SUN}"/>
 
 <!-- Panel A: content hugs the join so A + B read as one centred cluster; headline centre = phone centre (y 650) -->
+<g transform="translate(0 150)">
 <g transform="translate(380 200) scale(.125)">{PIN}</g>
 <text x="525" y="305" font-family="{LATIN}" font-weight="700" font-size="92" fill="{GREEN}">GhantiGo<tspan font-size="42" dy="-40" font-weight="400">™</tspan></text>
 <g font-family="{LATIN}" font-weight="700" font-size="190" letter-spacing="-2">
   <text x="{PW - 60}" y="610" text-anchor="end" fill="{INK}">Mohalle ka</text>
   <text x="{PW - 60}" y="825" text-anchor="end" fill="{CORAL}">timetable.</text></g>
 <text x="{PW - 60}" y="950" text-anchor="end" font-family="{DEVA}" font-weight="700" font-size="88" fill="{GREEN}">मोहल्ले का टाइमटेबल</text>
-<g font-family="{LATIN}" font-size="62" fill="#3A3730">
-  <text x="{PW - 60}" y="1090" text-anchor="end">Know who's coming to your lane,</text>
-  <text x="{PW - 60}" y="1165" text-anchor="end">before they've come and gone.</text></g>
+</g>
+{scene()}
 
 <!-- Panel B: phone + sun are the headline; features in a 2 x 2 grid -->
 <g transform="translate({CX - 45} 650) rotate(5) scale(2.2) translate(-100 -200)">{PHONE}</g>
@@ -79,9 +87,9 @@ art = f'''
 
 <!-- Band (lower wall, may sit behind the counter) -->
 <rect y="1900" width="{2 * PW}" height="{H - 1900}" fill="{GREEN}"/>
-<text x="68" y="1995" font-family="{LATIN}" font-size="40" letter-spacing="6" fill="{SUN}">EVERYONE WHO COMES BY</text>
-<g font-family="{LATIN}" font-size="50" fill="{CREAM}">
-  <text x="68" y="2050">{trades[0]}</text><text x="68" y="2112">{trades[1]}</text><text x="68" y="2174">{trades[2]}</text><text x="68" y="2236">{trades[3]}</text><text x="68" y="2298">{trades[4]}</text></g>
+<g font-family="{LATIN}" font-weight="700" font-size="60" text-anchor="middle">
+  <text x="{PW / 2}" y="2110" fill="{CREAM}">Know who's coming to your lane,</text>
+  <text x="{PW / 2}" y="2200" fill="{SUN}">before they've come and gone.</text></g>
 <rect x="{CX - 150}" y="1945" width="300" height="300" rx="20" fill="#FFF"/>
 <text x="{CX}" y="2320" text-anchor="middle" font-family="{LATIN}" font-weight="700" font-size="64" fill="#FFF">www.ghantigo.com/apps</text>
 '''
