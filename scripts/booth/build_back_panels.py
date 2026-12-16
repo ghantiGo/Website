@@ -65,9 +65,9 @@ def scene():
 
 art = f'''
 <rect width="{2 * PW}" height="{H}" fill="{PAPER}"/>
-<circle cx="{CX - 45}" cy="650" r="420" fill="{SUN}"/>
+<circle cx="{CX - 45}" cy="850" r="420" fill="{SUN}"/>
 
-<!-- Panel A: content hugs the join so A + B read as one centred cluster; headline centre = phone centre (y 650) -->
+<!-- Panel A: content hugs the join so A + B read as one centred cluster; phone on B spans from the logo to below the headline -->
 <g transform="translate(0 150)">
 <g transform="translate(380 200) scale(.125)">{PIN}</g>
 <text x="525" y="305" font-family="{LATIN}" font-weight="700" font-size="92" fill="{GREEN}">GhantiGo<tspan font-size="42" dy="-40" font-weight="400">™</tspan></text>
@@ -78,12 +78,12 @@ art = f'''
 </g>
 {scene()}
 
-<!-- Panel B: phone + sun are the headline; features in a 2 x 2 grid -->
-<g transform="translate({CX - 45} 650) rotate(5) scale(2.2) translate(-100 -200)">{PHONE}</g>
-{icon_cell(PW + 80, 1235, "pin", "Last seen", "when · where")}
-{icon_cell(PW + 500, 1235, "camera", "See it.", "photos")}
-{icon_cell(PW + 80, 1405, "mic", "Hear it.", "voice note")}
-{icon_cell(PW + 500, 1405, "shield", "Verified", "sellers")}
+<!-- Panel B: phone top lines up with A's logo, features end level with A's cart -->
+<g transform="translate({CX - 45} 850) rotate(5) scale(2.42) translate(-100 -200)">{PHONE}</g>
+{icon_cell(PW + 80, 1560, "pin", "Last seen", "when · where")}
+{icon_cell(PW + 500, 1560, "camera", "See it.", "photos")}
+{icon_cell(PW + 80, 1750, "mic", "Hear it.", "voice note")}
+{icon_cell(PW + 500, 1750, "shield", "Verified", "sellers")}
 
 <!-- Band (lower wall, may sit behind the counter) -->
 <rect y="1900" width="{2 * PW}" height="{H - 1900}" fill="{GREEN}"/>

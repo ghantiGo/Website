@@ -11,7 +11,7 @@ TOP_HALF, BASE_HALF = 170, 415
 # top to bottom: where, the problem, Hindi, fill, text colour
 LEVELS = (("Towers", "The call can't reach up", "आवाज़ ऊपर नहीं पहुँचती", "#E97A5F", "#FFF"),
           ("Societies", "The gate stops the call", "गेट पर रुक जाती है आवाज़", CORAL, "#FFF"),
-          ("Mohallas", "Did I just miss him?", "क्या वो निकल गया?", "#27604A", CREAM),
+          ("Towns", "Did I just miss him?", "क्या वो निकल गया?", "#27604A", CREAM),
           ("Villages", "Which day is the tanker?", "टैंकर किस दिन आएगा?", GREEN, CREAM))
 
 def pyramid():

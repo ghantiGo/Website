@@ -24,7 +24,8 @@ def photo(i, name, x, y, w, h, tag, **kw):
 def founder_band():
     """The number is deliberately spelt partly in words, so a photo of the panel cannot be machine-read into a phone number."""
     return (f'<rect y="{HORIZON}" width="{W}" height="{H - HORIZON}" fill="{GREEN}"/>'
-            + label(W / 2, 2110, "Sandesh Soni, Founder", 86, CREAM) + label(W / 2, 2250, "927 one two three 72 73", 80, SUN))
+            + label(W / 2, 2070, "Sandesh Soni, Founder", 86, CREAM) + label(W / 2, 2200, "927 one two three 72 73", 80, SUN)
+            + label(W / 2, 2305, "hello@sandeshsoni.com", 58, CREAM, weight=500))
 
 def panel_E():
     head = (label(60, 390, "They already come", 100, INK, "start") + label(60, 505, "to your lane.", 100, CORAL, "start")

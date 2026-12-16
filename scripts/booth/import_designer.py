@@ -71,17 +71,40 @@ def caption_cards(root, town, texts):
                    for (top, bottom, dy), (en, hi) in zip(CARDS, texts))
     root.append(art(body + hindi(W / 2, 2320, town, 80, CREAM)))
 
-ROWS = ((840, "Meter", "मीटर"), (940, "Water", "पानी"), (1040, "Soil test", "मिट्टी जाँच"), (1140, "LPG", "गैस"),
-        (1240, "Drone", "ड्रोन"), (1340, "Camp", "शिविर"), (1440, "Milk", "दूध"))
+# day, icon, full name in both languages, time: the table has to be understood without anyone explaining it
+ROWS = (("Mon", "meter", "Electricity meter reading", "बिजली मीटर रीडिंग", "10 am"),
+        ("Tue", "tanker", "Drinking water tanker", "पीने के पानी का टैंकर", "8 am"),
+        ("Wed", "flask", "Soil testing van", "मिट्टी जाँच वैन", "11 am"),
+        ("Thu", "cylinder", "LPG cylinder van", "गैस सिलेंडर गाड़ी", "2 pm"),
+        ("Fri", "drone", "Pesticide drone spray", "कीटनाशक ड्रोन छिड़काव", "7 am"),
+        ("Sat", "tent", "Health &amp; Aadhaar camp", "स्वास्थ्य और आधार शिविर", "10 am"),
+        ("Sun", "paw", "Vet doctor visit", "पशु डॉक्टर का दौरा", "9 am"))
+
+def paw(cx, cy):
+    toes = "".join(f'<ellipse cx="{cx + x}" cy="{cy + y}" rx="8" ry="11" fill="{GREEN}"/>' for x, y in ((-25, -5), (-10, -22), (10, -22), (25, -5)))
+    return toes + f'<path d="M{cx} {cy - 4}c14 0 25 18 25 27s-9 11-25 6c-16 5-25 3-25-6s11-27 25-27z" fill="{GREEN}"/>'
+
+def timetable():
+    """Drawn over her week box, same place and size; her small flags and one-word rows are replaced."""
+    x, y, w, height, head = 58, 788, 834, 705, 82
+    row = (height - head) / len(ROWS)
+    s = (f'<rect x="{x}" y="{y}" width="{w}" height="{height}" rx="24" fill="#FFF" stroke="#EADFC9" stroke-width="5"/>'
+         f'<rect x="{x}" y="{y}" width="{w}" height="{head}" rx="24" fill="{GREEN}"/>'
+         f'<rect x="{x}" y="{y + head - 24}" width="{w}" height="24" fill="{GREEN}"/>'
+         + label(x + 28, y + 57, "Timetable", 48, CREAM, "start") + hindi(x + w - 28, y + 58, "टाइमटेबल", 44, SUN, "end"))
+    for i, (day, name, en, hi, time) in enumerate(ROWS):
+        top = y + head + i * row
+        mid = top + row / 2
+        if i % 2:  # every other day is shaded, so each English + Hindi pair reads as one row
+            s += f'<rect x="{x + 10}" y="{top:.0f}" width="{w - 20}" height="{row:.0f}" rx="14" fill="#F3E9D2"/>'
+        s += (label(x + 24, mid + 14, day, 40, MUTED, "start") + (paw(x + 154, mid) if name == "paw" else icon(name, x + 154, mid, 66, GREEN, "#FFF"))
+              + label(x + 210, mid - 7, en, 36, INK, "start") + hindi(x + 210, mid + 29, hi, 31, GREEN, "start")
+              + f'<rect x="{x + w - 150}" y="{mid - 27:.0f}" width="128" height="54" rx="27" fill="{CORAL}"/>'
+              + label(x + w - 86, mid + 12, time, 33, "#FFF"))
+    return s
 
 def caption_h(root):
-    for child in list(root):  # the flags in the timetable step right to make room for the row names
-        if child.get("class") in ("st13", "st14"):
-            child.set("transform", f"translate({78 * UNIT:.1f} 0)")
-    body = ""
-    for cy, en, hi in ROWS:
-        x = 450 if en == "Camp" else 362  # the camp row has two icons
-        body += label(x, cy - 2, en, 32, INK, "start") + hindi(x, cy + 34, hi, 28, GREEN, "start")
+    body = timetable()
     for y, en, hi in ((730, "They post the day", "वे दिन बताते हैं"), (1595, "The village joins", "गाँव जुड़ता है")):
         body += label(425, y, en, 42, INK, "end") + hindi(525, y, hi, 40, GREEN, "start")
     root.append(art(body))
