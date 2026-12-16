@@ -121,3 +121,11 @@ def card(i, y, body, ground=True):
 def band_title(title=None, size=140):
     s = f'<rect y="{HORIZON}" width="{W}" height="{H - HORIZON}" fill="{GREEN}"/>'
     return s + (label(W / 2, 2205, title, size, CREAM) if title else icon("pin", W / 2, 2110, 170, CORAL, "#FFF"))
+
+
+TRADES = ("Kulfi · Sabzi · Jhalmuri · Kalai", "Knife sharpening · Mixer repair", "LPG cylinder · Meter reader", "Water tanker · Soil-testing van", "Vet · Health · Aadhaar camps")
+
+def trades_band():
+    s = f'<rect y="{HORIZON}" width="{W}" height="{H - HORIZON}" fill="{GREEN}"/>'
+    s += f'<text x="{W / 2}" y="1995" text-anchor="middle" font-family="{LATIN}" font-weight="700" font-size="42" letter-spacing="6" fill="{SUN}">EVERYONE WHO COMES BY</text>'
+    return s + "".join(label(W / 2, 2068 + i * 66, t, 54, CREAM, weight=500) for i, t in enumerate(TRADES))

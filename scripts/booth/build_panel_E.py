@@ -21,12 +21,10 @@ def photo(i, name, x, y, w, h, tag, **kw):
             f'<rect x="{x + 24}" y="{y + h - 84}" width="{chip_w}" height="60" rx="30" fill="{CORAL}"/>'
             f'<text x="{x + 24 + chip_w / 2}" y="{y + h - 41}" text-anchor="middle" font-family="{LATIN}" font-weight="700" font-size="38" fill="#FFF">{tag}</text>')
 
-TRADES = ("Kulfi · Sabzi · Jhalmuri · Kalai", "Knife sharpening · Mixer repair", "LPG cylinder · Meter reader", "Water tanker · Soil-testing van", "Vet · Health · Aadhaar camps")
-
-def trades_band():
-    s = f'<rect y="{HORIZON}" width="{W}" height="{H - HORIZON}" fill="{GREEN}"/>'
-    s += f'<text x="{W / 2}" y="1995" text-anchor="middle" font-family="{LATIN}" font-weight="700" font-size="42" letter-spacing="6" fill="{SUN}">EVERYONE WHO COMES BY</text>'
-    return s + "".join(label(W / 2, 2068 + i * 66, t, 54, CREAM, weight=500) for i, t in enumerate(TRADES))
+def founder_band():
+    """The number is deliberately spelt partly in words, so a photo of the panel cannot be machine-read into a phone number."""
+    return (f'<rect y="{HORIZON}" width="{W}" height="{H - HORIZON}" fill="{GREEN}"/>'
+            + label(W / 2, 2110, "Sandesh Soni, Founder", 86, CREAM) + label(W / 2, 2250, "927 one two three 72 73", 80, SUN))
 
 def panel_E():
     head = (label(60, 390, "They already come", 100, INK, "start") + label(60, 505, "to your lane.", 100, CORAL, "start")
@@ -35,7 +33,7 @@ def panel_E():
           + photo(2, "knife-sharpner.webp", 60, 1215, 390, 520, "Knife sharpening")
           + photo(3, "iron-utensils.webp", 490, 1215, 400, 400, "Iron utensils", crop="360x360+190+50", lift=True))
     return (f'<rect width="{W}" height="{H}" fill="{PAPER}"/>' + head + ph
-            + icon("pin", 150, 950, 150, CORAL, "#FFF") + trades_band())
+            + icon("pin", 150, 950, 150, CORAL, "#FFF") + founder_band())
 
 art = panel_E()
 root = os.path.join(ROOT, "booth")
