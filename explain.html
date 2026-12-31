@@ -142,6 +142,12 @@ scripts:
             {% endfor %}
         </dl>
         {% endif %}
+        <p class="pitch-text">{{ pitch.stage.research.label }}</p>
+        <dl class="pitch-figures pitch-figures--research">
+            {% for figure in pitch.stage.research.figures %}
+            <div><dt>{{ figure.name }}</dt><dd>{{ figure.value }}</dd></div>
+            {% endfor %}
+        </dl>
         <ul class="pitch-plans">
             {% for point in pitch.stage.points %}
             <li style="--i: {{ forloop.index0 }}"{% if point.done %} class="is-done"{% endif %}>
@@ -170,6 +176,21 @@ scripts:
             <figcaption>{{ pitch.growth.note }}</figcaption>
         </figure>
         {% include pitch/film.html film=pitch.growth.film %}
+    </div>
+</section>
+
+<section class="pitch-slide scope scope--paper" data-slide>
+    <div class="wrap">
+        <p class="label">{{ pitch.team.label }}</p>
+        <h2 class="pitch-title">{{ pitch.team.title }}</h2>
+        <ul class="pitch-plans">
+            {% for card in pitch.team.cards %}
+            <li style="--i: {{ forloop.index0 }}"{% if forloop.first %} class="is-done"{% endif %}>
+                <h3>{{ card.title }}</h3>
+                <p>{{ card.text }}</p>
+            </li>
+            {% endfor %}
+        </ul>
     </div>
 </section>
 

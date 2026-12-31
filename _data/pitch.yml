@@ -78,6 +78,11 @@ stage:
   title: "In pilot, in Pune."
   # Pilot results. Add only counted figures, e.g. {value: "42", name: "sellers signed up"}. While empty, nothing is shown.
   figures: []
+  research:
+    label: "Before we built it: our 2025 survey"
+    figures:
+      - {value: "50", name: "vendors surveyed"}
+      - {value: "300", name: "customers surveyed"}
   points:
     - {title: "GhantiGo Partner", text: "The seller's app. On Google Play.", done: true}
     - {title: "GhantiGo", text: "The resident's app. Built, coming to Google Play."}
@@ -95,6 +100,17 @@ growth:
     - {name: "Villages", text: "Which day is the tanker?"}
   note: "Illustration, not to scale."
   film: {file: "vet", caption: "The vet's Wednesday visit. A concept for after Pune.", alt: "Puppet film: a vet plans a Wednesday visit to Gangapur and four families share one trip."}
+
+team:
+  label: "Who we are"
+  title: "A Pune startup, incubated at STPI."
+  cards:
+    - title: "Sandesh Soni, Founder"
+      text: "12+ years providing IT services to global startups. Expertise in building messaging platforms."
+    - title: "STPI Apiary, Delhi"
+      text: "Our incubator."
+    - title: "Visible Chain Technologies"
+      text: "The private limited company behind GhantiGo, based in Pune."
 
 ask:
   label: "Our ask"
