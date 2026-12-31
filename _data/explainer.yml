@@ -23,7 +23,7 @@ panels:
 
 watch:
   label: "Watch it step by step"
-  href: "/explain/"
+  href: "/explain/stories/"
 
 more:
   label: "See how each app works"

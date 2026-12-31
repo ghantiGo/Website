@@ -1,0 +1,7 @@
+{%- assign film = include.film -%}
+<figure class="pitch-film{% if film.wide %} pitch-film--wide{% endif %}">
+    <video controls playsinline preload="none" width="{% if film.wide %}1280{% else %}720{% endif %}" height="{% if film.wide %}720{% else %}1280{% endif %}" poster="{{ '/assets/images/pitch/' | append: film.file | append: '.webp' | relative_url }}" src="{{ '/assets/video/' | append: film.file | append: '.mp4' | relative_url }}" aria-label="{{ film.alt }}"></video>
+    {%- if film.caption %}
+    <figcaption>{{ film.caption }}</figcaption>
+    {%- endif %}
+</figure>

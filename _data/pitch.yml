@@ -1,0 +1,108 @@
+# /explain/ is the pitch. Every word on the slides is here; the drawings are in _includes/pitch/.
+# Plan prices come from _data/plans.yml, never from this file.
+
+present: "Present"
+exit: "Exit"
+download: "Download the deck (PDF)"
+deck: "/assets/documents/ghantigo-pitch.pdf"
+previous: "Previous slide"
+next: "Next slide"
+
+cover:
+  line: "Know who's coming to your lane, before they've come and gone."
+  support: "GhantiGo helps street sellers reach more customers on the same round."
+  place: "Pune, India"
+
+problem:
+  label: "The problem"
+  title: "The bell was built for the ground floor."
+  alt: "A cart rings its bell beside a five-storey building. The sound reaches the lower floors and fades before the top ones."
+  sides:
+    - who: "The seller"
+      text: "Goes round without knowing who wants him. Towers, gates and traffic swallow his call."
+    - who: "The resident"
+      text: "Hears the kulfi bell from the fifth floor. By the time they are down, he has gone."
+
+lane:
+  label: "The idea, in 29 seconds"
+  title: "Same lane. Now they're waiting."
+  text: "One seller, one lane, before and after a timetable."
+  film: {file: "lane", alt: "Film: a vegetable seller rings and nobody comes. He plans his stops, neighbours join, and the next day they are waiting at the gate."}
+
+solution:
+  label: "How it works"
+  title: "Two phones. One timetable."
+  film: {file: "apps", wide: true, alt: "Film: the seller's phone and the resident's phone side by side. The seller goes online, the resident sees the stops and invites him, and a new stop is added."}
+  steps:
+    - {title: "He plans.", text: "The seller marks stops and times with a few taps."}
+    - {title: "They see.", text: "Residents see who is coming, when, and where he was last seen."}
+    - {title: "They ask.", text: "Neighbours ask him to stop at their society."}
+
+product:
+  label: "The product"
+  title: "A day's plan, without typing."
+  text: "Real screens from GhantiGo Partner, the seller's app."
+  screens:
+    - {image: "screen-1", caption: "Photograph the goods", alt: "Camera screen with a crate of tomatoes"}
+    - {image: "screen-2", caption: "Tap the stops", alt: "Map of Keshav Nagar in Pune with three stops joined by a line"}
+    - {image: "screen-3", caption: "Pick the times", alt: "Time choices for the stop at Renuka Mata mandir"}
+    - {image: "screen-4", caption: "Go online", alt: "Home screen with stops, times and the words You're online"}
+
+residents:
+  label: "Why residents open it"
+  title: "Go down at the right time."
+  films:
+    - {file: "last-seen", caption: "See where he was last seen", alt: "Film: a child on the fifth floor sees where the kulfi seller was last seen and reaches the gate in time."}
+    - {file: "ask-to-stop", caption: "Ask him to stop", alt: "Film: a resident asks the sugarcane juice seller to stop. Nine neighbours ask too, and he turns in."}
+
+difference:
+  label: "Where we fit"
+  title: "Quick commerce ki race mein ab feriwale bhi daudenge."
+  text: "Quick commerce replaces the street seller. We bring customers to him."
+  alt: "Shops have listings and marketplaces, and quick commerce has tracking. The street seller has had only luck. GhantiGo gives him discovery and a last-seen place."
+  rows:
+    - {name: "Quick commerce", gap: "Sells from its own stores. The street seller is left out."}
+    - {name: "Society WhatsApp groups", gap: "Messages scroll away. No dates, no places."}
+    - {name: "Shop listings", gap: "Made for a fixed address. He has none."}
+
+business:
+  label: "Business model"
+  title: "He keeps every rupee he sells."
+  text: "Sellers pay a monthly plan. No commission. Free for residents."
+  per_month: "a month"
+  distance: "Up to %d km a month"
+  plan_ahead: {free: "Plan today", go: "Plan today and tomorrow", super: "Plan a week ahead"}
+
+stage:
+  label: "Where we are"
+  title: "In pilot, in Pune."
+  # Pilot results. Add only counted figures, e.g. {value: "42", name: "sellers signed up"}. While empty, nothing is shown.
+  figures: []
+  points:
+    - {title: "GhantiGo Partner", text: "The seller's app. On Google Play.", done: true}
+    - {title: "GhantiGo", text: "The resident's app. Built, coming to Google Play."}
+    - {title: "GhantiGo Camp", text: "For health, Aadhaar and other camps. Built, coming to Google Play."}
+
+growth:
+  label: "What comes next"
+  title: "Societies first. Then towns and villages."
+  text: "We start in Pune. After Pune, the same timetable can carry the vet, the water tanker and the soil-testing van."
+  alt: "Four layers build upwards: villages at the wide base, then towns, societies and towers."
+  layers:
+    - {name: "Towers", text: "The call can't reach up"}
+    - {name: "Societies", text: "The gate stops the call"}
+    - {name: "Towns", text: "Did I just miss him?"}
+    - {name: "Villages", text: "Which day is the tanker?"}
+  note: "Illustration, not to scale."
+  film: {file: "vet", caption: "The vet's Wednesday visit. A concept for after Pune.", alt: "Puppet film: a vet plans a Wednesday visit to Gangapur and four families share one trip."}
+
+ask:
+  label: "Our ask"
+  title: "Open 3 to 5 Pune societies with us."
+  text: "We would like to meet a township developer, a housing-society federation or a property-management company."
+  gives:
+    - {who: "You", text: "Introduce us to the society committees and share the app with residents."}
+    - {who: "We", text: "Bring the sellers on board, run the platform and report the results."}
+  founder: "Sandesh Soni"
+  role: "Founder"
+  more: "See each story step by step"

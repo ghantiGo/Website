@@ -1,0 +1,98 @@
+---
+layout: default
+title: "GhantiGo, step by step"
+description: "GhantiGo in short looping stories: how sellers plan their day, and how rural providers plan their visits and towns after Pune."
+permalink: /explain/stories/
+styles:
+  - /assets/css/explain.css
+scripts:
+  - /assets/js/vendor/gsap.min.js
+  - /assets/js/explain.js
+---
+{%- assign explain = site.data.explain -%}
+{%- assign ui = explain.ui.en -%}
+{% include explain_icons.html %}
+<section class="explain" data-explain>
+    <div class="wrap">
+        <nav class="crumbs-page" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">GhantiGo</a> &rsaquo; <a href="{{ '/explain/' | relative_url }}">Explain</a> &rsaquo; <span>Step by step</span></nav>
+        <header class="explain-head">
+            <h1 class="explain-title" data-ui="heading">{{ ui.heading }}</h1>
+            <div class="explain-settings" data-explain-controls hidden>
+                <div class="explain-mode" role="group" aria-label="{{ ui.mode }}" data-ui-label="mode">
+                    <button type="button" class="explain-seg" data-mode="auto" aria-pressed="true" data-ui="auto">{{ ui.auto }}</button>
+                    <button type="button" class="explain-seg" data-mode="manual" aria-pressed="false" data-ui="manual">{{ ui.manual }}</button>
+                </div>
+                <label class="explain-lang">
+                    <span data-ui="language">{{ ui.language }}</span>
+                    <select data-explain-lang>
+                        {% for language in explain.languages %}
+                        <option value="{{ language.code }}" lang="{{ language.code }}">{{ language.name }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+            </div>
+        </header>
+
+        <figure class="explain-opening">
+            <div class="explain-stage">{% include explain_opening.html alt=explain.opening_alt %}</div>
+            <figcaption class="explain-tagline">
+                {%- for language in explain.languages -%}
+                <span lang="{{ language.code }}" data-lang="{{ language.code }}"{% unless language.code == "en" %} hidden{% endunless %}>{{ explain.tagline[language.code] | default: explain.tagline.en }}</span>
+                {%- endfor -%}
+            </figcaption>
+        </figure>
+    </div>
+    <script type="application/json" data-explain-ui>{{ explain.ui | jsonify }}</script>
+</section>
+{% for key in explain.loops %}
+{%- assign loop = explain[key] -%}
+{%- capture stage %}explain_{{ key }}.html{% endcapture -%}
+<section class="explain-story" data-explain-story="{{ key }}" data-orientation="{{ loop.orientation | default: 'horizontal' }}" data-layout="{{ loop.layout | default: 'default' }}">
+{%- if site.data.stories[key] %}
+    <script type="application/json" data-story-file>{{ site.data.stories[key] | jsonify }}</script>
+{%- endif %}
+    <div class="wrap">
+        {%- capture head %}
+        <h2 class="explain-story-title">
+            {%- for language in explain.languages -%}
+            <span lang="{{ language.code }}" data-lang="{{ language.code }}"{% unless language.code == "en" %} hidden{% endunless %}>{{ loop.title[language.code] | default: loop.title.en }}</span>
+            {%- endfor -%}
+        </h2>
+        {% if loop.tag %}
+        <p class="explain-story-tag">
+            {%- for language in explain.languages -%}
+            <span lang="{{ language.code }}" data-lang="{{ language.code }}"{% unless language.code == "en" %} hidden{% endunless %}>{{ loop.tag[language.code] | default: loop.tag.en }}</span>
+            {%- endfor -%}
+        </p>
+        {% endif %}
+        {%- endcapture %}
+        {%- if loop.layout == 'stacked' %}<div class="explain-story-head">{{ head }}</div>{% endif %}
+        <div class="explain-frame">
+        {%- unless loop.layout == 'stacked' %}{{ head }}{% endunless %}
+        <div class="explain-stage">{% include {{ stage }} alt=loop.alt %}</div>
+        <p class="explain-count explain-story-count" aria-hidden="true" data-story-count hidden></p>
+        <ol class="explain-steps">
+            {% assign steps = site.data.stories[key].captions | default: loop.steps %}
+            {% for step in steps %}
+            <li class="explain-step" data-step="{{ forloop.index0 }}">
+                {%- for language in explain.languages -%}
+                <span lang="{{ language.code }}" data-lang="{{ language.code }}"{% unless language.code == "en" %} hidden{% endunless %}>{{ step[language.code] | default: step.en }}</span>
+                {%- endfor -%}
+            </li>
+            {% endfor %}
+        </ol>
+        </div>
+        <div class="explain-nav explain-story-nav">
+            <button type="button" class="explain-btn" data-story-prev aria-label="{{ ui.previous }}">{% include path_icon.html name="arrow" size=22 %}</button>
+            <button type="button" class="explain-btn" data-story-next aria-label="{{ ui.next }}">{% include path_icon.html name="arrow" size=22 %}</button>
+            <button type="button" class="explain-play" data-story-play hidden>{{ ui.pause }}</button>
+        </div>
+        {%- if site.data.stories[key].captions and site.data.stories[key].slide_seconds %}
+        <div class="explain-captions">
+            <select class="explain-captions-lang" data-caption-lang aria-label="Caption language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option><option value="te">తెలుగు</option></select>
+            <button type="button" class="explain-captions-get" data-caption-get>Download captions (.srt)</button>
+        </div>
+        {%- endif %}
+    </div>
+</section>
+{% endfor %}
