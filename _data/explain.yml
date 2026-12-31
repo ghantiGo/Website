@@ -1,4 +1,4 @@
-# /explain/ — an opening still (`tagline`, _includes/explain_opening.html), then looping stories in `loops` order: sellers (`story`) and the rural stories.
+# /explain/stories/ — an opening still (`tagline`, _includes/explain_opening.html), then looping stories in `loops` order: sellers (`story`) and the rural stories.
 # Each story draws from _includes/explain_<key>.html and has a title, an optional tag, alt text for screen readers, and steps or captions.
 # To add a language: add it to `languages`, then add its code under `ui`, the tagline, and each story's title, tag and steps. A missing line falls back to English.
 

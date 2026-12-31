@@ -1,0 +1,27 @@
+<svg class="pitch-art pitch-problem" viewBox="0 0 640 600" role="img" aria-label="{{ include.alt }}">
+    <path d="M0 560H640" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+    <rect x="330" y="30" width="260" height="530" rx="10" fill="var(--paper-2)" stroke="var(--ink)" stroke-width="5"/>
+    {%- for floor in (1..5) -%}
+    {%- assign y = floor | times: 100 | minus: 40 -%}
+    <g class="pitch-floor" style="--floor: {{ 5 | minus: floor }}">
+        <rect class="pitch-window" x="366" y="{{ y }}" width="52" height="56" rx="6"/>
+        <rect class="pitch-window" x="434" y="{{ y }}" width="52" height="56" rx="6"/>
+        <rect class="pitch-window" x="502" y="{{ y }}" width="52" height="56" rx="6"/>
+    </g>
+    {%- endfor -%}
+    <g fill="none" stroke="var(--brand)" stroke-width="7" stroke-linecap="round">
+        <path class="pitch-wave" style="--wave: 0" d="M214 372A60 60 0 0 1 262 420"/>
+        <path class="pitch-wave" style="--wave: 1" d="M214 330A102 102 0 0 1 304 420"/>
+        <path class="pitch-wave" style="--wave: 2" d="M214 288A144 144 0 0 1 346 420"/>
+        <path class="pitch-wave" style="--wave: 3" d="M214 246A186 186 0 0 1 388 420"/>
+    </g>
+    <g class="pitch-cart" stroke="var(--ink)" stroke-width="5" stroke-linejoin="round">
+        <path d="M50 380a90 66 0 0 1 180 0z" fill="#FFD84A"/>
+        <path d="M140 380v76" fill="none"/>
+        <rect x="58" y="452" width="164" height="46" rx="8" fill="#E0563B"/>
+        <path d="M58 466L22 446" fill="none" stroke-linecap="round"/>
+        <circle cx="96" cy="528" r="30" fill="#FFFFFF"/><circle cx="184" cy="528" r="30" fill="#FFFFFF"/>
+        <circle cx="96" cy="528" r="5" fill="var(--ink)"/><circle cx="184" cy="528" r="5" fill="var(--ink)"/>
+    </g>
+    <g class="pitch-bell"><path d="M206 398c16 0 20 12 20 25l7 9h-54l7-9c0-13 4-25 20-25z" fill="#0E3B2E"/><circle cx="206" cy="438" r="6" fill="#0E3B2E"/></g>
+</svg>

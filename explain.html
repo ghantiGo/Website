@@ -1,98 +1,222 @@
 ---
 layout: default
-title: "GhantiGo, explained"
-description: "GhantiGo in short looping stories: how sellers plan their day, and how rural providers plan their visits and towns after Pune."
+title: "The pitch"
+description: "GhantiGo helps street sellers reach more customers on the same round. The problem, the product, the plan and our ask, with short films."
 permalink: /explain/
 styles:
-  - /assets/css/explain.css
+  - /assets/css/pitch.css
 scripts:
-  - /assets/js/vendor/gsap.min.js
-  - /assets/js/explain.js
+  - /assets/js/pitch.js
 ---
-{%- assign explain = site.data.explain -%}
-{%- assign ui = explain.ui.en -%}
-{% include explain_icons.html %}
-<section class="explain" data-explain>
-    <div class="wrap">
-        <nav class="crumbs-page" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">GhantiGo</a> &rsaquo; <span>Explain</span></nav>
-        <header class="explain-head">
-            <h1 class="explain-title" data-ui="heading">{{ ui.heading }}</h1>
-            <div class="explain-settings" data-explain-controls hidden>
-                <div class="explain-mode" role="group" aria-label="{{ ui.mode }}" data-ui-label="mode">
-                    <button type="button" class="explain-seg" data-mode="auto" aria-pressed="true" data-ui="auto">{{ ui.auto }}</button>
-                    <button type="button" class="explain-seg" data-mode="manual" aria-pressed="false" data-ui="manual">{{ ui.manual }}</button>
-                </div>
-                <label class="explain-lang">
-                    <span data-ui="language">{{ ui.language }}</span>
-                    <select data-explain-lang>
-                        {% for language in explain.languages %}
-                        <option value="{{ language.code }}" lang="{{ language.code }}">{{ language.name }}</option>
-                        {% endfor %}
-                    </select>
-                </label>
+{%- assign pitch = site.data.pitch -%}
+<div class="pitch" data-pitch>
+<section class="pitch-slide scope scope--paper" data-slide>
+    <div class="wrap pitch-split">
+        <div>
+            <p class="chip"><span class="chip-dot"></span>{{ pitch.cover.place }}</p>
+            <h1 class="pitch-title pitch-title--cover" lang="hi-Latn">Mohalle ka <em>timetable.</em></h1>
+            <p class="pitch-deva" lang="hi">{{ site.data.hero.headline_devanagari }}</p>
+            <p class="pitch-lead">{{ pitch.cover.line }}</p>
+            <p class="pitch-text">{{ pitch.cover.support }}</p>
+            <div class="pitch-actions">
+                <button type="button" class="btn btn--brand" data-pitch-start hidden>{% include path_icon.html name="play" size=22 %}{{ pitch.present }}</button>
+                <a class="btn" href="{{ pitch.deck | relative_url }}" download>{{ pitch.download }}</a>
             </div>
-        </header>
-
-        <figure class="explain-opening">
-            <div class="explain-stage">{% include explain_opening.html alt=explain.opening_alt %}</div>
-            <figcaption class="explain-tagline">
-                {%- for language in explain.languages -%}
-                <span lang="{{ language.code }}" data-lang="{{ language.code }}"{% unless language.code == "en" %} hidden{% endunless %}>{{ explain.tagline[language.code] | default: explain.tagline.en }}</span>
-                {%- endfor -%}
-            </figcaption>
-        </figure>
+        </div>
+        <div class="pitch-phone">{% include phone.html %}</div>
     </div>
-    <script type="application/json" data-explain-ui>{{ explain.ui | jsonify }}</script>
 </section>
-{% for key in explain.loops %}
-{%- assign loop = explain[key] -%}
-{%- capture stage %}explain_{{ key }}.html{% endcapture -%}
-<section class="explain-story" data-explain-story="{{ key }}" data-orientation="{{ loop.orientation | default: 'horizontal' }}" data-layout="{{ loop.layout | default: 'default' }}">
-{%- if site.data.stories[key] %}
-    <script type="application/json" data-story-file>{{ site.data.stories[key] | jsonify }}</script>
-{%- endif %}
+
+<section class="pitch-slide scope scope--paper" data-slide>
+    <div class="wrap pitch-split">
+        <div>
+            <p class="label">{{ pitch.problem.label }}</p>
+            <h2 class="pitch-title">{{ pitch.problem.title }}</h2>
+            <dl class="pitch-pairs">
+                {% for side in pitch.problem.sides %}
+                <div><dt>{{ side.who }}</dt><dd>{{ side.text }}</dd></div>
+                {% endfor %}
+            </dl>
+        </div>
+        {% include pitch/problem.html alt=pitch.problem.alt %}
+    </div>
+</section>
+
+<section class="pitch-slide scope scope--night" data-slide>
+    <div class="wrap pitch-split">
+        <div>
+            <p class="label">{{ pitch.lane.label }}</p>
+            <h2 class="pitch-title">{{ pitch.lane.title }}</h2>
+            <p class="pitch-lead">{{ pitch.lane.text }}</p>
+        </div>
+        {% include pitch/film.html film=pitch.lane.film %}
+    </div>
+</section>
+
+<section class="pitch-slide scope scope--paper" data-slide>
     <div class="wrap">
-        {%- capture head %}
-        <h2 class="explain-story-title">
-            {%- for language in explain.languages -%}
-            <span lang="{{ language.code }}" data-lang="{{ language.code }}"{% unless language.code == "en" %} hidden{% endunless %}>{{ loop.title[language.code] | default: loop.title.en }}</span>
-            {%- endfor -%}
-        </h2>
-        {% if loop.tag %}
-        <p class="explain-story-tag">
-            {%- for language in explain.languages -%}
-            <span lang="{{ language.code }}" data-lang="{{ language.code }}"{% unless language.code == "en" %} hidden{% endunless %}>{{ loop.tag[language.code] | default: loop.tag.en }}</span>
-            {%- endfor -%}
-        </p>
-        {% endif %}
-        {%- endcapture %}
-        {%- if loop.layout == 'stacked' %}<div class="explain-story-head">{{ head }}</div>{% endif %}
-        <div class="explain-frame">
-        {%- unless loop.layout == 'stacked' %}{{ head }}{% endunless %}
-        <div class="explain-stage">{% include {{ stage }} alt=loop.alt %}</div>
-        <p class="explain-count explain-story-count" aria-hidden="true" data-story-count hidden></p>
-        <ol class="explain-steps">
-            {% assign steps = site.data.stories[key].captions | default: loop.steps %}
-            {% for step in steps %}
-            <li class="explain-step" data-step="{{ forloop.index0 }}">
-                {%- for language in explain.languages -%}
-                <span lang="{{ language.code }}" data-lang="{{ language.code }}"{% unless language.code == "en" %} hidden{% endunless %}>{{ step[language.code] | default: step.en }}</span>
-                {%- endfor -%}
+        <p class="label">{{ pitch.solution.label }}</p>
+        <h2 class="pitch-title">{{ pitch.solution.title }}</h2>
+        <div class="pitch-demo">
+            {% include pitch/film.html film=pitch.solution.film %}
+            <ol class="pitch-steps">
+                {% for step in pitch.solution.steps %}
+                <li style="--i: {{ forloop.index0 }}"><strong>{{ step.title }}</strong> {{ step.text }}</li>
+                {% endfor %}
+            </ol>
+        </div>
+    </div>
+</section>
+
+<section class="pitch-slide scope scope--paper" data-slide>
+    <div class="wrap">
+        <p class="label">{{ pitch.product.label }}</p>
+        <h2 class="pitch-title">{{ pitch.product.title }}</h2>
+        <p class="pitch-text">{{ pitch.product.text }}</p>
+        <ol class="pitch-screens">
+            {% for screen in pitch.product.screens %}
+            <li style="--i: {{ forloop.index0 }}">
+                <img src="{{ '/assets/images/pitch/' | append: screen.image | append: '.webp' | relative_url }}" alt="{{ screen.alt }}" width="486" height="1080" loading="lazy">
+                <span>{{ forloop.index }}. {{ screen.caption }}</span>
             </li>
             {% endfor %}
         </ol>
-        </div>
-        <div class="explain-nav explain-story-nav">
-            <button type="button" class="explain-btn" data-story-prev aria-label="{{ ui.previous }}">{% include path_icon.html name="arrow" size=22 %}</button>
-            <button type="button" class="explain-btn" data-story-next aria-label="{{ ui.next }}">{% include path_icon.html name="arrow" size=22 %}</button>
-            <button type="button" class="explain-play" data-story-play hidden>{{ ui.pause }}</button>
-        </div>
-        {%- if site.data.stories[key].captions and site.data.stories[key].slide_seconds %}
-        <div class="explain-captions">
-            <select class="explain-captions-lang" data-caption-lang aria-label="Caption language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option><option value="te">తెలుగు</option></select>
-            <button type="button" class="explain-captions-get" data-caption-get>Download captions (.srt)</button>
-        </div>
-        {%- endif %}
     </div>
 </section>
-{% endfor %}
+
+<section class="pitch-slide scope scope--night" data-slide>
+    <div class="wrap pitch-split pitch-split--films">
+        <div>
+            <p class="label">{{ pitch.residents.label }}</p>
+            <h2 class="pitch-title">{{ pitch.residents.title }}</h2>
+        </div>
+        <div class="pitch-films">
+            {% for film in pitch.residents.films %}{% include pitch/film.html film=film %}{% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="pitch-slide pitch-slide--green scope scope--night" data-slide>
+    <div class="wrap pitch-split">
+        <div>
+            <p class="label">{{ pitch.difference.label }}</p>
+            <h2 class="pitch-title pitch-title--long" lang="hi-Latn">{{ pitch.difference.title }}</h2>
+            <p class="pitch-lead">{{ pitch.difference.text }}</p>
+            <dl class="pitch-pairs pitch-pairs--tight">
+                {% for row in pitch.difference.rows %}
+                <div><dt>{{ row.name }}</dt><dd>{{ row.gap }}</dd></div>
+                {% endfor %}
+            </dl>
+        </div>
+        {% include pitch/difference.html alt=pitch.difference.alt %}
+    </div>
+</section>
+
+<section class="pitch-slide scope scope--paper" data-slide>
+    <div class="wrap">
+        <p class="label">{{ pitch.business.label }}</p>
+        <h2 class="pitch-title">{{ pitch.business.title }}</h2>
+        <p class="pitch-lead">{{ pitch.business.text }}</p>
+        <ul class="pitch-plans">
+            {% for entry in site.data.plans %}
+            {%- assign key = entry[0] -%}{%- assign plan = entry[1] -%}
+            <li style="--i: {{ forloop.index0 }}">
+                <h3>{{ plan.title }}</h3>
+                <p class="pitch-price">₹{{ plan.price_inr }}{% if plan.price_inr > 0 %} <small>{{ pitch.business.per_month }}</small>{% endif %}</p>
+                <p>{{ pitch.business.plan_ahead[key] }}</p>
+                <p>{{ pitch.business.distance | replace: '%d', plan.monthly_distance_km }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+<section class="pitch-slide scope scope--paper" data-slide>
+    <div class="wrap">
+        <p class="label">{{ pitch.stage.label }}</p>
+        <h2 class="pitch-title">{{ pitch.stage.title }}</h2>
+        {% if pitch.stage.figures.size > 0 %}
+        <dl class="pitch-figures">
+            {% for figure in pitch.stage.figures %}
+            <div><dt>{{ figure.name }}</dt><dd>{{ figure.value }}</dd></div>
+            {% endfor %}
+        </dl>
+        {% endif %}
+        <p class="pitch-text">{{ pitch.stage.research.label }}</p>
+        <dl class="pitch-figures pitch-figures--research">
+            {% for figure in pitch.stage.research.figures %}
+            <div><dt>{{ figure.name }}</dt><dd>{{ figure.value }}</dd></div>
+            {% endfor %}
+        </dl>
+        <ul class="pitch-plans">
+            {% for point in pitch.stage.points %}
+            <li style="--i: {{ forloop.index0 }}"{% if point.done %} class="is-done"{% endif %}>
+                <h3>{{ point.title }}</h3>
+                <p>{{ point.text }}</p>
+                {% if point.done %}<p><a href="{{ site.data.site.play_store_url }}" target="_blank" rel="noopener">Open on Google Play</a></p>{% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+<section class="pitch-slide scope scope--night" data-slide>
+    <div class="wrap pitch-split pitch-split--growth">
+        <div>
+            <p class="label">{{ pitch.growth.label }}</p>
+            <h2 class="pitch-title pitch-title--long">{{ pitch.growth.title }}</h2>
+            <p class="pitch-lead">{{ pitch.growth.text }}</p>
+        </div>
+        <figure class="pitch-layers">
+            <ul aria-label="{{ pitch.growth.alt }}">
+                {% for layer in pitch.growth.layers %}
+                <li style="--i: {{ forloop.rindex0 }}"><strong>{{ layer.name }}</strong><span>{{ layer.text }}</span></li>
+                {% endfor %}
+            </ul>
+            <figcaption>{{ pitch.growth.note }}</figcaption>
+        </figure>
+        {% include pitch/film.html film=pitch.growth.film %}
+    </div>
+</section>
+
+<section class="pitch-slide scope scope--paper" data-slide>
+    <div class="wrap">
+        <p class="label">{{ pitch.team.label }}</p>
+        <h2 class="pitch-title">{{ pitch.team.title }}</h2>
+        <ul class="pitch-plans">
+            {% for card in pitch.team.cards %}
+            <li style="--i: {{ forloop.index0 }}"{% if forloop.first %} class="is-done"{% endif %}>
+                <h3>{{ card.title }}</h3>
+                <p>{{ card.text }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+<section class="pitch-slide pitch-slide--green scope scope--night" data-slide>
+    <div class="wrap">
+        <p class="label">{{ pitch.ask.label }}</p>
+        <h2 class="pitch-title">{{ pitch.ask.title }}</h2>
+        <p class="pitch-lead">{{ pitch.ask.text }}</p>
+        <dl class="pitch-pairs pitch-pairs--wide">
+            {% for give in pitch.ask.gives %}
+            <div><dt>{{ give.who }}</dt><dd>{{ give.text }}</dd></div>
+            {% endfor %}
+        </dl>
+        <address class="pitch-contact">
+            <strong>{{ pitch.ask.founder }}</strong>, {{ pitch.ask.role }}<br>
+            <a href="tel:{{ site.data.site.contact_phone }}">{{ site.data.site.contact_phone }}</a>
+            <a href="mailto:{{ site.data.site.contact_email }}">{{ site.data.site.contact_email }}</a>
+        </address>
+        <p class="pitch-more"><a href="{{ pitch.deck | relative_url }}" download>{{ pitch.download }}</a> <a href="{{ '/explain/stories/' | relative_url }}">{{ pitch.ask.more }}</a></p>
+    </div>
+</section>
+
+<div class="pitch-bar scope scope--night" data-pitch-bar hidden>
+    <button type="button" data-pitch-prev aria-label="{{ pitch.previous }}">{% include path_icon.html name="arrow" size=22 %}</button>
+    <span data-pitch-count aria-live="polite"></span>
+    <button type="button" data-pitch-next aria-label="{{ pitch.next }}">{% include path_icon.html name="arrow" size=22 %}</button>
+    <button type="button" data-pitch-exit>{{ pitch.exit }}</button>
+</div>
+</div>
