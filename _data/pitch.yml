@@ -1,4 +1,4 @@
-# /explain/ is the pitch. Every word on the slides is here; the drawings are in _includes/pitch/.
+# /pitch/ is the pitch; /explain/ forwards to it. Every word on the slides is here; the drawings are in _includes/pitch/.
 # Plan prices come from _data/plans.yml, never from this file.
 
 present: "Present"
